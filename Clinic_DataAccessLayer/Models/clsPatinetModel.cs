@@ -23,16 +23,5 @@ namespace Clinic_DataAccessLayer.Models
         /// Initializes a new instance of the <see cref="clsPatientModel"/> class.
         /// </summary>
         public clsPatientModel() { }
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="clsPatientModel"/> class with the specified identifiers.
-        /// </summary>
-        /// <param name="patientID">The unique identifier of the patient.</param>
-        /// <param name="personID">The identifier of the related person record.</param>
-        public clsPatientModel(int patientID, int personID)
-        {
-            this.PatientID = patientID;
-            this.PersonID = personID;
-        }
     }
 }

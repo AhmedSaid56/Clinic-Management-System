@@ -9,6 +9,7 @@ using Clinic.Users;
 using System.Net.Sockets;
 using Clinic.SystemLogs;
 using Clinic.Doctors;
+using Clinic.Patient;
 
 namespace Clinic.Main
 {
@@ -100,6 +101,12 @@ namespace Clinic.Main
         {
             frmDoctorsScreen frmDoctors = new frmDoctorsScreen();
             frmDoctors.ShowDialog();
+        }
+
+        private void btnPatients_Click(object sender, EventArgs e)
+        {
+            frmPatientsScreen patientsScreen = new frmPatientsScreen();
+            patientsScreen.ShowDialog();
         }
     }
 }

@@ -252,6 +252,16 @@
             </returns>
             <exception cref="T:System.Exception">Thrown if a database error occurs while retrieving the patient.</exception>
         </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsPatientDataAccess.FindPatientByPersonID(System.Int32)">
+            <summary>
+            Finds a patient in the database by PersonID.
+            </summary>
+            <param name="personID">The unique identifier of the personID to find.</param>
+            <returns>
+            A <see cref="T:Clinic_DataAccessLayer.Models.clsPatientModel"/> instance if found; otherwise, <c>null</c>.
+            </returns>
+            <exception cref="T:System.Exception">Thrown if a database error occurs while retrieving the patient.</exception>
+        </member>
         <member name="M:Clinic_DataAccessLayer.DataAccess.clsPatientDataAccess.GetAllPatients">
             <summary>
             Retrieves all patients from the database.
@@ -689,13 +699,6 @@
             <summary>
             Initializes a new instance of the <see cref="T:Clinic_DataAccessLayer.Models.clsPatientModel"/> class.
             </summary>
-        </member>
-        <member name="M:Clinic_DataAccessLayer.Models.clsPatientModel.#ctor(System.Int32,System.Int32)">
-            <summary>
-            Initializes a new instance of the <see cref="T:Clinic_DataAccessLayer.Models.clsPatientModel"/> class with the specified identifiers.
-            </summary>
-            <param name="patientID">The unique identifier of the patient.</param>
-            <param name="personID">The identifier of the related person record.</param>
         </member>
         <member name="T:Clinic_DataAccessLayer.Models.clsPaymentModel">
             <summary>

@@ -41,7 +41,7 @@ namespace Clinic_DataAccessLayer.DataAccess
                 }
                 catch (Exception ex)
                 {
-                    throw new Exception("Error adding a new Patient: ", ex);
+                    throw new clsDataAccessException($"Error in {nameof(clsPatientDataAccess)}.{nameof(AddNewPatient)}", ex);
                 }
             }
         }
@@ -71,7 +71,7 @@ namespace Clinic_DataAccessLayer.DataAccess
                 }
                 catch (Exception ex)
                 {
-                    throw new Exception("Error Deleting a Patient: ", ex);
+                    throw new clsDataAccessException($"Error in {nameof(clsPatientDataAccess)}.{nameof(DeletePatient)}", ex);
                 }
             }
         }
@@ -114,7 +114,50 @@ namespace Clinic_DataAccessLayer.DataAccess
                 }
                 catch (Exception ex)
                 {
-                    throw new Exception("Error Finding a patient: ", ex);
+                    throw new clsDataAccessException($"Error in {nameof(clsPatientDataAccess)}.{nameof(FindPatient)}", ex);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Finds a patient in the database by PersonID.
+        /// </summary>
+        /// <param name="personID">The unique identifier of the personID to find.</param>
+        /// <returns>
+        /// A <see cref="clsPatientModel"/> instance if found; otherwise, <c>null</c>.
+        /// </returns>
+        /// <exception cref="Exception">Thrown if a database error occurs while retrieving the patient.</exception>
+        public static clsPatientModel FindPatientByPersonID(int personID)
+        {
+            clsPatientModel patientModel = null;
+
+            string query = @"Select PatientID, PersonID From Patients Where PersonID = @PersonID";
+
+            using (SqlConnection sqlConnection = new SqlConnection(ClinicSettings.ConnectionString))
+            using (SqlCommand sqlCommand = new SqlCommand(query, sqlConnection))
+            {
+                sqlCommand.Parameters.Add("@PersonID", SqlDbType.Int).Value = personID;
+
+                try
+                {
+                    sqlConnection.Open();
+                    using (SqlDataReader reader = sqlCommand.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            patientModel = new clsPatientModel()
+                            {
+                                PatientID = Convert.ToInt32(reader["PatientID"]),
+                                PersonID = Convert.ToInt32(reader["PersonID"]),
+                            };
+                        }
+
+                        return patientModel;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    throw new clsDataAccessException($"Error in {nameof(clsPatientDataAccess)}.{nameof(FindPatient)}", ex);
                 }
             }
         }
@@ -131,7 +174,16 @@ namespace Clinic_DataAccessLayer.DataAccess
         {
             DataTable dtAllPatients = new DataTable();
 
-            string query = @"Select PatientID, PersonID From Patients";
+            string query = @"Select 
+                            Patients.PatientID,
+                            Patients.PersonID,
+                            (Persons.FirstName + ' ' + Persons.SecondName + ' ' + 
+                            ISNULL(Persons.ThirdName, '') + ' ' + Persons.LastName) AS FullName,
+							Persons.DateOfBirth,
+							Persons.Gender
+                    FROM  Patients
+                    INNER JOIN Persons ON Patients.PersonID = Persons.PersonID;";
+
 
             using (SqlConnection sqlConnection = new SqlConnection(ClinicSettings.ConnectionString))
             using (SqlCommand sqlCommand = new SqlCommand(query, sqlConnection))
@@ -146,7 +198,7 @@ namespace Clinic_DataAccessLayer.DataAccess
                 }
                 catch (Exception ex)
                 {
-                    throw new Exception("Error Getting All Patients ", ex);
+                    throw new clsDataAccessException($"Error in {nameof(clsPatientDataAccess)}.{nameof(GetAllPatients)}", ex);
                 }
             }
         }

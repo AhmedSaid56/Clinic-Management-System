@@ -426,6 +426,11 @@
             <param name="patientID">The unique identifier of the patient.</param>
             <param name="personID">The identifier of the related person record.</param>
         </member>
+        <member name="P:ClinicBusinessLayer.clsPatient.Person">
+            <summary>
+            Gets the associated <see cref="T:ClinicBusinessLayer.clsPerson"/> object for this user.
+            </summary>
+        </member>
         <member name="M:ClinicBusinessLayer.clsPatient.AddNewPatient(System.Int32)">
             <summary>
             Adds a new patient record to the database.
@@ -444,7 +449,16 @@
             <summary>
             Finds a patient by their unique identifier.
             </summary>
-            <param name="patientID">The ID of the patient to find.</param>
+            <param name="personID">The ID of the patient to find.</param>
+            <returns>
+            A <see cref="T:ClinicBusinessLayer.clsPatient"/> object if found; otherwise, <c>null</c>.
+            </returns>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsPatient.FindPatientByPersonID(System.Int32)">
+            <summary>
+            Finds a patient by PersonID.
+            </summary>
+            <param name="personID">The ID of the personID to find.</param>
             <returns>
             A <see cref="T:ClinicBusinessLayer.clsPatient"/> object if found; otherwise, <c>null</c>.
             </returns>

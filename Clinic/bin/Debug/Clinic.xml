@@ -4,6 +4,22 @@
         <name>Clinic</name>
     </assembly>
     <members>
+        <member name="T:Clinic.Doctors.Controls.ctrlDoctorCard">
+            <summary>
+            Represents a UserControl that displays a Doctor's information in a card-like layout.
+            </summary>
+        </member>
+        <member name="M:Clinic.Doctors.Controls.ctrlDoctorCard.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Clinic.Doctors.Controls.ctrlDoctorCard"/> class.
+            </summary>
+        </member>
+        <member name="M:Clinic.Doctors.Controls.ctrlDoctorCard.LoadDoctorInfo(ClinicBusinessLayer.clsDoctor)">
+            <summary>
+            Loads the specified Doctor's information into the card.
+            </summary>
+            <param name="doctor">The Doctor object to load.</param>
+        </member>
         <member name="F:Clinic.Doctors.Controls.ctrlDoctorCard.components">
             <summary> 
             Required designer variable.
@@ -19,6 +35,20 @@
             <summary> 
             Required method for Designer support - do not modify 
             the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="T:Clinic.Doctors.frmAddNewDoctor">
+            <summary>
+            Represents the form used to add a new doctor to the system.
+            </summary>
+            <remarks>
+            This form allows selecting an existing person and assigning a specialization 
+            to register them as a doctor in the clinic management system.
+            </remarks>
+        </member>
+        <member name="M:Clinic.Doctors.frmAddNewDoctor.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Clinic.Doctors.frmAddNewDoctor"/> class.
             </summary>
         </member>
         <member name="F:Clinic.Doctors.frmAddNewDoctor.components">
@@ -37,6 +67,21 @@
             Required method for Designer support - do not modify
             the contents of this method with the code editor.
             </summary>
+        </member>
+        <member name="T:Clinic.Doctors.frmUpdateDoctor">
+            <summary>
+            Represents the form used to update an existing doctor's information.
+            </summary>
+            <remarks>
+            This form allows editing the doctor's specialization and saving changes to the database.
+            </remarks>
+        </member>
+        <member name="M:Clinic.Doctors.frmUpdateDoctor.#ctor(ClinicBusinessLayer.clsDoctor)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Clinic.Doctors.frmUpdateDoctor"/> class 
+            with the specified doctor information to be updated.
+            </summary>
+            <param name="doctor">The doctor object containing the data to be updated.</param>
         </member>
         <member name="F:Clinic.Doctors.frmUpdateDoctor.components">
             <summary>
@@ -84,6 +129,18 @@
             Required method for Designer support - do not modify
             the contents of this method with the code editor.
             </summary>
+        </member>
+        <member name="T:Clinic.Doctors.frmShowDoctorInfo">
+            <summary>
+            Represents the form used to display detailed information about a specific doctor.
+            </summary>
+        </member>
+        <member name="M:Clinic.Doctors.frmShowDoctorInfo.#ctor(ClinicBusinessLayer.clsDoctor)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Clinic.Doctors.frmShowDoctorInfo"/> class 
+            with the specified doctor information.
+            </summary>
+            <param name="doctor">The doctor whose information will be displayed.</param>
         </member>
         <member name="F:Clinic.Doctors.frmShowDoctorInfo.components">
             <summary>
@@ -403,6 +460,93 @@
             <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         </member>
         <member name="M:Clinic.Main.frmMainScreen.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="F:Clinic.Patient.frmAddNewPatient.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:Clinic.Patient.frmAddNewPatient.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:Clinic.Patient.frmAddNewPatient.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="M:Clinic.Patient.frmPatientsScreen.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Clinic.Patient.frmPatientsScreen"/> class.
+            </summary>
+        </member>
+        <member name="F:Clinic.Patient.frmPatientsScreen.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:Clinic.Patient.frmPatientsScreen.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:Clinic.Patient.frmPatientsScreen.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="M:Clinic.Patient.frmShowPatientInfo.#ctor(ClinicBusinessLayer.clsPatient)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Clinic.Patient.frmShowPatientInfo"/> class
+            with the specified patient object.
+            </summary>
+            <param name="patient">The patient whose information will be displayed.</param>
+        </member>
+        <member name="F:Clinic.Patient.frmShowPatientInfo.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:Clinic.Patient.frmShowPatientInfo.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:Clinic.Patient.frmShowPatientInfo.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="M:Clinic.Patient.frmUpdatePatient.#ctor(ClinicBusinessLayer.clsPatient)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Clinic.Patient.frmUpdatePatient"/> class
+            with the specified patient object.
+            </summary>
+            <param name="patient">The patient whose information will be Updated.</param>
+        </member>
+        <member name="F:Clinic.Patient.frmUpdatePatient.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:Clinic.Patient.frmUpdatePatient.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:Clinic.Patient.frmUpdatePatient.InitializeComponent">
             <summary>
             Required method for Designer support - do not modify
             the contents of this method with the code editor.

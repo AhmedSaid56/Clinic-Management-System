@@ -39,6 +39,25 @@ namespace ClinicBusinessLayer
         }
 
         /// <summary>
+        /// Gets the associated <see cref="clsPerson"/> object for this user.
+        /// </summary>
+        public clsPerson Person
+        {
+            get
+            {
+                try
+                {
+                    return clsPerson.FindPerson(this.PersonID);
+                }
+                catch (Exception)
+                {
+                    throw;
+                }
+            }
+
+        }
+
+        /// <summary>
         /// Adds a new patient record to the database.
         /// </summary>
         /// <param name="patientID">The ID of the patient to be added.</param>
@@ -47,24 +66,16 @@ namespace ClinicBusinessLayer
         {
             int newPatientID = -1;
 
-            clsPatientModel patientModel = new clsPatientModel() { PatientID = patientID };
+            clsPatientModel patientModel = new clsPatientModel() { PersonID = patientID };
 
             try
             {
                 newPatientID = clsPatientDataAccess.AddNewPatient(patientModel);
                 return newPatientID;
             }
-            catch (Exception ex)
+            catch
             {
-                clsErrorSystemLog errorSystemLog = new clsErrorSystemLog(
-                    -1,
-                    "clsPatient",
-                    "AddNewPatient",
-                    ex.Message,
-                    ex.GetType().ToString()
-                );
-                clsErrorSystemLog.AddNewErrorSystemLog(errorSystemLog);
-                return newPatientID;
+                throw;
             }
         }
 
@@ -79,51 +90,61 @@ namespace ClinicBusinessLayer
             {
                 return clsPatientDataAccess.DeletePatient(patientID);
             }
-            catch (Exception ex)
+            catch 
             {
-                clsErrorSystemLog errorSystemLog = new clsErrorSystemLog(
-                    -1,
-                    "clsPatient",
-                    "DeletePatient",
-                    ex.Message,
-                    ex.GetType().ToString()
-                );
-                clsErrorSystemLog.AddNewErrorSystemLog(errorSystemLog);
-                return false;
+                throw;
             }
         }
 
         /// <summary>
         /// Finds a patient by their unique identifier.
         /// </summary>
-        /// <param name="patientID">The ID of the patient to find.</param>
+        /// <param name="personID">The ID of the patient to find.</param>
         /// <returns>
         /// A <see cref="clsPatient"/> object if found; otherwise, <c>null</c>.
         /// </returns>
-        public static clsPatient FindPatient(int patientID)
+        public static clsPatient FindPatient(int personID)
         {
             clsPatient patient = null;
 
             try
             {
-                clsPatientModel patientModel = clsPatientDataAccess.FindPatient(patientID);
+                clsPatientModel patientModel = clsPatientDataAccess.FindPatient(personID);
 
                 if (patientModel != null)
                     patient = new clsPatient(patientModel.PatientID, patientModel.PersonID);
 
                 return patient;
             }
-            catch (Exception ex)
+            catch
             {
-                clsErrorSystemLog errorSystemLog = new clsErrorSystemLog(
-                    -1,
-                    "clsPatient",
-                    "FindPatient",
-                    ex.Message,
-                    ex.GetType().ToString()
-                );
-                clsErrorSystemLog.AddNewErrorSystemLog(errorSystemLog);
-                return null;
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Finds a patient by PersonID.
+        /// </summary>
+        /// <param name="personID">The ID of the personID to find.</param>
+        /// <returns>
+        /// A <see cref="clsPatient"/> object if found; otherwise, <c>null</c>.
+        /// </returns>
+        public static clsPatient FindPatientByPersonID(int personID)
+        {
+            clsPatient patient = null;
+
+            try
+            {
+                clsPatientModel patientModel = clsPatientDataAccess.FindPatientByPersonID(personID);
+
+                if (patientModel != null)
+                    patient = new clsPatient(patientModel.PatientID, patientModel.PersonID);
+
+                return patient;
+            }
+            catch
+            {
+                throw;
             }
         }
 
@@ -139,17 +160,9 @@ namespace ClinicBusinessLayer
             {
                 return clsPatientDataAccess.GetAllPatients();
             }
-            catch (Exception ex)
+            catch
             {
-                clsErrorSystemLog errorSystemLog = new clsErrorSystemLog(
-                    -1,
-                    "clsPatient",
-                    "GetAllPatients",
-                    ex.Message,
-                    ex.GetType().ToString()
-                );
-                clsErrorSystemLog.AddNewErrorSystemLog(errorSystemLog);
-                return new DataTable();
+                throw;
             }
         }
     }

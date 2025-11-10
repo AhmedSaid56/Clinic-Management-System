@@ -36,3 +36,7 @@ E:\Projects\Clinic Project\Clinic\obj\Debug\Clinic.Doctors.Controls.ctrlDoctorCa
 E:\Projects\Clinic Project\Clinic\obj\Debug\Clinic.Doctors.frmShowDoctorInfo.resources
 E:\Projects\Clinic Project\Clinic\obj\Debug\Clinic.Doctors.frmAddNewDoctor.resources
 E:\Projects\Clinic Project\Clinic\obj\Debug\Clinic.Doctors.frmUpdateDoctor.resources
+E:\Projects\Clinic Project\Clinic\obj\Debug\Clinic.Patient.frmPatientsScreen.resources
+E:\Projects\Clinic Project\Clinic\obj\Debug\Clinic.Patient.frmShowPatientInfo.resources
+E:\Projects\Clinic Project\Clinic\obj\Debug\Clinic.Patient.frmUpdatePatient.resources
+E:\Projects\Clinic Project\Clinic\obj\Debug\Clinic.Patient.frmAddNewPatient.resources
