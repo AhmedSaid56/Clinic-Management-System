@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{9F664315-694D-4BD0-8E90-C157F97F6FF6}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Clinic_DataAccessLayer</RootNamespace>
+    <AssemblyName>Clinic_DataAccessLayer</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <DocumentationFile>bin\Debug\Clinic_DataAccessLayer.xml</DocumentationFile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ClinicSettings.cs" />
+    <Compile Include="DataAccess\clsAppointmentDataAccess.cs" />
+    <Compile Include="DataAccess\clsCountryDataAccess.cs" />
+    <Compile Include="DataAccess\clsDoctorDataAccess.cs" />
+    <Compile Include="DataAccess\clsErrorSystemLogDataAccess.cs" />
+    <Compile Include="DataAccess\clsMedicalRecordDataAccess.cs" />
+    <Compile Include="DataAccess\clsPatientDataAccess.cs" />
+    <Compile Include="DataAccess\clsPaymentDataAccess.cs" />
+    <Compile Include="DataAccess\clsPersonDataAccess.cs" />
+    <Compile Include="DataAccess\clsPrescriptionDataAccess.cs" />
+    <Compile Include="DataAccess\clsActivitySystemLogDataAccess.cs" />
+    <Compile Include="DataAccess\clsUserDataAccess.cs" />
+    <Compile Include="DataAccess\clsDataAccessException.cs" />
+    <Compile Include="Models\clsAppointmentModel.cs" />
+    <Compile Include="Models\clsDoctorModel.cs" />
+    <Compile Include="Models\clsErrorSystemLogModel.cs" />
+    <Compile Include="Models\clsMedicalRecordModel.cs" />
+    <Compile Include="Models\clsPatinetModel.cs" />
+    <Compile Include="Models\clsPaymentModel.cs" />
+    <Compile Include="Models\clsPersonModel.cs" />
+    <Compile Include="Models\clsPrescriptionModel.cs" />
+    <Compile Include="Models\clsActivitySystemLogModel.cs" />
+    <Compile Include="Models\clsUserModel.cs" />
+    <Compile Include="Models\enAppointmentStatus.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

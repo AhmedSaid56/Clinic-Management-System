@@ -1,0 +1,987 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Clinic_DataAccessLayer</name>
+    </assembly>
+    <members>
+        <member name="T:Clinic_DataAccessLayer.ClinicSettings">
+            <summary>
+             Represents the connection settings used to connect to the database.
+            </summary>
+        </member>
+        <member name="F:Clinic_DataAccessLayer.ClinicSettings.ConnectionString">
+            <summary>
+            Contains the connection string used to connect to the Clinic database.
+            </summary>
+        </member>
+        <member name="T:Clinic_DataAccessLayer.DataAccess.clsAppointmentDataAccess">
+            <summary>
+            Provides data access methods for managing appointment in the database.
+            </summary>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsAppointmentDataAccess.AddNewAppointment(Clinic_DataAccessLayer.Models.clsAppointmentModel)">
+            <summary>
+            Inserts a new appointment into the database and returns the newly generated AppointmentID.
+            </summary>
+            <param name="appointmentModel">The appointment data to insert.</param>
+            <returns>
+            The newly created appointment's ID (as an integer) if insertion succeeds; otherwise, -1.
+            </returns>
+            <exception cref="T:System.Exception">Thrown if a database error occurs while inserting the appointment.</exception>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsAppointmentDataAccess.DeleteAppointment(System.Int32)">
+            <summary>
+            Deletes an appointment record from the database using the specified AppointmentID.
+            </summary>
+            <param name="appointmentID">The ID of the appointment to delete.</param>
+            <returns>true if the record was deleted successfully; otherwise, false.</returns>
+            <exception cref="T:System.Exception">Thrown if a database error occurs while deleting the appointment.</exception>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsAppointmentDataAccess.UpdateAppointment(Clinic_DataAccessLayer.Models.clsAppointmentModel)">
+            <summary>
+            Updates an existing appointment record in the database.
+            </summary>
+            <param name="appointmentModel">The updated appointment data to save.</param>
+            <returns>true if the record was updated successfully; otherwise, false.</returns>
+            <exception cref="T:System.Exception">Thrown if a database error occurs while updating the appointment.</exception>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsAppointmentDataAccess.FindAppointment(System.Int32)">
+            <summary>
+            Retrieves an appointment record from the database using the specified AppointmentID.
+            </summary>
+            <param name="appointmentID">The ID of the appointment to find.</param>
+            <returns>The appointment's data (as an AppointmentModel) if found successfully; otherwise, null.</returns>
+            <exception cref="T:System.Exception">Thrown if a database error occurs while retrieving the appointment.</exception>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsAppointmentDataAccess.GetAllAppointments">
+            <summary>
+            Retrieves all appointment records from the database.
+            </summary>
+            <returns>
+            A DataTable containing all appointment records if any exist in the database; otherwise, an empty DataTable.
+            </returns>
+            <exception cref="T:System.Exception">Thrown if a database error occurs while retrieving appointments.</exception>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsAppointmentDataAccess.GetAppointmentsByStatus(Clinic_DataAccessLayer.Models.AppointmentStatus)">
+            <summary>
+            Retrieves all appointments from the database that match the specified status.
+            </summary>
+            <param name="status">The appointment status to filter by.</param>
+            <returns>
+            A DataTable containing appointments with the specified status if found; otherwise, an empty DataTable.
+            </returns>
+            <exception cref="T:System.Exception">Thrown if a database error occurs while retrieving appointments by status.</exception>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsAppointmentDataAccess.UpdateNoShowAppointments">
+            <summary>
+            Updates the status of appointments that are past their scheduled time and not marked as 'No Show'.
+            </summary>
+            <returns>true if any appointments were updated; otherwise, false.</returns>
+            <exception cref="T:System.Exception">Thrown if a database error occurs while updating no-show appointments.</exception>
+        </member>
+        <member name="T:Clinic_DataAccessLayer.DataAccess.clsCountryDataAccess">
+            <summary>
+            Provides data access methods for managing country in the database.
+            </summary>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsCountryDataAccess.GetAllCountries">
+            <summary>
+            Retrieves a list of all country names from the database.
+            </summary>
+            <returns>A list of country names if found; otherwise, an empty list.</returns>
+            <exception cref="T:System.Exception">Thrown if a database error occurs.</exception>
+        </member>
+        <member name="T:Clinic_DataAccessLayer.DataAccess.clsDoctorDataAccess">
+            <summary>
+            Provides data access methods for managing doctor in the database.
+            </summary>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsDoctorDataAccess.AddNewDoctor(Clinic_DataAccessLayer.Models.clsDoctorModel)">
+            <summary>
+            Inserts a new doctor into the database and returns the generated DoctorID.
+            </summary>
+            <param name="doctorModel">The doctor data to insert.</param>
+            <returns>The newly created doctor's ID if insertion succeeds; otherwise, -1.</returns>
+            <exception cref="T:System.Exception">Thrown if a database error occurs.</exception>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsDoctorDataAccess.DeleteDoctor(System.Int32)">
+            <summary>
+            Deletes a doctor from the database using the specified DoctorID.
+            </summary>
+            <param name="doctorID">The ID of the doctor to delete.</param>
+            <returns>true if deleted successfully; otherwise, false.</returns>
+            <exception cref="T:System.Exception">Thrown if a database error occurs.</exception>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsDoctorDataAccess.UpdateDoctor(Clinic_DataAccessLayer.Models.clsDoctorModel)">
+            <summary>
+            Updates an existing doctor's data in the database.
+            </summary>
+            <param name="doctorModel">The updated doctor data to save.</param>
+            <returns>true if updated successfully; otherwise, false.</returns>
+            <exception cref="T:System.Exception">Thrown if a database error occurs.</exception>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsDoctorDataAccess.FindDoctor(System.Int32)">
+            <summary>
+            Finds a doctor in the database using the specified DoctorID.
+            </summary>
+            <param name="doctorID">The ID of the doctor to find.</param>
+            <returns>
+            The doctor's data as a <see cref="T:Clinic_DataAccessLayer.Models.clsDoctorModel"/> if found successfully; otherwise, null.
+            </returns>
+            <exception cref="T:System.Exception">Thrown if a database error occurs.</exception>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsDoctorDataAccess.FindDoctorByPersonID(System.Int32)">
+            <summary>
+            Finds a doctor in the database using the personID.
+            </summary>
+            <param name="personID">The ID of the person to find.</param>
+            <returns>
+            The doctor's data as a <see cref="T:Clinic_DataAccessLayer.Models.clsDoctorModel"/> if found successfully; otherwise, null.
+            </returns>
+            <exception cref="T:System.Exception">Thrown if a database error occurs.</exception>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsDoctorDataAccess.GetAllDoctors">
+            <summary>
+            Retrieves all doctors from the database.
+            </summary>
+            <returns>
+            A <see cref="T:System.Data.DataTable"/> containing all doctors if found; otherwise, an empty table.
+            </returns>
+            <exception cref="T:System.Exception">Thrown if a database error occurs.</exception>
+        </member>
+        <member name="T:Clinic_DataAccessLayer.DataAccess.clsErrorSystemLogDataAccess">
+            <summary>
+            Provides methods for operations on the ErrorSystemLogs table in the database.
+            </summary>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsErrorSystemLogDataAccess.AddNewErrorLog(Clinic_DataAccessLayer.Models.clsErrorSystemLogModel)">
+            <summary>
+            Inserts a new error system log record into the database.
+            </summary>
+            <param name="errorSystemLogModel">
+            The <see cref="T:Clinic_DataAccessLayer.Models.clsErrorSystemLogModel"/> object that contains the log details.
+            Note: <c>ErrorID</c> and <c>ErrorDate</c> are auto-generated by the database.
+            </param>
+            <returns>The newly generated ErrorID.</returns>
+            <exception cref="T:System.Exception">Thrown when a database error occurs during insertion.</exception>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsErrorSystemLogDataAccess.GetAllErrorSystemLogs">
+            <summary>
+            Retrieves all Error system log records from the database.
+            </summary>
+            <returns>A <see cref="T:System.Data.DataTable"/> containing all Error system logs; may be empty if no records exist.</returns>
+            <exception cref="T:System.Exception">Thrown when a database error occurs during retrieval.</exception>
+        </member>
+        <member name="T:Clinic_DataAccessLayer.DataAccess.clsMedicalRecordDataAccess">
+            <summary>
+            Provides data access methods for managing medicalRecord in the database.
+            </summary>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsMedicalRecordDataAccess.AddNewMedicalRecord(Clinic_DataAccessLayer.Models.clsMedicalRecordModel)">
+            <summary>
+            Adds a new medical record to the database.
+            </summary>
+            <param name="medicalRecordModel">The medical record model containing data to be added.</param>
+            <returns>The ID of the newly created medical record; -1 if insertion fails.</returns>
+            <exception cref="T:System.Exception">Thrown if a database error occurs while adding the record.</exception>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsMedicalRecordDataAccess.DeleteMedicalRecord(System.Int32)">
+            <summary>
+            Deletes a medical record from the database by its ID.
+            </summary>
+            <param name="medicalRecordID">The unique identifier of the medical record to delete.</param>
+            <returns><c>true</c> if the record was successfully deleted; otherwise, <c>false</c>.</returns>
+            <exception cref="T:System.Exception">Thrown if a database error occurs while deleting the record.</exception>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsMedicalRecordDataAccess.UpdateMedicalRecord(Clinic_DataAccessLayer.Models.clsMedicalRecordModel)">
+            <summary>
+            Updates an existing medical record in the database.
+            </summary>
+            <param name="medicalRecordModel">The updated medical record data to be saved.</param>
+            <returns><c>true</c> if the update was successful; otherwise, <c>false</c>.</returns>
+            <exception cref="T:System.Exception">Thrown if a database error occurs while updating the record.</exception>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsMedicalRecordDataAccess.FindMedicalRecord(System.Int32)">
+            <summary>
+            Finds a specific medical record by its ID.
+            </summary>
+            <param name="medicalRecordID">The unique identifier of the medical record to find.</param>
+            <returns>
+            A <see cref="T:Clinic_DataAccessLayer.Models.clsMedicalRecordModel"/> instance if found; otherwise, <c>null</c>.
+            </returns>
+            <exception cref="T:System.Exception">Thrown if a database error occurs while retrieving the record.</exception>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsMedicalRecordDataAccess.GetAllMedicalRecords">
+            <summary>
+            Retrieves all medical records from the database.
+            </summary>
+            <returns>
+            A <see cref="T:System.Data.DataTable"/> containing all medical records if any exist;
+            otherwise, an empty <see cref="T:System.Data.DataTable"/>.
+            </returns>
+            <exception cref="T:System.Exception">Thrown if a database error occurs while retrieving the records.</exception>
+        </member>
+        <member name="T:Clinic_DataAccessLayer.DataAccess.clsPatientDataAccess">
+            <summary>
+            Provides data access methods for managing patients in the database.
+            </summary>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsPatientDataAccess.AddNewPatient(Clinic_DataAccessLayer.Models.clsPatientModel)">
+            <summary>
+            Adds a new patient to the database.
+            </summary>
+            <param name="patientModel">The patient model containing data to be added.</param>
+            <returns>The ID of the newly created patient; -1 if insertion fails.</returns>
+            <exception cref="T:System.Exception">Thrown if a database error occurs while adding the patient.</exception>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsPatientDataAccess.DeletePatient(System.Int32)">
+            <summary>
+            Deletes a patient from the database by their ID.
+            </summary>
+            <param name="patientID">The unique identifier of the patient to delete.</param>
+            <returns><c>true</c> if the patient was successfully deleted; otherwise, <c>false</c>.</returns>
+            <exception cref="T:System.Exception">Thrown if a database error occurs while deleting the patient.</exception>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsPatientDataAccess.FindPatient(System.Int32)">
+            <summary>
+            Finds a patient in the database by their ID.
+            </summary>
+            <param name="patientID">The unique identifier of the patient to find.</param>
+            <returns>
+            A <see cref="T:Clinic_DataAccessLayer.Models.clsPatientModel"/> instance if found; otherwise, <c>null</c>.
+            </returns>
+            <exception cref="T:System.Exception">Thrown if a database error occurs while retrieving the patient.</exception>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsPatientDataAccess.GetAllPatients">
+            <summary>
+            Retrieves all patients from the database.
+            </summary>
+            <returns>
+            A <see cref="T:System.Data.DataTable"/> containing all patients if any exist;
+            otherwise, an empty <see cref="T:System.Data.DataTable"/>.
+            </returns>
+            <exception cref="T:System.Exception">Thrown if a database error occurs while retrieving patients.</exception>
+        </member>
+        <member name="T:Clinic_DataAccessLayer.DataAccess.clsPaymentDataAccess">
+            <summary>
+            Provides data access methods for managing payments in the database.
+            </summary>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsPaymentDataAccess.AddNewPayment(Clinic_DataAccessLayer.Models.clsPaymentModel)">
+            <summary>
+            Adds a new payment record to the database.
+            </summary>
+            <param name="paymentModel">The payment data to be added.</param>
+            <returns>The ID of the newly created payment; -1 if insertion fails.</returns>
+            <exception cref="T:System.Exception">Thrown if a database error occurs while adding the payment.</exception>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsPaymentDataAccess.DeletePayment(System.Int32)">
+            <summary>
+            Deletes a payment record from the database by its ID.
+            </summary>
+            <param name="paymentID">The ID of the payment to delete.</param>
+            <returns><c>true</c> if deleted successfully; otherwise, <c>false</c>.</returns>
+            <exception cref="T:System.Exception">Thrown if a database error occurs while deleting the payment.</exception>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsPaymentDataAccess.UpdatePayment(Clinic_DataAccessLayer.Models.clsPaymentModel)">
+            <summary>
+            Updates an existing payment record in the database.
+            </summary>
+            <param name="paymentModel">The updated payment data to save.</param>
+            <returns><c>true</c> if updated successfully; otherwise, <c>false</c>.</returns>
+            <exception cref="T:System.Exception">Thrown if a database error occurs while updating the payment.</exception>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsPaymentDataAccess.FindPayment(System.Int32)">
+            <summary>
+            Finds a payment in the database by its ID.
+            </summary>
+            <param name="paymentID">The ID of the payment to find.</param>
+            <returns>
+            A <see cref="T:Clinic_DataAccessLayer.Models.clsPaymentModel"/> instance containing the payment data if found; otherwise, <c>null</c>.
+            </returns>
+            <exception cref="T:System.Exception">Thrown if a database error occurs while retrieving the payment.</exception>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsPaymentDataAccess.GetAllPayments">
+            <summary>
+            Retrieves all payments from the database.
+            </summary>
+            <returns>
+            A <see cref="T:System.Data.DataTable"/> containing all payments if any exist; 
+            otherwise, an empty <see cref="T:System.Data.DataTable"/>.
+            </returns>
+            <exception cref="T:System.Exception">Thrown if a database error occurs while retrieving payments.</exception>
+        </member>
+        <member name="T:Clinic_DataAccessLayer.DataAccess.clsPersonDataAccess">
+            <summary>
+            Provides data access methods for managing person in the database.
+            </summary>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsPersonDataAccess.AddNewPerson(Clinic_DataAccessLayer.Models.clsPersonModel)">
+            <summary>
+            Inserts a new person record into the database and returns the newly generated PersonID.
+            </summary>
+            <param name="personModel">The person data to save.</param>
+            <returns>The generated person's ID (as an integer) if added; otherwise, -1.</returns>
+            <exception cref="T:System.Exception">Thrown if a database error occurs.</exception>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsPersonDataAccess.DeletePerson(System.Int32)">
+            <summary>
+            Deletes a person from the database using the specified PersonID.
+            </summary>
+            <param name="personID">The ID of the person to delete.</param>
+            <returns>true if the record was deleted successfully; otherwise, false.</returns>
+            <exception cref="T:System.Exception">Thrown if a database error occurs.</exception>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsPersonDataAccess.UpdatePerson(Clinic_DataAccessLayer.Models.clsPersonModel)">
+            <summary>
+            Updates an existing person record in the database.
+            </summary>
+            <param name="personModel">The updated person data to save.</param>
+            <returns>true if the record was updated successfully; otherwise, false</returns>
+            <exception cref="T:System.Exception">Thrown if a database error occurs.</exception>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsPersonDataAccess.FindPerson(System.Int32)">
+            <summary>
+            Retrieves a person record from the database using the specified PersonID.
+            </summary>
+            <param name="personID">The ID of the person to find.</param>
+            <returns>The person's data (as a personModel) if found successfully; otherwise, null.</returns>
+            <exception cref="T:System.Exception">Thrown if a database error occurs.</exception>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsPersonDataAccess.GetAllPersons">
+            <summary>
+            Retrieves all person records from the database.
+            </summary>
+            <returns>
+            A DataTable containing all person records if any exist in the database; otherwise, an empty DataTable.
+            </returns>
+            <exception cref="T:System.Exception">Thrown if a database error occurs.</exception>
+        </member>
+        <member name="T:Clinic_DataAccessLayer.DataAccess.clsPrescriptionDataAccess">
+            <summary>
+            Provides data access methods for managing prescription in the database.
+            </summary>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsPrescriptionDataAccess.AddNewPrescription(Clinic_DataAccessLayer.Models.clsPrescriptionModel)">
+            <summary>
+            Adds a new prescription to the database.
+            </summary>
+            <param name="prescriptionModel">The prescription data to add.</param>
+            <returns>The generated PrescriptionID.</returns>
+            <exception cref="T:System.Exception">Thrown if a database error occurs.</exception>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsPrescriptionDataAccess.DeletePrescription(System.Int32)">
+            <summary>
+            Deletes a prescription from the database using the specified PrescriptionID.
+            </summary>
+            <param name="prescriptionID">The ID of the prescription to delete.</param>
+            <returns>true if deleted; otherwise, false.</returns>
+            <exception cref="T:System.Exception">Thrown if a database error occurs.</exception>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsPrescriptionDataAccess.UpdatePrescription(Clinic_DataAccessLayer.Models.clsPrescriptionModel)">
+            <summary>
+            Updates an existing prescription in the database.
+            </summary>
+            <param name="prescriptionModel">The updated prescription data.</param>
+            <returns>true if updated successfully; otherwise, false.</returns>
+            <exception cref="T:System.Exception">Thrown if a database error occurs.</exception>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsPrescriptionDataAccess.FindPrescription(System.Int32)">
+            <summary>
+            Finds a prescription in the database by its ID.
+            </summary>
+            <param name="prescriptionID">The ID of the prescription to find.</param>
+            <returns>The prescription model if found; otherwise, null.</returns>
+            <exception cref="T:System.Exception">Thrown if a database error occurs.</exception>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsPrescriptionDataAccess.GetAllPrescriptions">
+            <summary>
+            Gets all prescriptions from the database.
+            </summary>
+            <returns>All prescriptions in a DataTable if any exist; otherwise, an empty DataTable.</returns>
+            <exception cref="T:System.Exception">Thrown if a database error occurs.</exception>
+        </member>
+        <member name="T:Clinic_DataAccessLayer.DataAccess.clsActivitySystemLogDataAccess">
+            <summary>
+            Provides methods for performing CRUD operations on the ActivitySystemLogs table in the database.
+            </summary>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsActivitySystemLogDataAccess.AddNewActivityLog(Clinic_DataAccessLayer.Models.clsActivitySystemLogModel)">
+            <summary>
+            Inserts a new activity system log record into the database.
+            </summary>
+            <param name="systemLogModel">The <see cref="T:Clinic_DataAccessLayer.Models.clsActivitySystemLogModel"/> object that contains the log details.</param>
+            <returns>The newly generated LogID.</returns>
+            <exception cref="T:System.Exception">Thrown when a database error occurs during insertion.</exception>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsActivitySystemLogDataAccess.GetAllActivityLogs">
+            <summary>
+            Retrieves all activity system log records from the database.
+            </summary>
+            <returns>A <see cref="T:System.Data.DataTable"/> containing all activity system logs; may be empty if no records exist.</returns>
+            <exception cref="T:System.Exception">Thrown when a database error occurs during retrieval.</exception>
+        </member>
+        <member name="T:Clinic_DataAccessLayer.DataAccess.clsUserDataAccess">
+            <summary>
+            Provides data access methods for User in the database.
+            </summary>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsUserDataAccess.AddNewUser(Clinic_DataAccessLayer.Models.clsUserModel)">
+            <summary>
+            Adds a new user record to the database.
+            </summary>
+            <param name="userModel">The user data model containing user details.</param>
+            <returns>The newly created UserID, or -1 if the operation failed.</returns>
+            <exception cref="T:System.Exception">Thrown when an error occurs during insertion.</exception>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsUserDataAccess.DeleteUser(System.Int32)">
+            <summary>
+            Deletes a user record by its UserID.
+            </summary>
+            <param name="userID">The unique identifier of the user to delete.</param>
+            <returns>True if a record was deleted; otherwise, false.</returns>
+            <exception cref="T:System.Exception">Thrown when an error occurs during deletion.</exception>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsUserDataAccess.UpdateUser(Clinic_DataAccessLayer.Models.clsUserModel)">
+            <summary>
+            Updates an existing user record in the database.
+            </summary>
+            <param name="userModel">The user data model containing updated details.</param>
+            <returns>True if a record was updated; otherwise, false.</returns>
+            <exception cref="T:System.Exception">Thrown when an error occurs during update.</exception>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsUserDataAccess.FindUser(System.Int32)">
+            <summary>
+            Finds a user record by its unique UserID.
+            </summary>
+            <param name="userID">The UserID of the user to find.</param>
+            <returns>A <see cref="T:Clinic_DataAccessLayer.Models.clsUserModel"/> object if found; otherwise, null.</returns>
+            <exception cref="T:System.Exception">Thrown when an error occurs during retrieval.</exception>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsUserDataAccess.FindUser(System.String)">
+            <summary>
+            Finds a user record by User Name.
+            </summary>
+            <param name="userName">The user Name of the user to find.</param>
+            <returns>A <see cref="T:Clinic_DataAccessLayer.Models.clsUserModel"/> object if found; otherwise, null.</returns>
+            <exception cref="T:System.Exception">Thrown when an error occurs during retrieval.</exception>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsUserDataAccess.FindUser(System.String,System.String)">
+            <summary>
+            Finds a user record by username and password.
+            </summary>
+            <param name="userName">The username of the user.</param>
+            <param name="password">The password of the user.</param>
+            <returns>A <see cref="T:Clinic_DataAccessLayer.Models.clsUserModel"/> object if credentials match; otherwise, null.</returns>
+            <exception cref="T:System.Exception">Thrown when an error occurs during authentication.</exception>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsUserDataAccess.FindUserByPersonID(System.Int32)">
+            <summary>
+            Finds a user record by PersonID.
+            </summary>
+            <param name="personID">The PersonID of the user to find.</param>
+            <returns>A <see cref="T:Clinic_DataAccessLayer.Models.clsUserModel"/> object if found; otherwise, null.</returns>
+            <exception cref="T:System.Exception">Thrown when an error occurs during retrieval.</exception>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsUserDataAccess.GetAllUsers">
+            <summary>
+            Retrieves all users from the database.
+            </summary>
+            <returns>A <see cref="T:System.Data.DataTable"/> containing all user records.</returns>
+            <exception cref="T:System.Exception">Thrown when an error occurs during retrieval.</exception>
+        </member>
+        <member name="T:Clinic_DataAccessLayer.Models.clsAppointmentModel">
+            <summary>
+            Represents an appointment record that links a patient with a doctor at a specific date and time.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsAppointmentModel.AppointmentID">
+            <summary>
+            Gets or sets the unique identifier for the appointment.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsAppointmentModel.PatientID">
+            <summary>
+            Gets or sets the unique identifier of the patient associated with the appointment.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsAppointmentModel.DoctorID">
+            <summary>
+            Gets or sets the unique identifier of the doctor assigned to the appointment.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsAppointmentModel.AppointmentDateTime">
+            <summary>
+            Gets or sets the exact date and time when the appointment is scheduled.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsAppointmentModel.Status">
+            <summary>
+            Gets or sets the current status of the appointment (e.g., Pending, Completed, or Canceled).
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsAppointmentModel.MedicalRecordID">
+            <summary>
+            Gets or sets the identifier of the related medical record, if available.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsAppointmentModel.PaymentID">
+            <summary>
+            Gets or sets the identifier of the payment record associated with this appointment, if available.
+            </summary>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.Models.clsAppointmentModel.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Clinic_DataAccessLayer.Models.clsAppointmentModel"/> class
+            with the default appointment status set to <see cref="F:Clinic_DataAccessLayer.Models.AppointmentStatus.Pending"/>.
+            </summary>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.Models.clsAppointmentModel.#ctor(System.Int32,System.Int32,System.Int32,System.DateTime,Clinic_DataAccessLayer.Models.AppointmentStatus,System.Int32,System.Int32)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Clinic_DataAccessLayer.Models.clsAppointmentModel"/> class
+            with specified property values.
+            </summary>
+            <param name="appointmentID">The unique identifier for the appointment.</param>
+            <param name="patientID">The unique identifier of the patient associated with the appointment.</param>
+            <param name="doctorID">The unique identifier of the doctor assigned to the appointment.</param>
+            <param name="appointmentDateTime">The exact date and time of the appointment.</param>
+            <param name="status">The current status of the appointment.</param>
+            <param name="medicalRecordID">The identifier of the related medical record, if available.</param>
+            <param name="paymentID">The identifier of the associated payment record, if available.</param>
+        </member>
+        <member name="T:Clinic_DataAccessLayer.Models.clsDoctorModel">
+            <summary>
+            Represents a doctor entity containing identification and specialization details.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsDoctorModel.DoctorID">
+            <summary>
+            Gets or sets the unique identifier for the doctor.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsDoctorModel.PersonID">
+            <summary>
+            Gets or sets the associated person ID linked to this doctor record.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsDoctorModel.Specialization">
+            <summary>
+            Gets or sets the medical specialization of the doctor.
+            Can be <c>null</c> if not specified.
+            </summary>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.Models.clsDoctorModel.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Clinic_DataAccessLayer.Models.clsDoctorModel"/> class.
+            </summary>
+        </member>
+        <member name="T:Clinic_DataAccessLayer.Models.clsErrorSystemLogModel">
+            <summary>
+            Represents a system error log entry that records exceptions that occur during system transactions.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsErrorSystemLogModel.ErrorID">
+            <summary>
+            Gets or sets the unique identifier for the log entry.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsErrorSystemLogModel.ErrorDate">
+            <summary>
+            Gets or sets the date when the exption occurs.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsErrorSystemLogModel.UserID">
+            <summary>
+            Gets or sets the ID of the system current user.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsErrorSystemLogModel.ClassName">
+            <summary>
+            Gets or sets the class name that exption occurs in it.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsErrorSystemLogModel.MethodName">
+            <summary>
+            Gets or sets the method name that exption occurs in it.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsErrorSystemLogModel.ErrorMessage">
+            <summary>
+            Gets or sets the exption.Message.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsErrorSystemLogModel.ErrorType">
+            <summary>
+            Gets or sets the error type of the exption.
+            </summary>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.Models.clsErrorSystemLogModel.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Clinic_DataAccessLayer.Models.clsErrorSystemLogModel"/> class.
+            </summary>
+        </member>
+        <member name="T:Clinic_DataAccessLayer.Models.clsMedicalRecordModel">
+            <summary>
+            Represents a patient's medical record that stores visit details, diagnosis, and notes.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsMedicalRecordModel.MedicalRecordID">
+            <summary>
+            Gets or sets the unique identifier of the medical record.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsMedicalRecordModel.PrescriptionID">
+            <summary>
+            Gets or sets the ID of the associated prescription record.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsMedicalRecordModel.VisitDescription">
+            <summary>
+            Gets or sets a description of the patient’s visit.
+            Can be <c>null</c> if not provided.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsMedicalRecordModel.Diagnosis">
+            <summary>
+            Gets or sets the diagnosis made during the visit.
+            Can be <c>null</c> if not specified.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsMedicalRecordModel.AdditionalNotes">
+            <summary>
+            Gets or sets any additional notes added by the doctor or medical staff.
+            Can be <c>null</c> if no notes are provided.
+            </summary>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.Models.clsMedicalRecordModel.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Clinic_DataAccessLayer.Models.clsMedicalRecordModel"/> class.
+            </summary>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.Models.clsMedicalRecordModel.#ctor(System.Int32,System.Int32,System.String,System.String,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Clinic_DataAccessLayer.Models.clsMedicalRecordModel"/> class with the specified details.
+            </summary>
+            <param name="medicalRecordID">The unique identifier of the medical record.</param>
+            <param name="prescriptionsID">The ID of the related prescription.</param>
+            <param name="visitDescription">A description of the patient’s visit. Can be <c>null</c>.</param>
+            <param name="diagnosis">The diagnosis made during the visit. Can be <c>null</c>.</param>
+            <param name="additionalNotes">Any additional notes for the record. Can be <c>null</c>.</param>
+        </member>
+        <member name="T:Clinic_DataAccessLayer.Models.clsPatientModel">
+            <summary>
+            Represents a patient entity in the clinic system.
+            This model links a patient to their corresponding personal information record.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsPatientModel.PatientID">
+            <summary>
+            Gets or sets the unique identifier of the patient.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsPatientModel.PersonID">
+            <summary>
+            Gets or sets the identifier of the related person record 
+            that contains personal details of the patient.
+            </summary>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.Models.clsPatientModel.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Clinic_DataAccessLayer.Models.clsPatientModel"/> class.
+            </summary>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.Models.clsPatientModel.#ctor(System.Int32,System.Int32)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Clinic_DataAccessLayer.Models.clsPatientModel"/> class with the specified identifiers.
+            </summary>
+            <param name="patientID">The unique identifier of the patient.</param>
+            <param name="personID">The identifier of the related person record.</param>
+        </member>
+        <member name="T:Clinic_DataAccessLayer.Models.clsPaymentModel">
+            <summary>
+            Represents a payment transaction made within the clinic system.
+            Stores details such as payment date, method, and amount.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsPaymentModel.PaymentID">
+            <summary>
+            Gets or sets the unique identifier of the payment transaction.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsPaymentModel.PaymentDate">
+            <summary>
+            Gets or sets the date and time when the payment was made.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsPaymentModel.PaymentMethod">
+            <summary>
+            Gets or sets the method used for the payment (e.g., Cash, Credit Card, or Insurance).
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsPaymentModel.AmountPaid">
+            <summary>
+            Gets or sets the total amount paid during the transaction.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsPaymentModel.AdditionalNotes">
+            <summary>
+            Gets or sets any additional notes related to the payment.
+            This field can be null.
+            </summary>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.Models.clsPaymentModel.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Clinic_DataAccessLayer.Models.clsPaymentModel"/> class.
+            </summary>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.Models.clsPaymentModel.#ctor(System.Int32,System.DateTime,System.String,System.Decimal,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Clinic_DataAccessLayer.Models.clsPaymentModel"/> class with the specified payment details.
+            </summary>
+            <param name="paymentID">The unique identifier of the payment transaction.</param>
+            <param name="paymentDate">The date and time when the payment was made.</param>
+            <param name="paymentMethod">The method used for the payment.</param>
+            <param name="amountPaid">The total amount paid.</param>
+            <param name="additionalNotes">Any additional notes related to the payment (optional).</param>
+        </member>
+        <member name="T:Clinic_DataAccessLayer.Models.clsPersonModel">
+            <summary>
+            Represents a person entity within the clinic system.
+            Contains personal details such as name, contact information, and demographic data.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsPersonModel.PersonID">
+            <summary>
+            Gets or sets the unique identifier of the person.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsPersonModel.FirstName">
+            <summary>
+            Gets or sets the first name of the person.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsPersonModel.SecondName">
+            <summary>
+            Gets or sets the second name of the person.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsPersonModel.ThirdName">
+            <summary>
+            Gets or sets the third name of the person.
+            This field can be null.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsPersonModel.LastName">
+            <summary>
+            Gets or sets the last name (family name) of the person.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsPersonModel.DateOfBirth">
+            <summary>
+            Gets or sets the date of birth of the person.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsPersonModel.Gender">
+            <summary>
+            Gets or sets the gender of the person (e.g., 'M' or 'F').
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsPersonModel.CountryID">
+            <summary>
+            Gets or sets the identifier of the country associated with the person.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsPersonModel.PhoneNumber">
+            <summary>
+            Gets or sets the phone number of the person.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsPersonModel.Email">
+            <summary>
+            Gets or sets the email address of the person.
+            This field can be null.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsPersonModel.Address">
+            <summary>
+            Gets or sets the residential address of the person.
+            This field can be null.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsPersonModel.ImagePath">
+            <summary>
+            Gets or sets the file path of the person's profile image.
+            This field can be null.
+            </summary>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.Models.clsPersonModel.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Clinic_DataAccessLayer.Models.clsPersonModel"/> class.
+            </summary>
+        </member>
+        <member name="T:Clinic_DataAccessLayer.Models.clsPrescriptionModel">
+            <summary>
+            Represents a prescription record that defines the medication details prescribed to a patient.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsPrescriptionModel.PrescriptionID">
+            <summary>
+            Gets or sets the unique identifier for the prescription.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsPrescriptionModel.MedicationName">
+            <summary>
+            Gets or sets the name of the prescribed medication.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsPrescriptionModel.Dosage">
+            <summary>
+            Gets or sets the dosage information for the prescribed medication.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsPrescriptionModel.Frequency">
+            <summary>
+            Gets or sets how often the medication should be taken.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsPrescriptionModel.StartDate">
+            <summary>
+            Gets or sets the date when the medication course begins.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsPrescriptionModel.EndDate">
+            <summary>
+            Gets or sets the date when the medication course ends.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsPrescriptionModel.SpecialInstructions">
+            <summary>
+            Gets or sets any additional or special instructions related to the prescription.  
+            Can be <c>null</c>.
+            </summary>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.Models.clsPrescriptionModel.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Clinic_DataAccessLayer.Models.clsPrescriptionModel"/> class.
+            </summary>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.Models.clsPrescriptionModel.#ctor(System.Int32,System.String,System.String,System.String,System.DateTime,System.DateTime,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Clinic_DataAccessLayer.Models.clsPrescriptionModel"/> class with specified prescription details.
+            </summary>
+            <param name="prescriptionID">The unique identifier for the prescription.</param>
+            <param name="medicationName">The name of the prescribed medication.</param>
+            <param name="dosage">The dosage of the medication.</param>
+            <param name="frequency">The frequency at which the medication should be taken.</param>
+            <param name="startDate">The start date of the medication course.</param>
+            <param name="endDate">The end date of the medication course.</param>
+            <param name="specialInstructions">Any special instructions related to the prescription (can be null).</param>
+        </member>
+        <member name="T:Clinic_DataAccessLayer.Models.clsActivitySystemLogModel">
+            <summary>
+            Represents a system activity log entry that records user actions and operations in the system.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsActivitySystemLogModel.LogID">
+            <summary>
+            Gets or sets the unique identifier for the log entry.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsActivitySystemLogModel.UserID">
+            <summary>
+            Gets or sets the ID of the user who performed the operation.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsActivitySystemLogModel.OperationType">
+            <summary>
+            Gets or sets the type of operation performed (e.g., "Add", "Update", "Delete", "Login").
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsActivitySystemLogModel.LogDateTime">
+            <summary>
+            Gets or sets the date and time when the operation was executed.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsActivitySystemLogModel.Details">
+            <summary>
+            Gets or sets detailed information about the operation or activity.
+            </summary>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.Models.clsActivitySystemLogModel.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Clinic_DataAccessLayer.Models.clsActivitySystemLogModel"/> class.
+            </summary>
+        </member>
+        <member name="T:Clinic_DataAccessLayer.Models.clsUserModel">
+            <summary>
+            Represents a user entity in the clinic system. 
+            This model contains authentication and authorization details for system users.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsUserModel.UserID">
+            <summary>
+            Gets or sets the unique identifier of the user.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsUserModel.PersonID">
+            <summary>
+            Gets or sets the identifier of the person associated with this user account.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsUserModel.UserName">
+            <summary>
+            Gets or sets the username used for logging into the system.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsUserModel.Password">
+            <summary>
+            Gets or sets the user's password for authentication.
+            </summary>
+        </member>
+        <member name="P:Clinic_DataAccessLayer.Models.clsUserModel.Permissions">
+            <summary>
+            Gets or sets the user's permission level, defining their access rights within the system.
+            </summary>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.Models.clsUserModel.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Clinic_DataAccessLayer.Models.clsUserModel"/> class.
+            </summary>
+        </member>
+        <member name="T:Clinic_DataAccessLayer.Models.AppointmentStatus">
+            <summary>
+            Defines the possible statuses of an appointment throughout its lifecycle.
+            </summary>
+        </member>
+        <member name="F:Clinic_DataAccessLayer.Models.AppointmentStatus.Pending">
+            <summary>
+            The appointment is created but still waiting for confirmation.
+            </summary>
+        </member>
+        <member name="F:Clinic_DataAccessLayer.Models.AppointmentStatus.Confirmed">
+            <summary>
+            The appointment has been confirmed by the clinic.
+            </summary>
+        </member>
+        <member name="F:Clinic_DataAccessLayer.Models.AppointmentStatus.Completed">
+            <summary>
+            The appointment has been completed successfully.
+            </summary>
+        </member>
+        <member name="F:Clinic_DataAccessLayer.Models.AppointmentStatus.Canceled">
+            <summary>
+            The appointment has been canceled either by the patient or the clinic.
+            </summary>
+        </member>
+        <member name="F:Clinic_DataAccessLayer.Models.AppointmentStatus.Rescheduled">
+            <summary>
+            The appointment has been rescheduled to another date or time.
+            </summary>
+        </member>
+        <member name="F:Clinic_DataAccessLayer.Models.AppointmentStatus.NoShow">
+            <summary>
+            The patient did not attend the appointment.
+            </summary>
+        </member>
+    </members>
+</doc>

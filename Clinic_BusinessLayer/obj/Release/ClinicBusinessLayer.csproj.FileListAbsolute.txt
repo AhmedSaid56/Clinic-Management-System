@@ -1,0 +1,9 @@
+E:\Projects\ClinicProject\ClinicBusinessLayer\bin\Release\ClinicBusinessLayer.dll
+E:\Projects\ClinicProject\ClinicBusinessLayer\bin\Release\ClinicBusinessLayer.pdb
+E:\Projects\ClinicProject\ClinicBusinessLayer\bin\Release\ClinicDataAccessLayer.dll
+E:\Projects\ClinicProject\ClinicBusinessLayer\bin\Release\ClinicDataAccessLayer.pdb
+E:\Projects\ClinicProject\ClinicBusinessLayer\obj\Release\ClinicBusinessLayer.csproj.AssemblyReference.cache
+E:\Projects\ClinicProject\ClinicBusinessLayer\obj\Release\ClinicBusinessLayer.csproj.CoreCompileInputs.cache
+E:\Projects\ClinicProject\ClinicBusinessLayer\obj\Release\ClinicBu.9A10F941.Up2Date
+E:\Projects\ClinicProject\ClinicBusinessLayer\obj\Release\ClinicBusinessLayer.dll
+E:\Projects\ClinicProject\ClinicBusinessLayer\obj\Release\ClinicBusinessLayer.pdb

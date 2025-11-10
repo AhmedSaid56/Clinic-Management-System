@@ -1,0 +1,11 @@
+E:\Projects\Clinic Project\Clinic_BusinessLayer\bin\Debug\ClinicBusinessLayer.dll
+E:\Projects\Clinic Project\Clinic_BusinessLayer\bin\Debug\ClinicBusinessLayer.pdb
+E:\Projects\Clinic Project\Clinic_BusinessLayer\bin\Debug\Clinic_DataAccessLayer.dll
+E:\Projects\Clinic Project\Clinic_BusinessLayer\bin\Debug\Clinic_DataAccessLayer.pdb
+E:\Projects\Clinic Project\Clinic_BusinessLayer\obj\Debug\Clinic_BusinessLayer.csproj.AssemblyReference.cache
+E:\Projects\Clinic Project\Clinic_BusinessLayer\obj\Debug\Clinic_BusinessLayer.csproj.CoreCompileInputs.cache
+E:\Projects\Clinic Project\Clinic_BusinessLayer\obj\Debug\Clinic_B.42CB7AA2.Up2Date
+E:\Projects\Clinic Project\Clinic_BusinessLayer\obj\Debug\ClinicBusinessLayer.dll
+E:\Projects\Clinic Project\Clinic_BusinessLayer\obj\Debug\ClinicBusinessLayer.pdb
+E:\Projects\Clinic Project\Clinic_BusinessLayer\bin\Debug\Clinic_DataAccessLayer.xml
+E:\Projects\Clinic Project\Clinic_BusinessLayer\bin\Debug\ClinicBusinessLayer.xml

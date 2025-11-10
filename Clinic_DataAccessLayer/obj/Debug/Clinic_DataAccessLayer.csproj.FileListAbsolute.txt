@@ -1,0 +1,7 @@
+E:\Projects\Clinic Project\Clinic_DataAccessLayer\bin\Debug\Clinic_DataAccessLayer.dll
+E:\Projects\Clinic Project\Clinic_DataAccessLayer\bin\Debug\Clinic_DataAccessLayer.pdb
+E:\Projects\Clinic Project\Clinic_DataAccessLayer\obj\Debug\Clinic_DataAccessLayer.csproj.AssemblyReference.cache
+E:\Projects\Clinic Project\Clinic_DataAccessLayer\obj\Debug\Clinic_DataAccessLayer.csproj.CoreCompileInputs.cache
+E:\Projects\Clinic Project\Clinic_DataAccessLayer\obj\Debug\Clinic_DataAccessLayer.dll
+E:\Projects\Clinic Project\Clinic_DataAccessLayer\obj\Debug\Clinic_DataAccessLayer.pdb
+E:\Projects\Clinic Project\Clinic_DataAccessLayer\bin\Debug\Clinic_DataAccessLayer.xml

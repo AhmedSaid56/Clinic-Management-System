@@ -1,0 +1,954 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ClinicBusinessLayer</name>
+    </assembly>
+    <members>
+        <member name="T:ClinicBusinessLayer.clsAppointment">
+            <summary>
+            Represents the business logic layer for managing appointments within the clinic system.
+            Provides methods for creating, updating, deleting, and retrieving appointment records.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsAppointment.AppointmentID">
+            <summary>
+            Gets the unique identifier for the appointment.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsAppointment.PatientID">
+            <summary>
+            Gets or sets the unique identifier of the patient associated with the appointment.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsAppointment.DoctorID">
+            <summary>
+            Gets or sets the unique identifier of the doctor assigned to the appointment.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsAppointment.AppointmentDateTime">
+            <summary>
+            Gets or sets the date and time of the appointment.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsAppointment.Status">
+            <summary>
+            Gets or sets the current status of the appointment.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsAppointment.MedicalRecordID">
+            <summary>
+            Gets or sets the ID of the related medical record, if available.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsAppointment.PaymentID">
+            <summary>
+            Gets or sets the ID of the related payment record, if available.
+            </summary>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsAppointment.#ctor(System.Int32,System.Int32,System.DateTime,Clinic_DataAccessLayer.Models.AppointmentStatus,System.Int32,System.Int32)">
+            <summary>
+            Initializes a new instance of the <see cref="T:ClinicBusinessLayer.clsAppointment"/> class for creating a new appointment.
+            </summary>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsAppointment.#ctor(System.Int32,System.Int32,System.Int32,System.DateTime,Clinic_DataAccessLayer.Models.AppointmentStatus,System.Int32,System.Int32)">
+            <summary>
+            Private constructor used internally for initializing an appointment object from a data source.
+            </summary>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsAppointment.AddNewAppointment(ClinicBusinessLayer.clsAppointment)">
+            <summary>
+            Adds a new appointment record to the database.
+            </summary>
+            <param name="appointment">The appointment object to be added.</param>
+            <returns>The ID of the newly created appointment.</returns>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsAppointment.DeleteAppointment(System.Int32)">
+            <summary>
+            Deletes an appointment record from the database based on the specified ID.
+            </summary>
+            <param name="appointmentID">The unique identifier of the appointment to delete.</param>
+            <returns>True if the operation succeeded; otherwise, false.</returns>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsAppointment.UpdateAppointment(ClinicBusinessLayer.clsAppointment)">
+            <summary>
+            Updates an existing appointment record in the database.
+            </summary>
+            <param name="appointment">The appointment object containing updated information.</param>
+            <returns>True if the update succeeded; otherwise, false.</returns>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsAppointment.FindAppointment(System.Int32)">
+            <summary>
+            Finds an appointment by its unique identifier.
+            </summary>
+            <param name="appointmentID">The unique identifier of the appointment to find.</param>
+            <returns>A <see cref="T:ClinicBusinessLayer.clsAppointment"/> object if found; otherwise, null.</returns>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsAppointment.GetAllAppointments">
+            <summary>
+            Retrieves all appointments stored in the database.
+            </summary>
+            <returns>A <see cref="T:System.Data.DataTable"/> containing all appointment records.</returns>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsAppointment.GetAppointmentsByStatus(System.Int32)">
+            <summary>
+            Retrieves appointments filtered by their status.
+            </summary>
+            <param name="Status">The status value to filter appointments by.</param>
+            <returns>A <see cref="T:System.Data.DataTable"/> containing the filtered appointment records.</returns>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsAppointment.UpdateNoShowAppointments">
+            <summary>
+            Updates the status of appointments marked as "No Show".
+            </summary>
+            <returns>True if the operation succeeded; otherwise, false.</returns>
+        </member>
+        <member name="T:ClinicBusinessLayer.clsCountry">
+            <summary>
+            Provides business logic methods related to countries, 
+            including retrieving the list of all countries available in the system.
+            </summary>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsCountry.GetAllCountries">
+            <summary>
+            Retrieves a list of all countries from the data access layer.
+            </summary>
+            <returns>
+            A list of country names as <see cref="T:System.Collections.Generic.List`1"/>.
+            </returns>
+        </member>
+        <member name="T:ClinicBusinessLayer.clsDoctor">
+            <summary>
+            Represents a doctor in the system and provides business logic 
+            for managing doctor-related operations such as adding, updating, 
+            deleting, and retrieving doctor information.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsDoctor.DoctorID">
+            <summary>
+            Gets the unique identifier of the doctor.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsDoctor.PersonID">
+            <summary>
+            Gets the identifier of the person associated with this doctor.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsDoctor.Specialization">
+            <summary>
+            Gets or sets the doctor's specialization.
+            </summary>
+            <remarks>This field can be null.</remarks>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsDoctor.Person">
+            <summary>
+            Gets the associated <see cref="T:ClinicBusinessLayer.clsPerson"/> object for this user.
+            </summary>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsDoctor.#ctor(System.Int32,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:ClinicBusinessLayer.clsDoctor"/> class 
+            with the specified person ID and specialization.
+            </summary>
+            <param name="personID">The ID of the associated person.</param>
+            <param name="specialization">The doctor's specialization (can be null).</param>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsDoctor.#ctor(System.Int32,System.Int32,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:ClinicBusinessLayer.clsDoctor"/> class 
+            with a specified doctor ID, person ID, and specialization.
+            </summary>
+            <param name="doctorID">The unique identifier of the doctor.</param>
+            <param name="personID">The ID of the associated person.</param>
+            <param name="specialization">The doctor's specialization (can be null).</param>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsDoctor.AddNewDoctor(ClinicBusinessLayer.clsDoctor)">
+            <summary>
+            Adds a new doctor to the database.
+            </summary>
+            <param name="doctor">The <see cref="T:ClinicBusinessLayer.clsDoctor"/> object containing doctor details.</param>
+            <returns>The ID of the newly created doctor record.</returns>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsDoctor.DeleteDoctor(System.Int32)">
+            <summary>
+            Deletes an existing doctor record from the database.
+            </summary>
+            <param name="doctorID">The ID of the doctor to delete.</param>
+            <returns><c>true</c> if the doctor was successfully deleted; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsDoctor.UpdateDoctor(ClinicBusinessLayer.clsDoctor)">
+            <summary>
+            Updates an existing doctor's information in the database.
+            </summary>
+            <param name="doctor">The <see cref="T:ClinicBusinessLayer.clsDoctor"/> object containing updated information.</param>
+            <returns><c>true</c> if the update was successful; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsDoctor.FindDoctor(System.Int32)">
+            <summary>
+            Finds a doctor by their unique identifier.
+            </summary>
+            <param name="doctorID">The ID of the doctor to find.</param>
+            <returns>
+            A <see cref="T:ClinicBusinessLayer.clsDoctor"/> object if found; otherwise, <c>null</c>.
+            </returns>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsDoctor.FindDoctorByPersonID(System.Int32)">
+            <summary>
+            Finds a doctor by the personID.
+            </summary>
+            <param name="personID">The ID of the doctor_Person to find.</param>
+            <returns>
+            A <see cref="T:ClinicBusinessLayer.clsDoctor"/> object if found; otherwise, <c>null</c>.
+            </returns>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsDoctor.GetAllDoctors">
+            <summary>
+            Retrieves all doctors from the database.
+            </summary>
+            <returns>
+            A <see cref="T:System.Data.DataTable"/> containing all doctor records.
+            </returns>
+        </member>
+        <member name="T:ClinicBusinessLayer.clsErrorSystemLog">
+            <summary>
+            Represents a system error log that stores detailed information about exceptions 
+            occurring within the application. 
+            This class provides functionality to record error details in the database 
+            and to handle logging fallback to the file system in case of database failures.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsErrorSystemLog.ErrorID">
+            <summary>
+            Gets the unique identifier of the error log entry.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsErrorSystemLog.ErrorDate">
+            <summary>
+            Gets the date and time when the exception occurred.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsErrorSystemLog.UserID">
+            <summary>
+            Gets or sets the ID of the current system user associated with the error.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsErrorSystemLog.ClassName">
+            <summary>
+            Gets or sets the name of the class where the exception occurred.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsErrorSystemLog.MethodName">
+            <summary>
+            Gets or sets the name of the method where the exception occurred.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsErrorSystemLog.ErrorMessage">
+            <summary>
+            Gets or sets the message of the exception.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsErrorSystemLog.ErrorType">
+            <summary>
+            Gets or sets the type or category of the exception (for example, "SqlException" or "NullReferenceException").
+            </summary>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsErrorSystemLog.#ctor(System.Int32,System.String,System.String,System.String,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:ClinicBusinessLayer.clsErrorSystemLog"/> class with the specified error details.
+            </summary>
+            <param name="userID">The ID of the system user who experienced the error.</param>
+            <param name="className">The name of the class where the exception occurred.</param>
+            <param name="methodName">The name of the method where the exception occurred.</param>
+            <param name="errorMessage">The message of the exception.</param>
+            <param name="errorType">The type or category of the exception.</param>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsErrorSystemLog.AddNewErrorSystemLog(ClinicBusinessLayer.clsErrorSystemLog)">
+            <summary>
+            Saves a new error log entry to the database.
+            If the database operation fails, the exception details are saved to a local file instead.
+            </summary>
+            <param name="errorSystemLog">The <see cref="T:ClinicBusinessLayer.clsErrorSystemLog"/> instance containing error details to be logged.</param>
+            <returns>
+            The ID of the newly created error log entry if successful; otherwise, -1.
+            </returns>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsErrorSystemLog.GetAllErrorSystemLogs">
+            <summary>
+            Retrieves all system error logs from the database.
+            </summary>
+            <returns>
+            A <see cref="T:System.Data.DataTable"/> containing all error log entries,
+            including error ID, date, user ID, class name, method name, message, and type.
+            </returns>
+            <exception cref="T:System.Exception">
+            Thrown if there is an error while retrieving the logs from the database.
+            </exception>
+        </member>
+        <member name="T:ClinicBusinessLayer.clsFileHelper">
+            <summary>
+            Provides helper methods for handling file operations such as logging errors.
+            </summary>
+        </member>
+        <member name="F:ClinicBusinessLayer.clsFileHelper.LogsDirectory">
+            <summary>
+            Gets the path of the directory where all log files are stored.
+            </summary>
+        </member>
+        <member name="F:ClinicBusinessLayer.clsFileHelper.ErrorLogFile">
+            <summary>
+            Gets the full path of the main system error log file.
+            </summary>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsFileHelper.SaveExceptionToFile(System.Exception)">
+            <summary>
+            Writes the given exception details to a local log file.
+            </summary>
+            <param name="ex">The exception to log.</param>
+        </member>
+        <member name="T:ClinicBusinessLayer.clsMedicalRecord">
+            <summary>
+            Represents a medical record in the system and provides business logic 
+            for creating, updating, deleting, and retrieving medical record data.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsMedicalRecord.MedicalRecordID">
+            <summary>
+            Gets the unique identifier of the medical record.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsMedicalRecord.PrescriptionID">
+            <summary>
+            Gets or sets the identifier of the prescription associated with this medical record.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsMedicalRecord.VisitDescription">
+            <summary>
+            Gets or sets a description of the patient's visit.
+            </summary>
+            <remarks>This field can be null.</remarks>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsMedicalRecord.Diagnosis">
+            <summary>
+            Gets or sets the diagnosis provided during the visit.
+            </summary>
+            <remarks>This field can be null.</remarks>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsMedicalRecord.AdditionalNotes">
+            <summary>
+            Gets or sets any additional notes added to the medical record.
+            </summary>
+            <remarks>This field can be null.</remarks>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsMedicalRecord.#ctor(System.Int32,System.String,System.String,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:ClinicBusinessLayer.clsMedicalRecord"/> class
+            with the specified prescription ID, visit description, diagnosis, and notes.
+            </summary>
+            <param name="prescriptionsID">The ID of the related prescription.</param>
+            <param name="visitDescription">A description of the visit (can be null).</param>
+            <param name="diagnosis">The diagnosis (can be null).</param>
+            <param name="additionalNotes">Additional notes (can be null).</param>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsMedicalRecord.#ctor(System.Int32,System.Int32,System.String,System.String,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:ClinicBusinessLayer.clsMedicalRecord"/> class
+            with a specified medical record ID, prescription ID, and visit details.
+            </summary>
+            <param name="medicalRecordID">The unique identifier of the medical record.</param>
+            <param name="prescriptionsID">The ID of the related prescription.</param>
+            <param name="visitDescription">A description of the visit (can be null).</param>
+            <param name="diagnosis">The diagnosis (can be null).</param>
+            <param name="additionalNotes">Additional notes (can be null).</param>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsMedicalRecord.AddNewMedicalRecord(ClinicBusinessLayer.clsMedicalRecord)">
+            <summary>
+            Adds a new medical record to the database.
+            </summary>
+            <param name="medicalRecord">The <see cref="T:ClinicBusinessLayer.clsMedicalRecord"/> object containing the medical record details.</param>
+            <returns>The ID of the newly created medical record.</returns>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsMedicalRecord.DeleteMedicalRecord(System.Int32)">
+            <summary>
+            Deletes an existing medical record from the database.
+            </summary>
+            <param name="medicalRecordID">The ID of the medical record to delete.</param>
+            <returns><c>true</c> if the medical record was successfully deleted; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsMedicalRecord.UpdateMedicalRecord(ClinicBusinessLayer.clsMedicalRecord)">
+            <summary>
+            Updates an existing medical record in the database.
+            </summary>
+            <param name="medicalRecord">The <see cref="T:ClinicBusinessLayer.clsMedicalRecord"/> object containing updated information.</param>
+            <returns><c>true</c> if the update was successful; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsMedicalRecord.FindMedicalRecord(System.Int32)">
+            <summary>
+            Finds a medical record by its unique identifier.
+            </summary>
+            <param name="medicalRecordID">The ID of the medical record to find.</param>
+            <returns>
+            A <see cref="T:ClinicBusinessLayer.clsMedicalRecord"/> object if found; otherwise, <c>null</c>.
+            </returns>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsMedicalRecord.GetAllMedicalRecords">
+            <summary>
+            Retrieves all medical records from the database.
+            </summary>
+            <returns>
+            A <see cref="T:System.Data.DataTable"/> containing all medical record records.
+            </returns>
+        </member>
+        <member name="T:ClinicBusinessLayer.clsPatient">
+            <summary>
+            Represents a patient entity and provides business logic 
+            for managing patient-related operations such as adding, deleting, and retrieving patients.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsPatient.PatientID">
+            <summary>
+            Gets the unique identifier of the patient.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsPatient.PersonID">
+            <summary>
+            Gets the identifier of the person associated with the patient.
+            </summary>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsPatient.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:ClinicBusinessLayer.clsPatient"/> class.
+            </summary>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsPatient.#ctor(System.Int32,System.Int32)">
+            <summary>
+            Initializes a new instance of the <see cref="T:ClinicBusinessLayer.clsPatient"/> class 
+            with the specified patient ID and person ID.
+            </summary>
+            <param name="patientID">The unique identifier of the patient.</param>
+            <param name="personID">The identifier of the related person record.</param>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsPatient.AddNewPatient(System.Int32)">
+            <summary>
+            Adds a new patient record to the database.
+            </summary>
+            <param name="patientID">The ID of the patient to be added.</param>
+            <returns>The ID of the newly added patient.</returns>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsPatient.DeletePatient(System.Int32)">
+            <summary>
+            Deletes an existing patient from the database.
+            </summary>
+            <param name="patientID">The ID of the patient to delete.</param>
+            <returns><c>true</c> if the patient was successfully deleted; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsPatient.FindPatient(System.Int32)">
+            <summary>
+            Finds a patient by their unique identifier.
+            </summary>
+            <param name="patientID">The ID of the patient to find.</param>
+            <returns>
+            A <see cref="T:ClinicBusinessLayer.clsPatient"/> object if found; otherwise, <c>null</c>.
+            </returns>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsPatient.GetAllPatients">
+            <summary>
+            Retrieves all patients from the database.
+            </summary>
+            <returns>
+            A <see cref="T:System.Data.DataTable"/> containing all patient records.
+            </returns>
+        </member>
+        <member name="T:ClinicBusinessLayer.clsPayment">
+            <summary>
+            Represents a payment entity and provides business logic 
+            for managing payment operations such as adding, updating, deleting, and retrieving payments.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsPayment.PaymentID">
+            <summary>
+            Gets the unique identifier of the payment.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsPayment.PaymentDate">
+            <summary>
+            Gets or sets the date when the payment was made.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsPayment.PaymentMethod">
+            <summary>
+            Gets or sets the method used to make the payment (e.g., Cash, Credit Card).
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsPayment.AmountPaid">
+            <summary>
+            Gets or sets the amount of money paid.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsPayment.AdditionalNotes">
+            <summary>
+            Gets or sets additional notes about the payment (optional).
+            </summary>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsPayment.#ctor(System.DateTime,System.String,System.Decimal,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:ClinicBusinessLayer.clsPayment"/> class 
+            with the specified details.
+            </summary>
+            <param name="paymentDate">The date of the payment.</param>
+            <param name="paymentMethod">The payment method used.</param>
+            <param name="amountPaid">The total amount paid.</param>
+            <param name="additionalNotes">Any additional notes (optional).</param>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsPayment.#ctor(System.Int32,System.DateTime,System.String,System.Decimal,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:ClinicBusinessLayer.clsPayment"/> class 
+            with a specified payment ID and details.
+            </summary>
+            <param name="paymentID">The unique identifier of the payment.</param>
+            <param name="paymentDate">The date of the payment.</param>
+            <param name="paymentMethod">The payment method used.</param>
+            <param name="amountPaid">The total amount paid.</param>
+            <param name="additionalNotes">Any additional notes (optional).</param>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsPayment.AddNewPayment(ClinicBusinessLayer.clsPayment)">
+            <summary>
+            Adds a new payment record to the database.
+            </summary>
+            <param name="payment">The payment object to add.</param>
+            <returns>The ID of the newly created payment record.</returns>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsPayment.DeletePayment(System.Int32)">
+            <summary>
+            Deletes a payment record from the database.
+            </summary>
+            <param name="paymentID">The ID of the payment to delete.</param>
+            <returns><c>true</c> if the payment was deleted successfully; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsPayment.UpdatePayment(ClinicBusinessLayer.clsPayment)">
+            <summary>
+            Updates an existing payment record in the database.
+            </summary>
+            <param name="payment">The payment object containing updated information.</param>
+            <returns><c>true</c> if the update was successful; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsPayment.FindPayment(System.Int32)">
+            <summary>
+            Finds a payment by its unique identifier.
+            </summary>
+            <param name="paymentID">The ID of the payment to find.</param>
+            <returns>A <see cref="T:ClinicBusinessLayer.clsPayment"/> object if found; otherwise, <c>null</c>.</returns>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsPayment.GetAllPayments">
+            <summary>
+            Retrieves all payment records from the database.
+            </summary>
+            <returns>A <see cref="T:System.Data.DataTable"/> containing all payments.</returns>
+        </member>
+        <member name="T:ClinicBusinessLayer.clsPerson">
+            <summary>
+            Represents a person in the clinic system and provides operations
+            to add, delete, update, and retrieve person data from the database.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsPerson.PersonID">
+            <summary>
+            Gets the unique identifier of the person.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsPerson.FirstName">
+            <summary>
+            Gets or sets the first name of the person.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsPerson.SecondName">
+            <summary>
+            Gets or sets the second name of the person.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsPerson.ThirdName">
+            <summary>
+            Gets or sets the third name of the person. Can be null.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsPerson.LastName">
+            <summary>
+            Gets or sets the last name of the person.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsPerson.DateOfBirth">
+            <summary>
+            Gets or sets the date of birth of the person.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsPerson.Gender">
+            <summary>
+            Gets or sets the gender of the person. (e.g., 'M' or 'F')
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsPerson.CountryID">
+            <summary>
+            Gets or sets the country ID associated with the person.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsPerson.PhoneNumber">
+            <summary>
+            Gets or sets the phone number of the person.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsPerson.Email">
+            <summary>
+            Gets or sets the email address of the person. Can be null.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsPerson.Address">
+            <summary>
+            Gets or sets the address of the person. Can be null.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsPerson.ImagePath">
+            <summary>
+            Gets or sets the image path of the person. Can be null.
+            </summary>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsPerson.#ctor(System.String,System.String,System.String,System.String,System.DateTime,System.Char,System.Int32,System.String,System.String,System.String,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:ClinicBusinessLayer.clsPerson"/> class with all required details.
+            </summary>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsPerson.#ctor(System.Int32,System.String,System.String,System.String,System.String,System.DateTime,System.Char,System.Int32,System.String,System.String,System.String,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:ClinicBusinessLayer.clsPerson"/> class with an existing PersonID (used internally for retrieval).
+            </summary>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsPerson.GetFullName">
+            <summary>
+            Returns person Full Name.
+            </summary>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsPerson.GetCountryName">
+            <summary>
+            Returns person Country Name.
+            </summary>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsPerson.AddNewPerson(ClinicBusinessLayer.clsPerson)">
+            <summary>
+            Adds a new person record to the database.
+            </summary>
+            <param name="person">The person object containing the details to add.</param>
+            <returns>The newly created PersonID. Returns -1 if an error occurs.</returns>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsPerson.DeletePerson(System.Int32)">
+            <summary>
+            Deletes a person record from the database.
+            </summary>
+            <param name="personID">The ID of the person to delete.</param>
+            <returns>True if deletion was successful, otherwise false.</returns>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsPerson.UpdatePerson(ClinicBusinessLayer.clsPerson)">
+            <summary>
+            Updates an existing person's information in the database.
+            </summary>
+            <param name="person">The person object containing updated data.</param>
+            <returns>True if the update was successful, otherwise false.</returns>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsPerson.FindPerson(System.Int32)">
+            <summary>
+            Finds a person in the database by their ID.
+            </summary>
+            <param name="personID">The unique ID of the person to find.</param>
+            <returns>A <see cref="T:ClinicBusinessLayer.clsPerson"/> object if found, otherwise null.</returns>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsPerson.GetAllPersons">
+            <summary>
+            Retrieves all persons from the database.
+            </summary>
+            <returns>A <see cref="T:System.Data.DataTable"/> containing all person records. Returns an empty DataTable if an error occurs.</returns>
+        </member>
+        <member name="T:ClinicBusinessLayer.clsPrescription">
+            <summary>
+            Represents a prescription in the clinic system and provides methods
+            for creating, updating, deleting, and retrieving prescription data.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsPrescription.PrescriptionID">
+            <summary>
+            Gets the unique identifier of the prescription.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsPrescription.MedicationName">
+            <summary>
+            Gets or sets the name of the prescribed medication.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsPrescription.Dosage">
+            <summary>
+            Gets or sets the dosage information for the prescription.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsPrescription.Frequency">
+            <summary>
+            Gets or sets the frequency at which the medication should be taken.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsPrescription.StartDate">
+            <summary>
+            Gets or sets the date when the prescription starts.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsPrescription.EndDate">
+            <summary>
+            Gets or sets the date when the prescription ends.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsPrescription.SpecialInstructions">
+            <summary>
+            Gets or sets any additional or special instructions for the medication.
+            Can be null.
+            </summary>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsPrescription.#ctor(System.String,System.String,System.String,System.DateTime,System.DateTime,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:ClinicBusinessLayer.clsPrescription"/> class for adding a new prescription.
+            </summary>
+            <param name="medicationName">The name of the medication.</param>
+            <param name="dosage">The dosage of the medication.</param>
+            <param name="frequency">The frequency at which the medication should be taken.</param>
+            <param name="startDate">The start date of the prescription.</param>
+            <param name="endDate">The end date of the prescription.</param>
+            <param name="specialInstructions">Any special instructions (can be null).</param>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsPrescription.#ctor(System.Int32,System.String,System.String,System.String,System.DateTime,System.DateTime,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:ClinicBusinessLayer.clsPrescription"/> class with an existing PrescriptionID.
+            Used internally for retrieving prescriptions from the database.
+            </summary>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsPrescription.AddNewPrescription(ClinicBusinessLayer.clsPrescription)">
+            <summary>
+            Adds a new prescription record to the database.
+            </summary>
+            <param name="prescription">The prescription object containing the details to add.</param>
+            <returns>The newly created PrescriptionID. Returns -1 if an error occurs.</returns>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsPrescription.DeletePrescription(System.Int32)">
+            <summary>
+            Deletes a prescription record from the database.
+            </summary>
+            <param name="prescriptionID">The ID of the prescription to delete.</param>
+            <returns>True if the deletion was successful, otherwise false.</returns>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsPrescription.UpdatePrescription(ClinicBusinessLayer.clsPrescription)">
+            <summary>
+            Updates an existing prescription record in the database.
+            </summary>
+            <param name="prescription">The prescription object containing updated data.</param>
+            <returns>True if the update was successful, otherwise false.</returns>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsPrescription.FindPrescription(System.Int32)">
+            <summary>
+            Finds a prescription record by its ID.
+            </summary>
+            <param name="prescriptionID">The ID of the prescription to find.</param>
+            <returns>A <see cref="T:ClinicBusinessLayer.clsPrescription"/> object if found, otherwise null.</returns>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsPrescription.GetAllPrescriptions">
+            <summary>
+            Retrieves all prescriptions from the database.
+            </summary>
+            <returns>A <see cref="T:System.Data.DataTable"/> containing all prescription records. Returns an empty DataTable if an error occurs.</returns>
+        </member>
+        <member name="T:ClinicBusinessLayer.clsSecurity">
+            <summary>
+            Provides security-related utilities such as password hashing and verification.
+            </summary>
+            <remarks>
+            This class includes methods for hashing passwords using SHA256 
+            and checking whether a password is already hashed (Base64-encoded).
+            </remarks>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsSecurity.HashPassword(System.String)">
+            <summary>
+            Hashes a password using SHA256 if it's not already Base64-encoded (i.e., already hashed).
+            </summary>
+            <param name="password">The plain or hashed password.</param>
+            <returns>Base64-encoded SHA256 hash string.</returns>
+            <exception cref="T:System.ArgumentException">Thrown when the password is null or empty.</exception>
+        </member>
+        <member name="T:ClinicBusinessLayer.clsActivitySystemLog">
+            <summary>
+            Provides business logic for managing system activity logs, including creation,
+            retrieval, update, and deletion of log records.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsActivitySystemLog.LogID">
+            <summary>
+            Gets the unique identifier for the system log record.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsActivitySystemLog.UserID">
+            <summary>
+            Gets or sets the ID of the user who performed the operation.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsActivitySystemLog.OperationType">
+            <summary>
+            Gets or sets the type of operation performed (e.g., "Login", "AddPatient", "DeleteAppointment").
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsActivitySystemLog.DateTime">
+            <summary>
+            Gets or sets the date and time of the logged activity.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsActivitySystemLog.Details">
+            <summary>
+            Gets or sets detailed information describing the logged operation.
+            </summary>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsActivitySystemLog.#ctor(System.Int32,System.String,System.DateTime,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:ClinicBusinessLayer.clsActivitySystemLog"/> class
+            with required parameters for creating a new log entry.
+            </summary>
+            <param name="userID">The ID of the user performing the operation.</param>
+            <param name="operationType">The type of the performed operation.</param>
+            <param name="dateTime">The date and time when the operation occurred.</param>
+            <param name="details">Detailed description of the operation.</param>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsActivitySystemLog.AddNewActivitySystemLog(ClinicBusinessLayer.clsActivitySystemLog)">
+            <summary>
+            Adds a new system log entry to the database.
+            </summary>
+            <param name="systemLog">An instance of <see cref="T:ClinicBusinessLayer.clsActivitySystemLog"/> containing log details.</param>
+            <returns>The ID of the newly created log entry.</returns>
+            <exception cref="T:System.Exception">Thrown if an error occurs while inserting the log record.</exception>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsActivitySystemLog.GetAllActivitySystemLogs">
+            <summary>
+            Retrieves all system log entries from the database.
+            </summary>
+            <returns>
+            A <see cref="T:System.Data.DataTable"/> containing all system logs; may be empty if no logs are found.
+            </returns>
+            <exception cref="T:System.Exception">Thrown if an error occurs while retrieving the records.</exception>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsActivitySystemLog.Log(System.Int32,System.String,System.String)">
+            <summary>
+            Creates and inserts a new system log entry for the specified user and operation.
+            </summary>
+            <param name="userID">The ID of the user performing the operation.</param>
+            <param name="operationType">The type of the operation being logged.</param>
+            <param name="details">Additional information about the operation.</param>
+            <returns>The ID of the newly inserted log entry.</returns>
+            <exception cref="T:System.Exception">Thrown if an error occurs while logging the operation.</exception>
+        </member>
+        <member name="T:ClinicBusinessLayer.clsUser">
+            <summary>
+            Represents the business logic for managing users in the clinic system.
+            </summary>
+            <remarks>
+            This class provides methods for adding, updating, deleting, and retrieving user data.
+            It also handles password hashing and connections between users and their associated persons.
+            </remarks>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsUser.UserID">
+            <summary>
+            Gets the unique identifier of the user.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsUser.PersonID">
+            <summary>
+            Gets the ID of the associated person record.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsUser.UserName">
+            <summary>
+            Gets or sets the username used for login.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsUser.Password">
+            <summary>
+            Gets or sets the user's password (stored as a hash in the database).
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsUser.Permissions">
+            <summary>
+            Gets or sets the user's permission level in the system.
+            </summary>
+        </member>
+        <member name="P:ClinicBusinessLayer.clsUser.Person">
+            <summary>
+            Gets the associated <see cref="T:ClinicBusinessLayer.clsPerson"/> object for this user.
+            </summary>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsUser.#ctor(System.Int32,System.String,System.String,System.Int32)">
+            <summary>
+            Initializes a new instance of the <see cref="T:ClinicBusinessLayer.clsUser"/> class for creating a new user.
+            </summary>
+            <param name="personID">The associated person's ID.</param>
+            <param name="userName">The username for the new user.</param>
+            <param name="password">The plain-text password (will be hashed before saving).</param>
+            <param name="permissions">The user's permission level.</param>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsUser.#ctor(System.Int32,System.Int32,System.String,System.String,System.Int32)">
+            <summary>
+            Initializes a new instance of the <see cref="T:ClinicBusinessLayer.clsUser"/> class with full data (used internally when fetching from database).
+            </summary>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsUser.AddNewUser(ClinicBusinessLayer.clsUser)">
+            <summary>
+            Adds a new user to the database.
+            </summary>
+            <param name="user">The user object to be added.</param>
+            <returns>The newly created user's ID. Returns -1 if an error occurs.</returns>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsUser.DeleteUser(System.Int32)">
+            <summary>
+            Deletes a user from the database by their ID.
+            </summary>
+            <param name="userID">The ID of the user to delete.</param>
+            <returns><c>true</c> if the deletion was successful; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsUser.UpdateUser(ClinicBusinessLayer.clsUser)">
+            <summary>
+            Updates the information of an existing user in the database.
+            </summary>
+            <param name="user">The user object containing updated data.</param>
+            <returns><c>true</c> if the update was successful; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsUser.FindUser(System.Int32)">
+            <summary>
+            Finds a user in the database by their unique UserID.
+            </summary>
+            <param name="userID">The ID of the user to find.</param>
+            <returns>A <see cref="T:ClinicBusinessLayer.clsUser"/> object if found; otherwise, <c>null</c>.</returns>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsUser.FindUser(System.String)">
+            <summary>
+            Finds a user in the database by their User Name.
+            </summary>
+            <param name="userName">The User Name of the user to find.</param>
+            <returns>A <see cref="T:ClinicBusinessLayer.clsUser"/> object if found; otherwise, <c>null</c>.</returns>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsUser.FindUser(System.String,System.String)">
+            <summary>
+            Finds a user in the database using their username and password.
+            </summary>
+            <param name="userName">The username of the user.</param>
+            <param name="password">The plain-text password (will be hashed before comparison).</param>
+            <returns>A <see cref="T:ClinicBusinessLayer.clsUser"/> object if found; otherwise, <c>null</c>.</returns>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsUser.FindUserByPersonID(System.Int32)">
+            <summary>
+            Finds a user in the database by PersonID.
+            </summary>
+            <param name="personID">The personID of the user to find.</param>
+            <returns>A <see cref="T:ClinicBusinessLayer.clsUser"/> object if found; otherwise, <c>null</c>.</returns>
+        </member>
+        <member name="M:ClinicBusinessLayer.clsUser.GetAllUsers">
+            <summary>
+            Retrieves all users from the database.
+            </summary>
+            <returns>A <see cref="T:System.Data.DataTable"/> containing all users. Returns an empty DataTable if an error occurs.</returns>
+        </member>
+    </members>
+</doc>

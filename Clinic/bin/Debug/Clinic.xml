@@ -1,0 +1,1063 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Clinic</name>
+    </assembly>
+    <members>
+        <member name="F:Clinic.Doctors.Controls.ctrlDoctorCard.components">
+            <summary> 
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:Clinic.Doctors.Controls.ctrlDoctorCard.Dispose(System.Boolean)">
+            <summary> 
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:Clinic.Doctors.Controls.ctrlDoctorCard.InitializeComponent">
+            <summary> 
+            Required method for Designer support - do not modify 
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="F:Clinic.Doctors.frmAddNewDoctor.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:Clinic.Doctors.frmAddNewDoctor.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:Clinic.Doctors.frmAddNewDoctor.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="F:Clinic.Doctors.frmUpdateDoctor.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:Clinic.Doctors.frmUpdateDoctor.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:Clinic.Doctors.frmUpdateDoctor.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="T:Clinic.Doctors.frmDoctorsScreen">
+            <summary>
+            Represents the Doctors screen form in the clinic management system.
+            </summary>
+            <remarks>
+            This form allows users to manage Doctors.
+            </remarks>
+        </member>
+        <member name="M:Clinic.Doctors.frmDoctorsScreen.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Clinic.Doctors.frmDoctorsScreen"/> class.
+            </summary>
+        </member>
+        <member name="F:Clinic.Doctors.frmDoctorsScreen.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:Clinic.Doctors.frmDoctorsScreen.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:Clinic.Doctors.frmDoctorsScreen.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="F:Clinic.Doctors.frmShowDoctorInfo.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:Clinic.Doctors.frmShowDoctorInfo.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:Clinic.Doctors.frmShowDoctorInfo.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="T:Clinic.GlobalClasses.clsEncryptionHelper">
+            <summary>
+            Provides helper methods for encrypting and decrypting strings
+            </summary>
+            <remarks>
+            This class allows secure storage of sensitive information such as passwords or keys
+            by encrypting the data specific to the current user.
+            </remarks>
+        </member>
+        <member name="M:Clinic.GlobalClasses.clsEncryptionHelper.Encrypt(System.String)">
+            <summary>
+            Encrypts the specified plain text using the Windows Data Protection API (DPAPI).
+            </summary>
+            <param name="textToEncrypt">The plain text string to be encrypted.</param>
+            <returns>
+            A base64-encoded string representing the encrypted data.
+            Returns an empty string if the input is null or empty.
+            </returns>
+        </member>
+        <member name="M:Clinic.GlobalClasses.clsEncryptionHelper.Decrypt(System.String)">
+            <summary>
+            Decrypts a previously encrypted string using the Windows Data Protection API (DPAPI).
+            </summary>
+            <param name="encryptedText">The base64-encoded string to decrypt.</param>
+            <returns>
+            The original plain text string.
+            Returns an empty string if the input is null, empty, or invalid.
+            </returns>
+        </member>
+        <member name="T:Clinic.GlobalClasses.clsGlobal">
+            <summary>
+            Provides global variables and helper methods for managing 
+            user credentials and the currently logged-in user in the clinic system.
+            </summary>
+        </member>
+        <member name="P:Clinic.GlobalClasses.clsGlobal.currentUser">
+            <summary>
+            Gets or sets the currently logged-in user.
+            This property can be accessed globally within the application.
+            </summary>
+        </member>
+        <member name="P:Clinic.GlobalClasses.clsGlobal.mainForm">
+            <summary>
+            Gets or sets the application's main form instance.
+            </summary>
+        </member>
+        <member name="M:Clinic.GlobalClasses.clsGlobal.SaveUserCredentials(System.String,System.String,System.Boolean)">
+            <summary>
+            Saves the user's login credentials to application settings.
+            </summary>
+            <param name="userName">The username of the user to save.</param>
+            <param name="password">The user's password to save. It will be encrypted before saving.</param>
+            <param name="rememberMe">Indicates whether to remember the user's credentials for future sessions.</param>
+            <remarks>
+            The password is encrypted using <see cref="T:Clinic.GlobalClasses.clsEncryptionHelper"/> before being saved 
+            to ensure credentials are not stored in plain text.
+            </remarks>
+        </member>
+        <member name="M:Clinic.GlobalClasses.clsGlobal.LoadUserCredentials(System.String@,System.String@,System.Boolean@)">
+            <summary>
+            Loads the user's login credentials from application settings.
+            </summary>
+            <param name="userName">Outputs the saved username.</param>
+            <param name="password">Outputs the saved password after decrypting it.</param>
+            <param name="rememberMe">Outputs whether the user opted to remember credentials.</param>
+        </member>
+        <member name="T:Clinic.GlobalClasses.clsLogger">
+            <summary>
+            Provides centralized logging functionality for both system errors and user activities.
+            </summary>
+            <remarks>
+            This class ensures that all system errors and user activities are logged consistently,
+            with automatic fallback to file system logging in case of database failure.
+            </remarks>
+        </member>
+        <member name="M:Clinic.GlobalClasses.clsLogger.LogSystemError(System.String,System.String,System.Exception)">
+            <summary>
+            Logs detailed information about a system error, including the class name, method name,
+            and full exception details, into the system error log.
+            </summary>
+            <param name="className">The name of the class where the error occurred.</param>
+            <param name="methodName">The name of the method where the error occurred.</param>
+            <param name="ex">The exception object that contains error details.</param>
+            <remarks>
+            This method sends the error details to <see cref="M:ClinicBusinessLayer.clsErrorSystemLog.AddNewErrorSystemLog(ClinicBusinessLayer.clsErrorSystemLog)"/>,
+            which attempts to record the error in the database.
+            <para>
+            If the database logging operation fails, 
+            the <see cref="T:ClinicBusinessLayer.clsErrorSystemLog"/> class automatically writes the error details 
+            to the file system (as a text log) to ensure no error is lost.
+            </para>
+            </remarks>
+        </member>
+        <member name="M:Clinic.GlobalClasses.clsLogger.LogSystemActivity(System.String,System.String)">
+            <summary>
+            Logs an application activity (such as Add, Update, Delete, or Login) 
+            into the system activity log.
+            </summary>
+            <param name="actionName">The name of the performed action (e.g., "Add New Person").</param>
+            <param name="details">A detailed description of the performed action.</param>
+            <remarks>
+            If the activity logging fails, this method automatically logs the failure 
+            into the system error log to ensure no exception goes untracked.
+            </remarks>
+        </member>
+        <member name="T:Clinic.GlobalClasses.clsMessage">
+            <summary>
+            Provides helper methods for displaying standardized message boxes across the application.
+            </summary>
+            <remarks>
+            This class centralizes message box handling to ensure consistent appearance and behavior 
+            for user notifications, such as errors and information messages.
+            </remarks>
+        </member>
+        <member name="M:Clinic.GlobalClasses.clsMessage.ShowError(System.String)">
+            <summary>
+            Displays an error message to the user in a message box with an error icon.
+            </summary>
+            <param name="message">The error message text to display.</param>
+            <remarks>
+            Use this method to inform the user about critical issues, exceptions, or invalid operations.
+            <para>Example usage:</para>
+            <code>
+            clsMessage.ShowError("An unexpected error occurred while saving data.");
+            </code>
+            </remarks>
+        </member>
+        <member name="M:Clinic.GlobalClasses.clsMessage.ShowInfo(System.String)">
+            <summary>
+            Displays an informational message to the user in a message box with an information icon.
+            </summary>
+            <param name="message">The informational message text to display.</param>
+            <remarks>
+            Use this method to notify the user about successful operations or general information.
+            <para>Example usage:</para>
+            <code>
+            clsMessage.ShowInfo("The record was saved successfully.");
+            </code>
+            </remarks>
+        </member>
+        <member name="T:Clinic.GlobalClasses.clsUtil">
+            <summary>
+            Provides utility methods for performing common file, folder, and GUID operations 
+            used across the clinic management system.
+            </summary>
+            <remarks>
+            This class centralizes helper functions such as folder creation, GUID generation, 
+            and image file management. It also includes integrated error logging to ensure 
+            reliability and maintainability.
+            </remarks>
+        </member>
+        <member name="M:Clinic.GlobalClasses.clsUtil.CreateFolderIfDoesNotExit(System.String)">
+            <summary>
+            Creates a folder if it does not already exist at the specified path.
+            </summary>
+            <param name="folderPath">The full path of the folder to check or create.</param>
+            <returns>
+            <see langword="true"/> if the folder exists or was successfully created; 
+            otherwise, <see langword="false"/> if an error occurred.
+            </returns>
+            <remarks>
+            If folder creation fails, the method logs the exception in the system error log 
+            and shows a user-friendly error message.
+            <para>Example:</para>
+            <code>
+            bool created = clsUtil.CreateFolderIfDoesNotExit(@"C:\Clinic-People-Images\");
+            </code>
+            </remarks>
+        </member>
+        <member name="M:Clinic.GlobalClasses.clsUtil.GenerateGUID">
+            <summary>
+            Generates a new globally unique identifier (GUID) as a string.
+            </summary>
+            <returns>A string representing the newly generated GUID.</returns>
+            <remarks>
+            GUIDs are often used to generate unique file names or identifiers that 
+            prevent collisions in storage or databases.
+            <para>Example:</para>
+            <code>
+            string uniqueID = clsUtil.GenerateGUID();
+            </code>
+            </remarks>
+        </member>
+        <member name="M:Clinic.GlobalClasses.clsUtil.ReplaceFileNameWithGUID(System.String)">
+            <summary>
+            Replaces a given file name with a new one generated using a GUID while keeping the same file extension.
+            </summary>
+            <param name="sourceFile">The original file path (used to extract the extension).</param>
+            <returns>
+            A new file name consisting of a GUID and the original file's extension.
+            </returns>
+            <remarks>
+            This method is useful for ensuring unique file names when saving user-uploaded files.
+            <para>Example:</para>
+            <code>
+            string newFileName = clsUtil.ReplaceFileNameWithGUID(@"C:\Images\photo.png");
+            // Output example: "3f2504e0-4f89-11d3-9a0c-0305e82c3301.png"
+            </code>
+            </remarks>
+        </member>
+        <member name="M:Clinic.GlobalClasses.clsUtil.CopyImageToProjetcImagesFolder(System.String@)">
+            <summary>
+            Copies an image file to the clinic's designated images folder and assigns it a unique name.
+            </summary>
+            <param name="sourceFile">
+            A reference to the original image file path. 
+            This parameter will be updated with the new destination path after the copy operation.
+            </param>
+            <returns>
+            <see langword="true"/> if the image was copied successfully; otherwise, <see langword="false"/>.
+            </returns>
+            <remarks>
+            The method ensures the destination folder exists, generates a unique file name, 
+            and logs any exceptions that occur during the copy process.
+            <para>Example:</para>
+            <code>
+            string imagePath = @"C:\Temp\profile.png";
+            if (clsUtil.CopyImageToProjetcImagesFolder(ref imagePath))
+            {
+                // imagePath now contains the new path in the project images folder.
+            }
+            </code>
+            </remarks>
+        </member>
+        <member name="T:Clinic.GlobalClasses.clsValidation">
+            <summary>
+            Provides validation methods for verifying user input formats across the clinic system.
+            </summary>
+            <remarks>
+            This class currently supports validation for email addresses using regular expressions.
+            It can be extended in the future to include validation for phone numbers, passwords, and other input fields.
+            </remarks>
+        </member>
+        <member name="M:Clinic.GlobalClasses.clsValidation.ValidateEmail(System.String)">
+            <summary>
+            Validates whether the specified string is in a proper email address format.
+            </summary>
+            <param name="emailAddress">The email address to validate.</param>
+            <returns>
+            <see langword="true"/> if the email address matches the expected format; 
+            otherwise, <see langword="false"/>.
+            </returns>
+            <remarks>
+            The method uses a regular expression pattern to ensure the email contains valid 
+            characters, an '@' symbol, and a proper domain structure.
+            <para>Example:</para>
+            <code>
+            bool isValid = clsValidation.ValidateEmail("user@example.com");
+            // Returns true
+            
+            bool invalid = clsValidation.ValidateEmail("user@@example..com");
+            // Returns false
+            </code>
+            </remarks>
+        </member>
+        <member name="T:Clinic.frmLoginScreen">
+            <summary>
+            Represents the login screen of the clinic management system.
+            Provides user authentication and access to the main application.
+            </summary>
+        </member>
+        <member name="M:Clinic.frmLoginScreen.#ctor">
+            <summary>
+            Initializes the login screen and its UI components.
+            </summary>
+        </member>
+        <member name="M:Clinic.frmLoginScreen._ShowInvalidLoginMessage">
+            Displays an error message when login credentials are invalid.
+        </member>
+        <member name="M:Clinic.frmLoginScreen._LogSuccessfulLogin">
+            Logs successful login activity for the current user.
+        </member>
+        <member name="F:Clinic.frmLoginScreen.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:Clinic.frmLoginScreen.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:Clinic.frmLoginScreen.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="F:Clinic.Main.frmMainScreen.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:Clinic.Main.frmMainScreen.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:Clinic.Main.frmMainScreen.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="T:Clinic.Persons.Controls.ctrlPersonCard">
+            <summary>
+            Represents a UserControl that displays a person's information in a card-like layout.
+            </summary>
+            <remarks>
+            This control is used to show details such as name, date of birth, gender, country,
+            email, address, and profile image of a person. It also allows editing the person's information.
+            </remarks>
+        </member>
+        <member name="M:Clinic.Persons.Controls.ctrlPersonCard.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Clinic.Persons.Controls.ctrlPersonCard"/> class.
+            </summary>
+        </member>
+        <member name="M:Clinic.Persons.Controls.ctrlPersonCard.LoadPersonInfo(ClinicBusinessLayer.clsPerson)">
+            <summary>
+            Loads the specified person's information into the card.
+            </summary>
+            <param name="person">The person object to load.</param>
+        </member>
+        <member name="M:Clinic.Persons.Controls.ctrlPersonCard.llEditPersonInfo_LinkClicked(System.Object,System.Windows.Forms.LinkLabelLinkClickedEventArgs)">
+            <summary>
+            Handles the link click event to edit the person's information.
+            </summary>
+        </member>
+        <member name="F:Clinic.Persons.Controls.ctrlPersonCard.components">
+            <summary> 
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:Clinic.Persons.Controls.ctrlPersonCard.Dispose(System.Boolean)">
+            <summary> 
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:Clinic.Persons.Controls.ctrlPersonCard.InitializeComponent">
+            <summary> 
+            Required method for Designer support - do not modify 
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="T:Clinic.Persons.Controls.ctrlPersonCardWithFilter">
+            <summary>
+            Provides a control that allows searching, selecting, and displaying person information with filtering options.
+            </summary>
+        </member>
+        <member name="E:Clinic.Persons.Controls.ctrlPersonCardWithFilter.SelectedPerson">
+            <summary>
+            Occurs when a person is selected.
+            </summary>
+        </member>
+        <member name="P:Clinic.Persons.Controls.ctrlPersonCardWithFilter.SelectedPersonID">
+            <summary>
+            Gets the ID of the currently selected person.
+            </summary>
+        </member>
+        <member name="M:Clinic.Persons.Controls.ctrlPersonCardWithFilter.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Clinic.Persons.Controls.ctrlPersonCardWithFilter"/> class.
+            </summary>
+        </member>
+        <member name="M:Clinic.Persons.Controls.ctrlPersonCardWithFilter.ctrlPersonCardWithFilter_Load(System.Object,System.EventArgs)">
+            <summary>
+            Handles the Load event of the control and initializes its state.
+            </summary>
+        </member>
+        <member name="M:Clinic.Persons.Controls.ctrlPersonCardWithFilter.btnFindPerson_Click(System.Object,System.EventArgs)">
+            <summary>
+            Handles the Click event of the "Find Person" button.
+            </summary>
+        </member>
+        <member name="M:Clinic.Persons.Controls.ctrlPersonCardWithFilter.btnAddPerson_Click(System.Object,System.EventArgs)">
+            <summary>
+            Handles the Click event of the "Add Person" button.
+            </summary>
+        </member>
+        <member name="M:Clinic.Persons.Controls.ctrlPersonCardWithFilter.txbPersonID_KeyPress(System.Object,System.Windows.Forms.KeyPressEventArgs)">
+            <summary>
+            Ensures only numeric input is allowed for the Person ID textbox.
+            </summary>
+        </member>
+        <member name="F:Clinic.Persons.Controls.ctrlPersonCardWithFilter.components">
+            <summary> 
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:Clinic.Persons.Controls.ctrlPersonCardWithFilter.Dispose(System.Boolean)">
+            <summary> 
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:Clinic.Persons.Controls.ctrlPersonCardWithFilter.InitializeComponent">
+            <summary> 
+            Required method for Designer support - do not modify 
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="T:Clinic.Persons.frmAddUpdatePersonInfo">
+            <summary>
+            Represents the Add/Update Person form in the clinic management system.
+            </summary>
+            <remarks>
+            This form allows users to add new person records or update existing ones.
+            It includes features such as input validation, image handling, and logging system activities.
+            </remarks>
+        </member>
+        <member name="T:Clinic.Persons.frmAddUpdatePersonInfo.enMode">
+            <summary>
+            Represents the operation mode of the form (Add or Update).
+            </summary>
+        </member>
+        <member name="F:Clinic.Persons.frmAddUpdatePersonInfo.enMode.Add">
+            <summary>
+            Used for creating a new person record.
+            </summary>
+        </member>
+        <member name="F:Clinic.Persons.frmAddUpdatePersonInfo.enMode.Update">
+            <summary>
+            Used for editing an existing person record.
+            </summary>
+        </member>
+        <member name="F:Clinic.Persons.frmAddUpdatePersonInfo._Mode">
+            <summary>
+            Indicates the current mode (Add/Update) of the form.
+            </summary>
+        </member>
+        <member name="F:Clinic.Persons.frmAddUpdatePersonInfo._CurrentPerson">
+            <summary>
+            Holds the current person object being edited or created.
+            </summary>
+        </member>
+        <member name="F:Clinic.Persons.frmAddUpdatePersonInfo._OldImagePathToDelete">
+            <summary>
+            Stores the path of the image to delete after saving.
+            </summary>
+        </member>
+        <member name="M:Clinic.Persons.frmAddUpdatePersonInfo.GetPersonID">
+            <summary>
+            Retrieves the unique identifier (PersonID) of the current person being edited or added.
+            </summary>
+            <returns>
+            Returns the PersonID of the current person if available; otherwise, returns -1
+            to indicate that no person is currently loaded in the form.
+            </returns>
+        </member>
+        <member name="M:Clinic.Persons.frmAddUpdatePersonInfo.#ctor(ClinicBusinessLayer.clsPerson,Clinic.Persons.frmAddUpdatePersonInfo.enMode)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Clinic.Persons.frmAddUpdatePersonInfo"/> class.
+            </summary>
+            <param name="currentPerson">The current person object to edit (if update mode).</param>
+            <param name="mode">The form mode (Add or Update).</param>
+        </member>
+        <member name="M:Clinic.Persons.frmAddUpdatePersonInfo._LoadAllCountries">
+            <summary>
+            Loads all countries into the ComboBox.
+            </summary>
+        </member>
+        <member name="M:Clinic.Persons.frmAddUpdatePersonInfo._LoadDefaultImage">
+            <summary>
+            Sets the default image based on gender.
+            </summary>
+        </member>
+        <member name="M:Clinic.Persons.frmAddUpdatePersonInfo._LoadAddPerson">
+            <summary>
+            Loads the form in Add mode.
+            </summary>
+        </member>
+        <member name="M:Clinic.Persons.frmAddUpdatePersonInfo._LoadUpdatePerson">
+            <summary>
+            Loads the form in Update mode with current person data.
+            </summary>
+        </member>
+        <member name="M:Clinic.Persons.frmAddUpdatePersonInfo._UpdateDefaultImageIfNeeded">
+            <summary>
+            Ensures a default image is loaded if no valid image exists.
+            </summary>
+        </member>
+        <member name="M:Clinic.Persons.frmAddUpdatePersonInfo._ValidateRequiredValues">
+            <summary>
+            Validates that all required form fields are properly filled.
+            </summary>
+        </member>
+        <member name="F:Clinic.Persons.frmAddUpdatePersonInfo.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:Clinic.Persons.frmAddUpdatePersonInfo.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:Clinic.Persons.frmAddUpdatePersonInfo.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="T:Clinic.Persons.frmPersonsScreen">
+            <summary>
+            Represents the persons screen form in the clinic management system.
+            </summary>
+            <remarks>
+            This form allows users to manage persons.
+            </remarks>
+        </member>
+        <member name="M:Clinic.Persons.frmPersonsScreen.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Clinic.Persons.frmPersonsScreen"/> class.
+            </summary>
+        </member>
+        <member name="F:Clinic.Persons.frmPersonsScreen.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:Clinic.Persons.frmPersonsScreen.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:Clinic.Persons.frmPersonsScreen.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="T:Clinic.Persons.frmShowPersonInfo">
+            <summary>
+            Represents a form that displays detailed information about a specific person.
+            </summary>
+            <remarks>
+            This form is used in the clinic management system to show the information
+            of a person in a read-only manner using the ctrlPersonCard1 control.
+            </remarks>
+        </member>
+        <member name="M:Clinic.Persons.frmShowPersonInfo.#ctor(ClinicBusinessLayer.clsPerson)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Clinic.Persons.frmShowPersonInfo"/> class
+            with the specified person object.
+            </summary>
+            <param name="person">The person whose information will be displayed.</param>
+        </member>
+        <member name="F:Clinic.Persons.frmShowPersonInfo.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:Clinic.Persons.frmShowPersonInfo.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:Clinic.Persons.frmShowPersonInfo.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="M:Clinic.Program.Main">
+            <summary>
+            The main entry point for the application.
+            </summary>
+        </member>
+        <member name="T:Clinic.Properties.Resources">
+            <summary>
+              A strongly-typed resource class, for looking up localized strings, etc.
+            </summary>
+        </member>
+        <member name="P:Clinic.Properties.Resources.ResourceManager">
+            <summary>
+              Returns the cached ResourceManager instance used by this class.
+            </summary>
+        </member>
+        <member name="P:Clinic.Properties.Resources.Culture">
+            <summary>
+              Overrides the current thread's CurrentUICulture property for all
+              resource lookups using this strongly typed resource class.
+            </summary>
+        </member>
+        <member name="P:Clinic.Properties.Resources.AddNewPerosn">
+            <summary>
+              Looks up a localized resource of type System.Drawing.Bitmap.
+            </summary>
+        </member>
+        <member name="P:Clinic.Properties.Resources.AddUser">
+            <summary>
+              Looks up a localized resource of type System.Drawing.Bitmap.
+            </summary>
+        </member>
+        <member name="P:Clinic.Properties.Resources.agenda">
+            <summary>
+              Looks up a localized resource of type System.Drawing.Bitmap.
+            </summary>
+        </member>
+        <member name="P:Clinic.Properties.Resources.boy">
+            <summary>
+              Looks up a localized resource of type System.Drawing.Bitmap.
+            </summary>
+        </member>
+        <member name="P:Clinic.Properties.Resources.calendar__2_">
+            <summary>
+              Looks up a localized resource of type System.Drawing.Bitmap.
+            </summary>
+        </member>
+        <member name="P:Clinic.Properties.Resources.countries">
+            <summary>
+              Looks up a localized resource of type System.Drawing.Bitmap.
+            </summary>
+        </member>
+        <member name="P:Clinic.Properties.Resources.delete_friend">
+            <summary>
+              Looks up a localized resource of type System.Drawing.Bitmap.
+            </summary>
+        </member>
+        <member name="P:Clinic.Properties.Resources.Delete_Person">
+            <summary>
+              Looks up a localized resource of type System.Drawing.Bitmap.
+            </summary>
+        </member>
+        <member name="P:Clinic.Properties.Resources.doctor">
+            <summary>
+              Looks up a localized resource of type System.Drawing.Bitmap.
+            </summary>
+        </member>
+        <member name="P:Clinic.Properties.Resources.email">
+            <summary>
+              Looks up a localized resource of type System.Drawing.Bitmap.
+            </summary>
+        </member>
+        <member name="P:Clinic.Properties.Resources.location_pin">
+            <summary>
+              Looks up a localized resource of type System.Drawing.Bitmap.
+            </summary>
+        </member>
+        <member name="P:Clinic.Properties.Resources.lock__1_">
+            <summary>
+              Looks up a localized resource of type System.Drawing.Bitmap.
+            </summary>
+        </member>
+        <member name="P:Clinic.Properties.Resources.log_file">
+            <summary>
+              Looks up a localized resource of type System.Drawing.Bitmap.
+            </summary>
+        </member>
+        <member name="P:Clinic.Properties.Resources.medical_appointment">
+            <summary>
+              Looks up a localized resource of type System.Drawing.Bitmap.
+            </summary>
+        </member>
+        <member name="P:Clinic.Properties.Resources.patient">
+            <summary>
+              Looks up a localized resource of type System.Drawing.Bitmap.
+            </summary>
+        </member>
+        <member name="P:Clinic.Properties.Resources.Persons">
+            <summary>
+              Looks up a localized resource of type System.Drawing.Bitmap.
+            </summary>
+        </member>
+        <member name="P:Clinic.Properties.Resources.phone">
+            <summary>
+              Looks up a localized resource of type System.Drawing.Bitmap.
+            </summary>
+        </member>
+        <member name="P:Clinic.Properties.Resources.search">
+            <summary>
+              Looks up a localized resource of type System.Drawing.Bitmap.
+            </summary>
+        </member>
+        <member name="P:Clinic.Properties.Resources.Update_Person">
+            <summary>
+              Looks up a localized resource of type System.Drawing.Bitmap.
+            </summary>
+        </member>
+        <member name="P:Clinic.Properties.Resources.user__1_">
+            <summary>
+              Looks up a localized resource of type System.Drawing.Bitmap.
+            </summary>
+        </member>
+        <member name="P:Clinic.Properties.Resources.user__2_">
+            <summary>
+              Looks up a localized resource of type System.Drawing.Bitmap.
+            </summary>
+        </member>
+        <member name="P:Clinic.Properties.Resources.Users">
+            <summary>
+              Looks up a localized resource of type System.Drawing.Bitmap.
+            </summary>
+        </member>
+        <member name="P:Clinic.Properties.Resources.Version_1_0">
+            <summary>
+              Looks up a localized resource of type System.Drawing.Bitmap.
+            </summary>
+        </member>
+        <member name="P:Clinic.Properties.Resources.woman">
+            <summary>
+              Looks up a localized resource of type System.Drawing.Bitmap.
+            </summary>
+        </member>
+        <member name="T:Clinic.SystemLogs.frmActivitySystemLogs">
+            <summary>
+            Form to display and manage activity system logs.
+            </summary>
+        </member>
+        <member name="M:Clinic.SystemLogs.frmActivitySystemLogs.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Clinic.SystemLogs.frmActivitySystemLogs"/> class.
+            </summary>
+        </member>
+        <member name="F:Clinic.SystemLogs.frmActivitySystemLogs.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:Clinic.SystemLogs.frmActivitySystemLogs.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:Clinic.SystemLogs.frmActivitySystemLogs.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="T:Clinic.SystemLogs.frmErrorSystemLogs">
+            <summary>
+            Form to display and manage error system logs.
+            </summary>
+        </member>
+        <member name="M:Clinic.SystemLogs.frmErrorSystemLogs.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Clinic.SystemLogs.frmErrorSystemLogs"/> class.
+            </summary>
+        </member>
+        <member name="F:Clinic.SystemLogs.frmErrorSystemLogs.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:Clinic.SystemLogs.frmErrorSystemLogs.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:Clinic.SystemLogs.frmErrorSystemLogs.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="T:Clinic.Users.Controls.ctrlUserCard">
+            <summary>
+            User control to display a user card with user and person information.
+            </summary>
+        </member>
+        <member name="M:Clinic.Users.Controls.ctrlUserCard.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Clinic.Users.Controls.ctrlUserCard"/> class.
+            </summary>
+        </member>
+        <member name="M:Clinic.Users.Controls.ctrlUserCard.LoadUserInfo(ClinicBusinessLayer.clsUser)">
+            <summary>
+            Loads the user information into the control.
+            </summary>
+            <param name="user">The user object containing user and person details.</param>
+        </member>
+        <member name="F:Clinic.Users.Controls.ctrlUserCard.components">
+            <summary> 
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:Clinic.Users.Controls.ctrlUserCard.Dispose(System.Boolean)">
+            <summary> 
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:Clinic.Users.Controls.ctrlUserCard.InitializeComponent">
+            <summary> 
+            Required method for Designer support - do not modify 
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="T:Clinic.Users.frmAddNewUser">
+            <summary>
+            Form to add a new user to the system.
+            </summary>
+        </member>
+        <member name="M:Clinic.Users.frmAddNewUser.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Clinic.Users.frmAddNewUser"/> class.
+            </summary>
+        </member>
+        <member name="M:Clinic.Users.frmAddNewUser.frmAddUser_Load(System.Object,System.EventArgs)">
+            <summary>
+            Handles the Load event of the form.
+            Initializes UI state and subscribes to person selection event.
+            </summary>
+        </member>
+        <member name="M:Clinic.Users.frmAddNewUser.btnSave_Click(System.Object,System.EventArgs)">
+            <summary>
+            Event: Click on Save button, adds new user.
+            </summary>
+        </member>
+        <member name="M:Clinic.Users.frmAddNewUser.btnCancel_Click(System.Object,System.EventArgs)">
+            <summary>
+            Event: Click on Cancel button, closes the form.
+            </summary>
+        </member>
+        <member name="F:Clinic.Users.frmAddNewUser.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:Clinic.Users.frmAddNewUser.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:Clinic.Users.frmAddNewUser.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="M:Clinic.Users.frmChangePassword.#ctor(ClinicBusinessLayer.clsUser)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Clinic.Users.frmChangePassword"/> form.
+            </summary>
+            <remarks>
+            This constructor sets up the form components that allow the current user 
+            to securely change their account password.
+            </remarks>
+        </member>
+        <member name="F:Clinic.Users.frmChangePassword.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:Clinic.Users.frmChangePassword.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:Clinic.Users.frmChangePassword.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="T:Clinic.Users.frmShowUserInfo">
+            <summary>
+            Form to display information about the currently logged-in user.
+            </summary>
+        </member>
+        <member name="M:Clinic.Users.frmShowUserInfo.#ctor(ClinicBusinessLayer.clsUser)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Clinic.Users.frmShowUserInfo"/> form.
+            </summary>
+            <param name="user">The currently logged-in user to display.</param>
+            <remarks>
+            This constructor sets up the form components that display information 
+            about the currently logged-in user.
+            </remarks>
+        </member>
+        <member name="F:Clinic.Users.frmShowUserInfo.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:Clinic.Users.frmShowUserInfo.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:Clinic.Users.frmShowUserInfo.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="T:Clinic.Users.frmUsersScreen">
+            <summary>
+            Represents the Users screen form in the clinic management system.
+            </summary>
+            <remarks>
+            This form allows users to manage Users.
+            </remarks>
+        </member>
+        <member name="M:Clinic.Users.frmUsersScreen.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Clinic.Users.frmUsersScreen"/> class.
+            </summary>
+        </member>
+        <member name="F:Clinic.Users.frmUsersScreen.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:Clinic.Users.frmUsersScreen.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:Clinic.Users.frmUsersScreen.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="T:Clinic.Users.frmUpdateUser">
+            <summary>
+            Form to update user information and change password.
+            </summary>
+        </member>
+        <member name="M:Clinic.Users.frmUpdateUser.#ctor(ClinicBusinessLayer.clsUser)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Clinic.Users.frmUpdateUser"/> class.
+            </summary>
+            <param name="user">The user object to be updated.</param>
+        </member>
+        <member name="F:Clinic.Users.frmUpdateUser.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:Clinic.Users.frmUpdateUser.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:Clinic.Users.frmUpdateUser.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+    </members>
+</doc>
