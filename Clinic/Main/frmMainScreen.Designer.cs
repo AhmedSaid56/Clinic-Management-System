@@ -74,6 +74,7 @@
             this.btAppointments.TabIndex = 0;
             this.btAppointments.Text = "Appointments";
             this.btAppointments.UseVisualStyleBackColor = false;
+            this.btAppointments.Click += new System.EventHandler(this.btAppointments_Click);
             // 
             // btnSettings
             // 

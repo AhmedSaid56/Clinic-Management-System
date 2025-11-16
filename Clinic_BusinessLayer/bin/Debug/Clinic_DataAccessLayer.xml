@@ -62,16 +62,6 @@
             </returns>
             <exception cref="T:System.Exception">Thrown if a database error occurs while retrieving appointments.</exception>
         </member>
-        <member name="M:Clinic_DataAccessLayer.DataAccess.clsAppointmentDataAccess.GetAppointmentsByStatus(Clinic_DataAccessLayer.Models.AppointmentStatus)">
-            <summary>
-            Retrieves all appointments from the database that match the specified status.
-            </summary>
-            <param name="status">The appointment status to filter by.</param>
-            <returns>
-            A DataTable containing appointments with the specified status if found; otherwise, an empty DataTable.
-            </returns>
-            <exception cref="T:System.Exception">Thrown if a database error occurs while retrieving appointments by status.</exception>
-        </member>
         <member name="M:Clinic_DataAccessLayer.DataAccess.clsAppointmentDataAccess.UpdateNoShowAppointments">
             <summary>
             Updates the status of appointments that are past their scheduled time and not marked as 'No Show'.
@@ -543,21 +533,7 @@
         <member name="M:Clinic_DataAccessLayer.Models.clsAppointmentModel.#ctor">
             <summary>
             Initializes a new instance of the <see cref="T:Clinic_DataAccessLayer.Models.clsAppointmentModel"/> class
-            with the default appointment status set to <see cref="F:Clinic_DataAccessLayer.Models.AppointmentStatus.Pending"/>.
             </summary>
-        </member>
-        <member name="M:Clinic_DataAccessLayer.Models.clsAppointmentModel.#ctor(System.Int32,System.Int32,System.Int32,System.DateTime,Clinic_DataAccessLayer.Models.AppointmentStatus,System.Int32,System.Int32)">
-            <summary>
-            Initializes a new instance of the <see cref="T:Clinic_DataAccessLayer.Models.clsAppointmentModel"/> class
-            with specified property values.
-            </summary>
-            <param name="appointmentID">The unique identifier for the appointment.</param>
-            <param name="patientID">The unique identifier of the patient associated with the appointment.</param>
-            <param name="doctorID">The unique identifier of the doctor assigned to the appointment.</param>
-            <param name="appointmentDateTime">The exact date and time of the appointment.</param>
-            <param name="status">The current status of the appointment.</param>
-            <param name="medicalRecordID">The identifier of the related medical record, if available.</param>
-            <param name="paymentID">The identifier of the associated payment record, if available.</param>
         </member>
         <member name="T:Clinic_DataAccessLayer.Models.clsDoctorModel">
             <summary>
@@ -973,7 +949,7 @@
         </member>
         <member name="F:Clinic_DataAccessLayer.Models.AppointmentStatus.Canceled">
             <summary>
-            The appointment has been canceled either by the patient or the clinic.
+            The appointment has been canceled by the clinic.
             </summary>
         </member>
         <member name="F:Clinic_DataAccessLayer.Models.AppointmentStatus.Rescheduled">

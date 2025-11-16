@@ -52,7 +52,7 @@ namespace Clinic_DataAccessLayer.DataAccess
                 }
                 catch (Exception ex)
                 {
-                    throw new Exception("Error adding new appointment.", ex);
+                    throw new clsDataAccessException($"Error in {nameof(clsAppointmentDataAccess)}. {nameof(AddNewAppointment)}", ex);
                 }
             }
         }
@@ -82,7 +82,7 @@ namespace Clinic_DataAccessLayer.DataAccess
                 }
                 catch (Exception ex)
                 {
-                    throw new Exception($"Error deleting appointment with ID {appointmentID}.", ex);
+                    throw new clsDataAccessException($"Error in {nameof(clsAppointmentDataAccess)}. {nameof(DeleteAppointment)}", ex);
                 }
             }
         }
@@ -129,7 +129,7 @@ namespace Clinic_DataAccessLayer.DataAccess
                 }
                 catch (Exception ex)
                 {
-                    throw new Exception($"Error updating appointment with ID {appointmentModel.AppointmentID}.", ex);
+                    throw new clsDataAccessException($"Error in {nameof(clsAppointmentDataAccess)}. {nameof(UpdateAppointment)}", ex);
                 }
             }
         }
@@ -179,7 +179,7 @@ namespace Clinic_DataAccessLayer.DataAccess
                 }
                 catch (Exception ex)
                 {
-                    throw new Exception($"Error finding appointment with ID {appointmentID}.", ex);
+                    throw new clsDataAccessException($"Error in {nameof(clsAppointmentDataAccess)}. {nameof(FindAppointment)}", ex);
                 }
             }
         }
@@ -196,22 +196,20 @@ namespace Clinic_DataAccessLayer.DataAccess
             DataTable dtAllAppointments = new DataTable();
 
             string query = @"
-                SELECT 
-                    A.AppointmentID,
-                    A.PatientID,
-                    P_Person.FirstName + ' ' + P_Person.LastName AS PatientName,
-                    A.DoctorID,
-                    D_Person.FirstName + ' ' + D_Person.LastName AS DoctorName,
-                    A.AppointmentDateTime,
-                    S.StatusName AS AppointmentStatus,
-                    A.MedicalRecordID,
-                    A.PaymentID
-                FROM Appointments A
-                INNER JOIN Patients P ON A.PatientID = P.PatientID
-                INNER JOIN Persons P_Person ON P.PersonID = P_Person.PersonID
-                INNER JOIN Doctors D ON A.DoctorID = D.DoctorID
-                INNER JOIN Persons D_Person ON D.PersonID = D_Person.PersonID
-                INNER JOIN AppointmentStatuses S ON A.StatusID = S.StatusID;";
+                    SELECT 
+                        A.AppointmentID,
+                        A.PatientID,
+                        P_Person.FirstName + ' ' + P_Person.SecondName + ' ' + ISNULL(P_Person.ThirdName, '') + ' ' + P_Person.LastName AS PatientName,
+                        A.DoctorID,
+                        D_Person.FirstName + ' ' + D_Person.SecondName + ' ' + ISNULL(D_Person.ThirdName, '') + ' ' + D_Person.LastName AS DoctorName,
+                        A.AppointmentDateTime,
+                        S.StatusName AS AppointmentStatus
+                    FROM Appointments A
+                    INNER JOIN Patients P ON A.PatientID = P.PatientID
+                    INNER JOIN Persons P_Person ON P.PersonID = P_Person.PersonID
+                    INNER JOIN Doctors D ON A.DoctorID = D.DoctorID
+                    INNER JOIN Persons D_Person ON D.PersonID = D_Person.PersonID
+                    INNER JOIN AppointmentStatuses S ON A.StatusID = S.StatusID;";
 
             using (SqlConnection sqlConnection = new SqlConnection(ClinicSettings.ConnectionString))
             using (SqlCommand sqlCommand = new SqlCommand(query, sqlConnection))
@@ -226,59 +224,7 @@ namespace Clinic_DataAccessLayer.DataAccess
                 }
                 catch (Exception ex)
                 {
-                    throw new Exception("Error retrieving all appointments.", ex);
-                }
-            }
-        }
-
-        /// <summary>
-        /// Retrieves all appointments from the database that match the specified status.
-        /// </summary>
-        /// <param name="status">The appointment status to filter by.</param>
-        /// <returns>
-        /// A DataTable containing appointments with the specified status if found; otherwise, an empty DataTable.
-        /// </returns>
-        /// <exception cref="Exception">Thrown if a database error occurs while retrieving appointments by status.</exception>
-        public static DataTable GetAppointmentsByStatus(AppointmentStatus status)
-        {
-            DataTable dtAllAppointments = new DataTable();
-
-            string query = @"
-                SELECT 
-                    A.AppointmentID,
-                    A.PatientID,
-                    P_Person.FirstName + ' ' + P_Person.LastName AS PatientName,
-                    A.DoctorID,
-                    D_Person.FirstName + ' ' + D_Person.LastName AS DoctorName,
-                    A.AppointmentDateTime,
-                    S.StatusName AS AppointmentStatus,
-                    A.MedicalRecordID,
-                    A.PaymentID
-                FROM Appointments A
-                INNER JOIN Patients P ON A.PatientID = P.PatientID
-                INNER JOIN Persons P_Person ON P.PersonID = P_Person.PersonID
-                INNER JOIN Doctors D ON A.DoctorID = D.DoctorID
-                INNER JOIN Persons D_Person ON D.PersonID = D_Person.PersonID
-                INNER JOIN AppointmentStatuses S ON A.StatusID = S.StatusID
-                WHERE A.StatusID = @StatusID;";
-
-            using (SqlConnection sqlConnection = new SqlConnection(ClinicSettings.ConnectionString))
-            using (SqlCommand sqlCommand = new SqlCommand(query, sqlConnection))
-            {
-                sqlCommand.Parameters.Add("@StatusID", SqlDbType.Int).Value = (int)status;
-
-                try
-                {
-                    sqlConnection.Open();
-
-                    using (SqlDataReader reader = sqlCommand.ExecuteReader())
-                        dtAllAppointments.Load(reader);
-
-                    return dtAllAppointments;
-                }
-                catch (Exception ex)
-                {
-                    throw new Exception($"Error retrieving appointments by status ({status}).", ex);
+                    throw new clsDataAccessException($"Error in {nameof(clsAppointmentDataAccess)}. {nameof(GetAllAppointments)}", ex);
                 }
             }
         }
@@ -314,9 +260,10 @@ namespace Clinic_DataAccessLayer.DataAccess
                 }
                 catch (Exception ex)
                 {
-                    throw new Exception("Error updating no-show appointments.", ex);
+                    throw new clsDataAccessException($"Error in {nameof(clsAppointmentDataAccess)}. {nameof(UpdateNoShowAppointments)}", ex);
                 }
             }
         }
+
     }
 }

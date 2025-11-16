@@ -45,7 +45,7 @@
             Gets or sets the ID of the related payment record, if available.
             </summary>
         </member>
-        <member name="M:ClinicBusinessLayer.clsAppointment.#ctor(System.Int32,System.Int32,System.DateTime,Clinic_DataAccessLayer.Models.AppointmentStatus,System.Int32,System.Int32)">
+        <member name="M:ClinicBusinessLayer.clsAppointment.#ctor(System.Int32,System.Int32,System.DateTime,System.Int32,System.Int32)">
             <summary>
             Initializes a new instance of the <see cref="T:ClinicBusinessLayer.clsAppointment"/> class for creating a new appointment.
             </summary>
@@ -88,13 +88,6 @@
             Retrieves all appointments stored in the database.
             </summary>
             <returns>A <see cref="T:System.Data.DataTable"/> containing all appointment records.</returns>
-        </member>
-        <member name="M:ClinicBusinessLayer.clsAppointment.GetAppointmentsByStatus(System.Int32)">
-            <summary>
-            Retrieves appointments filtered by their status.
-            </summary>
-            <param name="Status">The status value to filter appointments by.</param>
-            <returns>A <see cref="T:System.Data.DataTable"/> containing the filtered appointment records.</returns>
         </member>
         <member name="M:ClinicBusinessLayer.clsAppointment.UpdateNoShowAppointments">
             <summary>
@@ -652,10 +645,16 @@
         </member>
         <member name="M:ClinicBusinessLayer.clsPerson.DeletePerson(System.Int32)">
             <summary>
-            Deletes a person record from the database.
+            Deletes a person record from the database by their ID.
             </summary>
-            <param name="personID">The ID of the person to delete.</param>
-            <returns>True if deletion was successful, otherwise false.</returns>
+            <param name="personID">The unique identifier of the person to delete.</param>
+            <returns>
+            True if the person was deleted successfully; 
+            False if the person cannot be deleted due to linked data.
+            </returns>
+            <exception cref="T:System.Exception">
+            Thrown when an unexpected error occurs during the deletion process.
+            </exception>
         </member>
         <member name="M:ClinicBusinessLayer.clsPerson.UpdatePerson(ClinicBusinessLayer.clsPerson)">
             <summary>

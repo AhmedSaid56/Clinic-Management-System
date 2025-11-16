@@ -23,7 +23,7 @@ namespace Clinic_DataAccessLayer.Models
         Completed = 3,      // Appointment done
 
         /// <summary>
-        /// The appointment has been canceled either by the patient or the clinic.
+        /// The appointment has been canceled by the clinic.
         /// </summary>
         Canceled = 4,       // Canceled by patient or clinic
 

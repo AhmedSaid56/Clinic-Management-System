@@ -44,40 +44,7 @@ namespace Clinic_DataAccessLayer.Models
 
         /// <summary>
         /// Initializes a new instance of the <see cref="clsAppointmentModel"/> class
-        /// with the default appointment status set to <see cref="AppointmentStatus.Pending"/>.
         /// </summary>
-        public clsAppointmentModel()
-        {
-            Status = AppointmentStatus.Pending;
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="clsAppointmentModel"/> class
-        /// with specified property values.
-        /// </summary>
-        /// <param name="appointmentID">The unique identifier for the appointment.</param>
-        /// <param name="patientID">The unique identifier of the patient associated with the appointment.</param>
-        /// <param name="doctorID">The unique identifier of the doctor assigned to the appointment.</param>
-        /// <param name="appointmentDateTime">The exact date and time of the appointment.</param>
-        /// <param name="status">The current status of the appointment.</param>
-        /// <param name="medicalRecordID">The identifier of the related medical record, if available.</param>
-        /// <param name="paymentID">The identifier of the associated payment record, if available.</param>
-        public clsAppointmentModel(
-            int appointmentID,
-            int patientID,
-            int doctorID,
-            DateTime appointmentDateTime,
-            AppointmentStatus status,
-            int medicalRecordID,
-            int paymentID)
-        {
-            this.AppointmentID = appointmentID;
-            this.PatientID = patientID;
-            this.DoctorID = doctorID;
-            this.AppointmentDateTime = appointmentDateTime;
-            this.Status = status;
-            this.MedicalRecordID = medicalRecordID; // can be null
-            this.PaymentID = paymentID; // can be null
-        }
+        public clsAppointmentModel() {}
     }
 }

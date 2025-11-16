@@ -52,6 +52,30 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Appointment\Controls\ctrlAppointmentCard.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Appointment\Controls\ctrlAppointmentCard.Designer.cs">
+      <DependentUpon>ctrlAppointmentCard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Appointment\frmAddNewAppointment.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Appointment\frmAddNewAppointment.Designer.cs">
+      <DependentUpon>frmAddNewAppointment.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Appointment\frmAppointmentScreen.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Appointment\frmAppointmentScreen.Designer.cs">
+      <DependentUpon>frmAppointmentScreen.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Appointment\frmAppointmentShowInfo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Appointment\frmAppointmentShowInfo.Designer.cs">
+      <DependentUpon>frmAppointmentShowInfo.cs</DependentUpon>
+    </Compile>
     <Compile Include="Doctors\Controls\ctrlDoctorCard.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -205,6 +229,18 @@
     <Compile Include="Users\frmUpdateUser.Designer.cs">
       <DependentUpon>frmUpdateUser.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="Appointment\Controls\ctrlAppointmentCard.resx">
+      <DependentUpon>ctrlAppointmentCard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Appointment\frmAddNewAppointment.resx">
+      <DependentUpon>frmAddNewAppointment.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Appointment\frmAppointmentScreen.resx">
+      <DependentUpon>frmAppointmentScreen.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Appointment\frmAppointmentShowInfo.resx">
+      <DependentUpon>frmAppointmentShowInfo.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Doctors\Controls\ctrlDoctorCard.resx">
       <DependentUpon>ctrlDoctorCard.cs</DependentUpon>
     </EmbeddedResource>
@@ -351,6 +387,14 @@
     <None Include="Resources\AddUser.png" />
     <None Include="Resources\delete-friend.png" />
     <None Include="Resources\user %282%29.png" />
+    <None Include="Resources\appointment %282%29.png" />
+    <None Include="Resources\appointment %281%29.png" />
+    <None Include="Resources\medical-appointment %281%29.png" />
+    <None Include="Resources\delete.png" />
+    <None Include="Resources\appointment %283%29.png" />
+    <None Include="Resources\icons8-test-passed-64.png" />
+    <None Include="Resources\payment.png" />
+    <None Include="Resources\id-card.png" />
     <Content Include="Version 1.0 Icon.ico" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

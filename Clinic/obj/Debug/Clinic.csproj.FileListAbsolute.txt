@@ -40,3 +40,7 @@ E:\Projects\Clinic Project\Clinic\obj\Debug\Clinic.Patient.frmPatientsScreen.res
 E:\Projects\Clinic Project\Clinic\obj\Debug\Clinic.Patient.frmShowPatientInfo.resources
 E:\Projects\Clinic Project\Clinic\obj\Debug\Clinic.Patient.frmUpdatePatient.resources
 E:\Projects\Clinic Project\Clinic\obj\Debug\Clinic.Patient.frmAddNewPatient.resources
+E:\Projects\Clinic Project\Clinic\obj\Debug\Clinic.Appointment.frmAppointmentScreen.resources
+E:\Projects\Clinic Project\Clinic\obj\Debug\Clinic.Appointment.frmAddNewAppointment.resources
+E:\Projects\Clinic Project\Clinic\obj\Debug\Clinic.Appointment.ctrlAppointmentCard.resources
+E:\Projects\Clinic Project\Clinic\obj\Debug\Clinic.Appointment.frmAppointmentShowInfo.resources

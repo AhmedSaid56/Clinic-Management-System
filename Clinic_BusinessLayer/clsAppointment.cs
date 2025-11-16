@@ -50,12 +50,12 @@ namespace ClinicBusinessLayer
         /// Initializes a new instance of the <see cref="clsAppointment"/> class for creating a new appointment.
         /// </summary>
         public clsAppointment(int patientID, int doctorID,
-           DateTime appointmentDateTime, AppointmentStatus appointmentStatus, int medicalRecordID, int paymentID)
+           DateTime appointmentDateTime, int medicalRecordID, int paymentID)
         {
             PatientID = patientID;
             DoctorID = doctorID;
             AppointmentDateTime = appointmentDateTime;
-            Status = appointmentStatus;
+            Status = AppointmentStatus.Pending;
             MedicalRecordID = medicalRecordID;
             PaymentID = paymentID;
         }
@@ -99,17 +99,9 @@ namespace ClinicBusinessLayer
                 newAppointmentID = clsAppointmentDataAccess.AddNewAppointment(appointmentModel);
                 return newAppointmentID;
             }
-            catch (Exception ex)
+            catch
             {
-                clsErrorSystemLog errorSystemLog = new clsErrorSystemLog(
-                    -1,
-                    "clsAppointment",
-                    "AddNewAppointment",
-                    ex.Message,
-                    ex.GetType().ToString()
-                );
-                clsErrorSystemLog.AddNewErrorSystemLog(errorSystemLog);
-                return newAppointmentID;
+                throw;
             }
         }
 
@@ -124,17 +116,9 @@ namespace ClinicBusinessLayer
             {
                 return clsAppointmentDataAccess.DeleteAppointment(appointmentID);
             }
-            catch (Exception ex)
+            catch
             {
-                clsErrorSystemLog errorSystemLog = new clsErrorSystemLog(
-                    -1,
-                    "clsAppointment",
-                    "DeleteAppointment",
-                    ex.Message,
-                    ex.GetType().ToString()
-                );
-                clsErrorSystemLog.AddNewErrorSystemLog(errorSystemLog);
-                return false;
+                throw;
             }
         }
 
@@ -160,17 +144,9 @@ namespace ClinicBusinessLayer
             {
                 return clsAppointmentDataAccess.UpdateAppointment(appointmentModel);
             }
-            catch (Exception ex)
+            catch
             {
-                clsErrorSystemLog errorSystemLog = new clsErrorSystemLog(
-                    -1,
-                    "clsAppointment",
-                    "UpdateAppointment",
-                    ex.Message,
-                    ex.GetType().ToString()
-                );
-                clsErrorSystemLog.AddNewErrorSystemLog(errorSystemLog);
-                return false;
+                throw;
             }
         }
 
@@ -202,17 +178,9 @@ namespace ClinicBusinessLayer
 
                 return appointment;
             }
-            catch (Exception ex)
+            catch
             {
-                clsErrorSystemLog errorSystemLog = new clsErrorSystemLog(
-                    -1,
-                    "clsAppointment",
-                    "FindAppointment",
-                    ex.Message,
-                    ex.GetType().ToString()
-                );
-                clsErrorSystemLog.AddNewErrorSystemLog(errorSystemLog);
-                return null;
+                throw;
             }
         }
 
@@ -224,44 +192,13 @@ namespace ClinicBusinessLayer
         {
             try
             {
+                UpdateNoShowAppointments();
+
                 return clsAppointmentDataAccess.GetAllAppointments();
             }
-            catch (Exception ex)
+            catch
             {
-                clsErrorSystemLog errorSystemLog = new clsErrorSystemLog(
-                    -1,
-                    "clsAppointment",
-                    "GetAllAppointments",
-                    ex.Message,
-                    ex.GetType().ToString()
-                );
-                clsErrorSystemLog.AddNewErrorSystemLog(errorSystemLog);
-                return new DataTable();
-            }
-        }
-
-        /// <summary>
-        /// Retrieves appointments filtered by their status.
-        /// </summary>
-        /// <param name="Status">The status value to filter appointments by.</param>
-        /// <returns>A <see cref="DataTable"/> containing the filtered appointment records.</returns>
-        public static DataTable GetAppointmentsByStatus(int Status)
-        {
-            try
-            {
-                return clsAppointmentDataAccess.GetAppointmentsByStatus((AppointmentStatus)Status);
-            }
-            catch (Exception ex)
-            {
-                clsErrorSystemLog errorSystemLog = new clsErrorSystemLog(
-                    -1,
-                    "clsAppointment",
-                    "GetAppointmentsByStatus",
-                    ex.Message,
-                    ex.GetType().ToString()
-                );
-                clsErrorSystemLog.AddNewErrorSystemLog(errorSystemLog);
-                return new DataTable();
+                throw;
             }
         }
 
@@ -275,18 +212,11 @@ namespace ClinicBusinessLayer
             {
                 return clsAppointmentDataAccess.UpdateNoShowAppointments();
             }
-            catch (Exception ex)
+            catch
             {
-                clsErrorSystemLog errorSystemLog = new clsErrorSystemLog(
-                    -1,
-                    "clsAppointment",
-                    "UpdateNoShowAppointments",
-                    ex.Message,
-                    ex.GetType().ToString()
-                );
-                clsErrorSystemLog.AddNewErrorSystemLog(errorSystemLog);
-                return false;
+                throw;
             }
         }
+
     }
 }

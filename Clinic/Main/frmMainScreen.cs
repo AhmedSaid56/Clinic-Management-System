@@ -10,6 +10,7 @@ using System.Net.Sockets;
 using Clinic.SystemLogs;
 using Clinic.Doctors;
 using Clinic.Patient;
+using Clinic.Appointment;
 
 namespace Clinic.Main
 {
@@ -107,6 +108,12 @@ namespace Clinic.Main
         {
             frmPatientsScreen patientsScreen = new frmPatientsScreen();
             patientsScreen.ShowDialog();
+        }
+
+        private void btAppointments_Click(object sender, EventArgs e)
+        {
+            frmAppointmentScreen frmAppointment = new frmAppointmentScreen();
+            frmAppointment.ShowDialog();
         }
     }
 }

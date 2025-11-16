@@ -1,8 +1,9 @@
-﻿using Clinic_DataAccessLayer.Models;
-using Clinic_DataAccessLayer.DataAccess;
+﻿using Clinic_DataAccessLayer.DataAccess;
+using Clinic_DataAccessLayer.Models;
 using System;
-using System.Data;
 using System.Collections.Generic;
+using System.Data;
+using System.Data.SqlClient;
 
 namespace ClinicBusinessLayer
 {
@@ -173,19 +174,31 @@ namespace ClinicBusinessLayer
         }
 
         /// <summary>
-        /// Deletes a person record from the database.
+        /// Deletes a person record from the database by their ID.
         /// </summary>
-        /// <param name="personID">The ID of the person to delete.</param>
-        /// <returns>True if deletion was successful, otherwise false.</returns>
+        /// <param name="personID">The unique identifier of the person to delete.</param>
+        /// <returns>
+        /// True if the person was deleted successfully; 
+        /// False if the person cannot be deleted due to linked data.
+        /// </returns>
+        /// <exception cref="Exception">
+        /// Thrown when an unexpected error occurs during the deletion process.
+        /// </exception>
         public static bool DeletePerson(int personID)
         {
             try
             {
                 return clsPersonDataAccess.DeletePerson(personID);
             }
-            catch (Exception)
+            catch (SqlException ex)
             {
-                throw; 
+                // SQL error code 547 indicates a foreign key constraint violation.
+                // This means the person has related data and cannot be deleted.
+                if (ex.Number == 547)
+                    return false;
+
+                // Re-throw any other unexpected SQL exceptions.
+                throw;
             }
         }
 

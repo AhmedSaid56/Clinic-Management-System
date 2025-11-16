@@ -127,7 +127,6 @@ namespace Clinic.Persons
         // Deletes the selected person from the database with confirmation and logging.
         private void _DeleteSelectedPerson()
         {
-
             if (dGVPersons.CurrentRow == null)
             {
                 clsMessage.ShowError("Please select a person first.");
@@ -156,27 +155,25 @@ namespace Clinic.Persons
             {
                 bool isDeleted = clsPerson.DeletePerson(personID);
 
-                // Defensive Code
-                if (isDeleted == false)
+                if (!isDeleted)
                 {
-                    Exception ex = new Exception("Error clsPerson.DeletePerson returns: false");
                     clsMessage.ShowError($"Person with ID {personID} was not deleted because it has data linked to it.");
-                    clsLogger.LogSystemError(nameof(frmPersonsScreen), nameof(_DeleteSelectedPerson), ex);
+                    string activityLogDetails = $"User (ID: {clsGlobal.currentUser.UserID}) attempted to delete person (ID: {personID}), but deletion failed due to linked data.";
+                    clsLogger.LogSystemActivity("Delete person - failed (linked data)", activityLogDetails);
                     return;
                 }
 
                 clsMessage.ShowInfo($"Person (ID: {personID}) was deleted successfully.");
-                string logDetails = $"Deleted person with person ID {personID} by user with user ID {clsGlobal.currentUser.UserID}.";
+                string logDetails = $"Deleted person (ID: {personID}) by user (ID: {clsGlobal.currentUser.UserID}).";
                 clsLogger.LogSystemActivity("Delete person", logDetails);
 
+                _RefreshPersonsScreen();
             }
             catch (Exception ex)
             {
-                clsMessage.ShowError($"Person with ID {personID} was not deleted because it has data linked to it.");
+                clsMessage.ShowError("An unexpected error occurred while attempting to delete the person.");
                 clsLogger.LogSystemError(nameof(frmPersonsScreen), nameof(_DeleteSelectedPerson), ex);
             }
-
-            _RefreshPersonsScreen();
         }
 
         // Displays the selected person's detailed information in a separate form.

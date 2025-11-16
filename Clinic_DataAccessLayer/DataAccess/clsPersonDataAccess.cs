@@ -88,8 +88,14 @@ namespace Clinic_DataAccessLayer.DataAccess
                     isAffected = (sqlCommand.ExecuteNonQuery() > 0);
                     return isAffected;
                 }
+                catch (SqlException)
+                {
+                    // Re-throw SQL exceptions directly to be handled by the business layer.
+                    throw;
+                }
                 catch (Exception ex)
                 {
+                    // For any other unexpected errors, wrap them for logging or debugging purposes.
                     throw new clsDataAccessException($"Error in {nameof(clsPersonDataAccess)}.{nameof(DeletePerson)}", ex);
                 }
 

@@ -4,6 +4,87 @@
         <name>Clinic</name>
     </assembly>
     <members>
+        <member name="F:Clinic.Appointment.ctrlAppointmentCard.components">
+            <summary> 
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:Clinic.Appointment.ctrlAppointmentCard.Dispose(System.Boolean)">
+            <summary> 
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:Clinic.Appointment.ctrlAppointmentCard.InitializeComponent">
+            <summary> 
+            Required method for Designer support - do not modify 
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="F:Clinic.Appointment.frmAddNewAppointment.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:Clinic.Appointment.frmAddNewAppointment.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:Clinic.Appointment.frmAddNewAppointment.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="T:Clinic.Appointment.frmAppointmentScreen">
+            <summary>
+            Represents the Appointments screen form in the clinic management system.
+            </summary>
+            <remarks>
+            This form allows users to manage Appointments.
+            </remarks>
+        </member>
+        <member name="M:Clinic.Appointment.frmAppointmentScreen.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Clinic.Appointment.frmAppointmentScreen"/> class.
+            </summary>
+        </member>
+        <member name="F:Clinic.Appointment.frmAppointmentScreen.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:Clinic.Appointment.frmAppointmentScreen.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:Clinic.Appointment.frmAppointmentScreen.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="F:Clinic.Appointment.frmAppointmentShowInfo.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:Clinic.Appointment.frmAppointmentShowInfo.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:Clinic.Appointment.frmAppointmentShowInfo.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify
+            the contents of this method with the code editor.
+            </summary>
+        </member>
         <member name="T:Clinic.Doctors.Controls.ctrlDoctorCard">
             <summary>
             Represents a UserControl that displays a Doctor's information in a card-like layout.
@@ -465,6 +546,19 @@
             the contents of this method with the code editor.
             </summary>
         </member>
+        <member name="T:Clinic.Patient.frmAddNewPatient">
+            <summary>
+            Represents the form used to add a new patient to the system.
+            </summary>
+            <remarks>
+            This form allows selecting an existing person and registering them as a patient.
+            </remarks>
+        </member>
+        <member name="M:Clinic.Patient.frmAddNewPatient.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Clinic.Patient.frmAddNewPatient"/> class.
+            </summary>
+        </member>
         <member name="F:Clinic.Patient.frmAddNewPatient.components">
             <summary>
             Required designer variable.
@@ -504,6 +598,11 @@
             the contents of this method with the code editor.
             </summary>
         </member>
+        <member name="T:Clinic.Patient.frmShowPatientInfo">
+            <summary>
+            Represents the form used to display detailed information about a specific patient.
+            </summary>
+        </member>
         <member name="M:Clinic.Patient.frmShowPatientInfo.#ctor(ClinicBusinessLayer.clsPatient)">
             <summary>
             Initializes a new instance of the <see cref="T:Clinic.Patient.frmShowPatientInfo"/> class
@@ -528,12 +627,20 @@
             the contents of this method with the code editor.
             </summary>
         </member>
+        <member name="T:Clinic.Patient.frmUpdatePatient">
+            <summary>
+            Represents the form used to update an existing patient's information.
+            </summary>
+            <remarks>
+            This form allows viewing and updating patient information such as personal details.
+            </remarks>
+        </member>
         <member name="M:Clinic.Patient.frmUpdatePatient.#ctor(ClinicBusinessLayer.clsPatient)">
             <summary>
             Initializes a new instance of the <see cref="T:Clinic.Patient.frmUpdatePatient"/> class
             with the specified patient object.
             </summary>
-            <param name="patient">The patient whose information will be Updated.</param>
+            <param name="patient">The patient whose information will be updated.</param>
         </member>
         <member name="F:Clinic.Patient.frmUpdatePatient.components">
             <summary>
@@ -852,6 +959,21 @@
               Looks up a localized resource of type System.Drawing.Bitmap.
             </summary>
         </member>
+        <member name="P:Clinic.Properties.Resources.appointment__1_">
+            <summary>
+              Looks up a localized resource of type System.Drawing.Bitmap.
+            </summary>
+        </member>
+        <member name="P:Clinic.Properties.Resources.appointment__2_">
+            <summary>
+              Looks up a localized resource of type System.Drawing.Bitmap.
+            </summary>
+        </member>
+        <member name="P:Clinic.Properties.Resources.appointment__3_">
+            <summary>
+              Looks up a localized resource of type System.Drawing.Bitmap.
+            </summary>
+        </member>
         <member name="P:Clinic.Properties.Resources.boy">
             <summary>
               Looks up a localized resource of type System.Drawing.Bitmap.
@@ -863,6 +985,11 @@
             </summary>
         </member>
         <member name="P:Clinic.Properties.Resources.countries">
+            <summary>
+              Looks up a localized resource of type System.Drawing.Bitmap.
+            </summary>
+        </member>
+        <member name="P:Clinic.Properties.Resources.delete">
             <summary>
               Looks up a localized resource of type System.Drawing.Bitmap.
             </summary>
@@ -887,6 +1014,16 @@
               Looks up a localized resource of type System.Drawing.Bitmap.
             </summary>
         </member>
+        <member name="P:Clinic.Properties.Resources.icons8_test_passed_64">
+            <summary>
+              Looks up a localized resource of type System.Drawing.Bitmap.
+            </summary>
+        </member>
+        <member name="P:Clinic.Properties.Resources.id_card">
+            <summary>
+              Looks up a localized resource of type System.Drawing.Bitmap.
+            </summary>
+        </member>
         <member name="P:Clinic.Properties.Resources.location_pin">
             <summary>
               Looks up a localized resource of type System.Drawing.Bitmap.
@@ -907,7 +1044,17 @@
               Looks up a localized resource of type System.Drawing.Bitmap.
             </summary>
         </member>
+        <member name="P:Clinic.Properties.Resources.medical_appointment__1_">
+            <summary>
+              Looks up a localized resource of type System.Drawing.Bitmap.
+            </summary>
+        </member>
         <member name="P:Clinic.Properties.Resources.patient">
+            <summary>
+              Looks up a localized resource of type System.Drawing.Bitmap.
+            </summary>
+        </member>
+        <member name="P:Clinic.Properties.Resources.payment">
             <summary>
               Looks up a localized resource of type System.Drawing.Bitmap.
             </summary>
