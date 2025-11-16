@@ -44,3 +44,4 @@ E:\Projects\Clinic Project\Clinic\obj\Debug\Clinic.Appointment.frmAppointmentScr
 E:\Projects\Clinic Project\Clinic\obj\Debug\Clinic.Appointment.frmAddNewAppointment.resources
 E:\Projects\Clinic Project\Clinic\obj\Debug\Clinic.Appointment.ctrlAppointmentCard.resources
 E:\Projects\Clinic Project\Clinic\obj\Debug\Clinic.Appointment.frmAppointmentShowInfo.resources
+E:\Projects\Clinic Project\Clinic\obj\Debug\Clinic.Appointment.frmConfirmAppointment.resources

@@ -156,19 +156,16 @@ namespace Clinic.Appointment
             _RefreshPersonsScreen();
         }
 
-        // Opens the Update Appointment form for the selected record and refreshes the list.
-        private void _UpdateSelectedAppointment()
+        private void _HandlConfirmAppointment()
         {
-            if (dGVAppointments.CurrentRow == null)
-                return;
-
             int appointmentID = Convert.ToInt32(dGVAppointments.CurrentRow.Cells[0].Value);
-
             clsAppointment appointment = clsAppointment.FindAppointment(appointmentID);
 
-            // here open the form.
+            frmConfirmAppointment confirmAppointment = new frmConfirmAppointment(appointment);
+            confirmAppointment.ShowDialog();
 
             _RefreshPersonsScreen();
+
         }
 
         // Deletes the selected Appointment from the database with confirmation and logging.
@@ -391,6 +388,12 @@ namespace Clinic.Appointment
         {
             _ShowSelectedAppointmentInfo();
         }
+
+        private void ConfirmAppointmentToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            _HandlConfirmAppointment();
+        }
+
     }
 
 }

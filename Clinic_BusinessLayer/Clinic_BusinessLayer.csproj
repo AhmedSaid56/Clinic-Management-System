@@ -55,6 +55,7 @@
     <Compile Include="clsSecurity.cs" />
     <Compile Include="clsActivitySystemLog.cs" />
     <Compile Include="clsUser.cs" />
+    <Compile Include="enAppointmentStatus.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

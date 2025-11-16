@@ -1,11 +1,9 @@
-﻿using System;
-
-namespace Clinic_DataAccessLayer.Models
+﻿namespace ClinicBusinessLayer
 {
     /// <summary>
     /// Defines the possible statuses of an appointment throughout its lifecycle.
     /// </summary>
-    public enum AppointmentStatus
+    public enum BLAppointmentStatus
     {
         /// <summary>
         /// The appointment is created but still waiting for confirmation.
@@ -37,4 +35,5 @@ namespace Clinic_DataAccessLayer.Models
         /// </summary>
         NoShow = 6          // Patient did not show up
     }
+
 }

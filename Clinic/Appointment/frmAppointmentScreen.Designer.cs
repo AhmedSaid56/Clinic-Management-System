@@ -160,6 +160,7 @@
             this.ConfirmAppointmentToolStripMenuItem.Name = "ConfirmAppointmentToolStripMenuItem";
             this.ConfirmAppointmentToolStripMenuItem.Size = new System.Drawing.Size(214, 32);
             this.ConfirmAppointmentToolStripMenuItem.Text = "Confirm";
+            this.ConfirmAppointmentToolStripMenuItem.Click += new System.EventHandler(this.ConfirmAppointmentToolStripMenuItem_Click);
             // 
             // CompleteToolStripMenuItem
             // 

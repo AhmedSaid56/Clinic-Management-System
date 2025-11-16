@@ -168,7 +168,7 @@ namespace Clinic_DataAccessLayer.DataAccess
                                 PatientID = Convert.ToInt32(reader["PatientID"]),
                                 DoctorID = Convert.ToInt32(reader["DoctorID"]),
                                 AppointmentDateTime = Convert.ToDateTime(reader["AppointmentDateTime"]),
-                                Status = (AppointmentStatus)Convert.ToInt32(reader["StatusID"]),
+                                Status = (DALAppointmentStatus)Convert.ToInt32(reader["StatusID"]),
                                 MedicalRecordID = reader["MedicalRecordID"] != DBNull.Value ? Convert.ToInt32(reader["MedicalRecordID"]) : -1,
                                 PaymentID = reader["PaymentID"] != DBNull.Value ? Convert.ToInt32(reader["PaymentID"]) : -1
                             };
@@ -242,15 +242,15 @@ namespace Clinic_DataAccessLayer.DataAccess
                 UPDATE Appointments
                 SET StatusID = @NoShowStatus
                 WHERE StatusID IN (@Pending, @Confirmed, @Rescheduled)
-                AND AppointmentDateTime < GETDATE() AND StatusID != @NoShowStatus;";
+                AND AppointmentDateTime < GETDATE();";
 
             using (SqlConnection sqlConnection = new SqlConnection(ClinicSettings.ConnectionString))
             using (SqlCommand sqlCommand = new SqlCommand(query, sqlConnection))
             {
-                sqlCommand.Parameters.Add("@NoShowStatus", SqlDbType.Int).Value = (int)AppointmentStatus.NoShow;
-                sqlCommand.Parameters.Add("@Pending", SqlDbType.Int).Value = (int)AppointmentStatus.Pending;
-                sqlCommand.Parameters.Add("@Confirmed", SqlDbType.Int).Value = (int)AppointmentStatus.Confirmed;
-                sqlCommand.Parameters.Add("@Rescheduled", SqlDbType.Int).Value = (int)AppointmentStatus.Rescheduled;
+                sqlCommand.Parameters.Add("@NoShowStatus", SqlDbType.Int).Value = (int)DALAppointmentStatus.NoShow;
+                sqlCommand.Parameters.Add("@Pending", SqlDbType.Int).Value = (int)DALAppointmentStatus.Pending;
+                sqlCommand.Parameters.Add("@Confirmed", SqlDbType.Int).Value = (int)DALAppointmentStatus.Confirmed;
+                sqlCommand.Parameters.Add("@Rescheduled", SqlDbType.Int).Value = (int)DALAppointmentStatus.Rescheduled;
 
                 try
                 {

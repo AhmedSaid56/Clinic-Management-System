@@ -30,7 +30,7 @@ namespace Clinic_DataAccessLayer.Models
         /// <summary>
         /// Gets or sets the current status of the appointment (e.g., Pending, Completed, or Canceled).
         /// </summary>
-        public AppointmentStatus Status { get; set; }
+        public DALAppointmentStatus Status { get; set; }
 
         /// <summary>
         /// Gets or sets the identifier of the related medical record, if available.

@@ -31,7 +31,7 @@ namespace Clinic_DataAccessLayer.DataAccess
                 sqlCommand.Parameters.Add("@PaymentMethod", SqlDbType.NVarChar, 50).Value = paymentModel.PaymentMethod;
                 sqlCommand.Parameters.Add("@AmountPaid", SqlDbType.Decimal).Value = paymentModel.AmountPaid;
                 sqlCommand.Parameters.Add("@AdditionalNotes", SqlDbType.NVarChar, 200).Value
-                    = paymentModel.AdditionalNotes != null ? paymentModel.AdditionalNotes : (object)DBNull.Value;
+                    = paymentModel.AdditionalNotes != string.Empty ? paymentModel.AdditionalNotes : (object)DBNull.Value;
 
                 try
                 {

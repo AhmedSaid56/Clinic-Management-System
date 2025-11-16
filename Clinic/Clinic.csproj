@@ -76,6 +76,12 @@
     <Compile Include="Appointment\frmAppointmentShowInfo.Designer.cs">
       <DependentUpon>frmAppointmentShowInfo.cs</DependentUpon>
     </Compile>
+    <Compile Include="Appointment\frmConfirmAppointment.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Appointment\frmConfirmAppointment.Designer.cs">
+      <DependentUpon>frmConfirmAppointment.cs</DependentUpon>
+    </Compile>
     <Compile Include="Doctors\Controls\ctrlDoctorCard.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -240,6 +246,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Appointment\frmAppointmentShowInfo.resx">
       <DependentUpon>frmAppointmentShowInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Appointment\frmConfirmAppointment.resx">
+      <DependentUpon>frmConfirmAppointment.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Doctors\Controls\ctrlDoctorCard.resx">
       <DependentUpon>ctrlDoctorCard.cs</DependentUpon>

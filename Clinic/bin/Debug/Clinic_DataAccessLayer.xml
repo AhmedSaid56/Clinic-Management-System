@@ -535,6 +535,41 @@
             Initializes a new instance of the <see cref="T:Clinic_DataAccessLayer.Models.clsAppointmentModel"/> class
             </summary>
         </member>
+        <member name="T:Clinic_DataAccessLayer.Models.DALAppointmentStatus">
+            <summary>
+            Defines the possible statuses of an appointment throughout its lifecycle.
+            </summary>
+        </member>
+        <member name="F:Clinic_DataAccessLayer.Models.DALAppointmentStatus.Pending">
+            <summary>
+            The appointment is created but still waiting for confirmation.
+            </summary>
+        </member>
+        <member name="F:Clinic_DataAccessLayer.Models.DALAppointmentStatus.Confirmed">
+            <summary>
+            The appointment has been confirmed by the clinic.
+            </summary>
+        </member>
+        <member name="F:Clinic_DataAccessLayer.Models.DALAppointmentStatus.Completed">
+            <summary>
+            The appointment has been completed successfully.
+            </summary>
+        </member>
+        <member name="F:Clinic_DataAccessLayer.Models.DALAppointmentStatus.Canceled">
+            <summary>
+            The appointment has been canceled by the clinic.
+            </summary>
+        </member>
+        <member name="F:Clinic_DataAccessLayer.Models.DALAppointmentStatus.Rescheduled">
+            <summary>
+            The appointment has been rescheduled to another date or time.
+            </summary>
+        </member>
+        <member name="F:Clinic_DataAccessLayer.Models.DALAppointmentStatus.NoShow">
+            <summary>
+            The patient did not attend the appointment.
+            </summary>
+        </member>
         <member name="T:Clinic_DataAccessLayer.Models.clsDoctorModel">
             <summary>
             Represents a doctor entity containing identification and specialization details.
@@ -925,41 +960,6 @@
         <member name="M:Clinic_DataAccessLayer.Models.clsUserModel.#ctor">
             <summary>
             Initializes a new instance of the <see cref="T:Clinic_DataAccessLayer.Models.clsUserModel"/> class.
-            </summary>
-        </member>
-        <member name="T:Clinic_DataAccessLayer.Models.AppointmentStatus">
-            <summary>
-            Defines the possible statuses of an appointment throughout its lifecycle.
-            </summary>
-        </member>
-        <member name="F:Clinic_DataAccessLayer.Models.AppointmentStatus.Pending">
-            <summary>
-            The appointment is created but still waiting for confirmation.
-            </summary>
-        </member>
-        <member name="F:Clinic_DataAccessLayer.Models.AppointmentStatus.Confirmed">
-            <summary>
-            The appointment has been confirmed by the clinic.
-            </summary>
-        </member>
-        <member name="F:Clinic_DataAccessLayer.Models.AppointmentStatus.Completed">
-            <summary>
-            The appointment has been completed successfully.
-            </summary>
-        </member>
-        <member name="F:Clinic_DataAccessLayer.Models.AppointmentStatus.Canceled">
-            <summary>
-            The appointment has been canceled by the clinic.
-            </summary>
-        </member>
-        <member name="F:Clinic_DataAccessLayer.Models.AppointmentStatus.Rescheduled">
-            <summary>
-            The appointment has been rescheduled to another date or time.
-            </summary>
-        </member>
-        <member name="F:Clinic_DataAccessLayer.Models.AppointmentStatus.NoShow">
-            <summary>
-            The patient did not attend the appointment.
             </summary>
         </member>
     </members>

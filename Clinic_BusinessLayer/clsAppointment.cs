@@ -34,7 +34,7 @@ namespace ClinicBusinessLayer
         /// <summary>
         /// Gets or sets the current status of the appointment.
         /// </summary>
-        public AppointmentStatus Status { get; set; }
+        public BLAppointmentStatus Status { get; set; }
 
         /// <summary>
         /// Gets or sets the ID of the related medical record, if available.
@@ -55,7 +55,7 @@ namespace ClinicBusinessLayer
             PatientID = patientID;
             DoctorID = doctorID;
             AppointmentDateTime = appointmentDateTime;
-            Status = AppointmentStatus.Pending;
+            Status = BLAppointmentStatus.Pending;
             MedicalRecordID = medicalRecordID;
             PaymentID = paymentID;
         }
@@ -64,7 +64,7 @@ namespace ClinicBusinessLayer
         /// Private constructor used internally for initializing an appointment object from a data source.
         /// </summary>
         private clsAppointment(int appointmentID, int patientID, int doctorID,
-           DateTime appointmentDateTime, AppointmentStatus appointmentStatus, int medicalRecordID, int paymentID)
+           DateTime appointmentDateTime, BLAppointmentStatus appointmentStatus, int medicalRecordID, int paymentID)
         {
             AppointmentID = appointmentID;
             PatientID = patientID;
@@ -89,7 +89,7 @@ namespace ClinicBusinessLayer
                 PatientID = appointment.PatientID,
                 DoctorID = appointment.DoctorID,
                 AppointmentDateTime = appointment.AppointmentDateTime,
-                Status = appointment.Status,
+                Status = (DALAppointmentStatus)appointment.Status,
                 MedicalRecordID = appointment.MedicalRecordID,
                 PaymentID = appointment.PaymentID,
             };
@@ -135,7 +135,7 @@ namespace ClinicBusinessLayer
                 PatientID = appointment.PatientID,
                 DoctorID = appointment.DoctorID,
                 AppointmentDateTime = appointment.AppointmentDateTime,
-                Status = appointment.Status,
+                Status = (DALAppointmentStatus)appointment.Status,
                 MedicalRecordID = appointment.MedicalRecordID,
                 PaymentID = appointment.PaymentID,
             };
@@ -170,7 +170,7 @@ namespace ClinicBusinessLayer
                         appointmentModel.PatientID,
                         appointmentModel.DoctorID,
                         appointmentModel.AppointmentDateTime,
-                        appointmentModel.Status,
+                        (BLAppointmentStatus)appointmentModel.Status,
                         appointmentModel.MedicalRecordID,
                         appointmentModel.PaymentID
                     );

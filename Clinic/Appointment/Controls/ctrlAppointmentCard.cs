@@ -37,6 +37,7 @@ namespace Clinic.Appointment
             lblDateTime.Text = appointment.AppointmentDateTime.ToString();
             
             // here handle Appointment Status !!!!
+            lblStatus.Text = appointment.Status.ToString();
 
             if (appointment.MedicalRecordID != -1)
                 lblMedicalRecordID.Text = appointment.MedicalRecordID.ToString();

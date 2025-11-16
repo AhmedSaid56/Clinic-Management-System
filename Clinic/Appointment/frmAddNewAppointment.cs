@@ -116,7 +116,7 @@ namespace Clinic.Appointment
             lblDoctorID.Text = doctorID.ToString();
         }
 
-        private void _HandleNewAppointment()
+        private void _HandleAddNewAppointment()
         {
             int patientID = Convert.ToInt32(dGVPatients.CurrentRow.Cells[0].Value);
             int doctorID = Convert.ToInt32(dGVDoctors.CurrentRow.Cells[0].Value);
@@ -152,7 +152,7 @@ namespace Clinic.Appointment
             }
             catch (Exception ex)
             {
-                clsLogger.LogSystemError(nameof(frmAddNewAppointment), nameof(_HandleNewAppointment), ex);
+                clsLogger.LogSystemError(nameof(frmAddNewAppointment), nameof(_HandleAddNewAppointment), ex);
             }
 
         }
@@ -233,7 +233,7 @@ namespace Clinic.Appointment
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            _HandleNewAppointment();
+            _HandleAddNewAppointment();
         }
 
         private void btnAddNewPatient_Click(object sender, EventArgs e)
