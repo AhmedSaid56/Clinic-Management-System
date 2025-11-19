@@ -36,7 +36,7 @@ namespace Clinic_DataAccessLayer.DataAccess
                 sqlCommand.Parameters.Add("@StartDate", SqlDbType.DateTime).Value = prescriptionModel.StartDate;
                 sqlCommand.Parameters.Add("@EndDate", SqlDbType.DateTime).Value = prescriptionModel.EndDate;
                 sqlCommand.Parameters.Add("@SpecialInstructions", SqlDbType.NVarChar, -1).Value =
-                    prescriptionModel.SpecialInstructions ?? (object)DBNull.Value;
+                    prescriptionModel.SpecialInstructions != string.Empty ? prescriptionModel.SpecialInstructions : (object)DBNull.Value;
 
                 try
                 {
@@ -116,7 +116,7 @@ namespace Clinic_DataAccessLayer.DataAccess
                 sqlCommand.Parameters.Add("@StartDate", SqlDbType.DateTime).Value = prescriptionModel.StartDate;
                 sqlCommand.Parameters.Add("@EndDate", SqlDbType.DateTime).Value = prescriptionModel.EndDate;
                 sqlCommand.Parameters.Add("@SpecialInstructions", SqlDbType.NVarChar, -1).Value =
-                    prescriptionModel.SpecialInstructions ?? (object)DBNull.Value;
+                    prescriptionModel.SpecialInstructions != string.Empty ? prescriptionModel.SpecialInstructions : (object)DBNull.Value;
 
                 try
                 {
@@ -165,7 +165,7 @@ namespace Clinic_DataAccessLayer.DataAccess
                                 StartDate = Convert.ToDateTime(reader["StartDate"]),
                                 EndDate = Convert.ToDateTime(reader["EndDate"]),
                                 SpecialInstructions = reader["SpecialInstructions"]
-                                    != DBNull.Value ? Convert.ToString(reader["SpecialInstructions"]) : null
+                                    != DBNull.Value ? Convert.ToString(reader["SpecialInstructions"]) : string.Empty
                             };
                         }
 

@@ -110,7 +110,7 @@ namespace Clinic.Users
                         return;
                     }
 
-                    int newUserID = clsUser.AddNewUser(new clsUser(personID, userName, password, -1));
+                    int newUserID = clsUser.AddNewUser(new clsUser(personID, userName, password, 0));
 
                     if (newUserID != -1)
                     {

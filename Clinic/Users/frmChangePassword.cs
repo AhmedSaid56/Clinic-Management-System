@@ -111,6 +111,7 @@ namespace Clinic.Users
                     Exception ex = new Exception("Invalid UpdateUser returned false.");
                     clsMessage.ShowError("Error while changing password.");
                     clsLogger.LogSystemError(nameof(frmChangePassword), nameof(_HandleChangePassword), ex);
+                    return;
                 }
 
                 _currentUser.Password = clsSecurity.HashPassword(txbNewPassword.Text);

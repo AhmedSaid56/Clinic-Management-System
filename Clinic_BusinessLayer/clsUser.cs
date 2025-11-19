@@ -107,7 +107,7 @@ namespace ClinicBusinessLayer
                 newUserID = clsUserDataAccess.AddNewUser(userModel);
                 return newUserID;
             }
-            catch (Exception)
+            catch
             {
                 throw;
             }
@@ -124,7 +124,7 @@ namespace ClinicBusinessLayer
             {
                 return clsUserDataAccess.DeleteUser(userID);
             }
-            catch (Exception)
+            catch
             {
                 throw;
             }
@@ -150,7 +150,7 @@ namespace ClinicBusinessLayer
             {
                 return clsUserDataAccess.UpdateUser(userModel);
             }
-            catch (Exception)
+            catch
             {
                 throw;
             }
@@ -183,7 +183,7 @@ namespace ClinicBusinessLayer
 
                 return user;
             }
-            catch (Exception)
+            catch 
             {
                 throw;
             }
@@ -216,7 +216,7 @@ namespace ClinicBusinessLayer
 
                 return user;
             }
-            catch (Exception)
+            catch 
             {
                 throw;
             }
@@ -250,7 +250,7 @@ namespace ClinicBusinessLayer
 
                 return user;
             }
-            catch (Exception)
+            catch 
             {
                 throw;
             }
@@ -283,7 +283,7 @@ namespace ClinicBusinessLayer
 
                 return user;
             }
-            catch (Exception)
+            catch
             {
                 throw;
             }
@@ -299,7 +299,7 @@ namespace ClinicBusinessLayer
             {
                 return clsUserDataAccess.GetAllUsers();
             }
-            catch (Exception)
+            catch 
             {
                 throw;
             }

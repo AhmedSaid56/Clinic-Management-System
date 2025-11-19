@@ -92,17 +92,9 @@ namespace ClinicBusinessLayer
                 newPaymentID = clsPaymentDataAccess.AddNewPayment(paymentModel);
                 return newPaymentID;
             }
-            catch (Exception ex)
+            catch
             {
-                clsErrorSystemLog errorSystemLog = new clsErrorSystemLog(
-                    -1,
-                    "clsPayment",
-                    "AddNewPayment",
-                    ex.Message,
-                    ex.GetType().ToString()
-                );
-                clsErrorSystemLog.AddNewErrorSystemLog(errorSystemLog);
-                return newPaymentID;
+                throw;
             }
         }
 
@@ -117,17 +109,9 @@ namespace ClinicBusinessLayer
             {
                 return clsPaymentDataAccess.DeletePayment(paymentID);
             }
-            catch (Exception ex)
+            catch
             {
-                clsErrorSystemLog errorSystemLog = new clsErrorSystemLog(
-                    -1,
-                    "clsPayment",
-                    "DeletePayment",
-                    ex.Message,
-                    ex.GetType().ToString()
-                );
-                clsErrorSystemLog.AddNewErrorSystemLog(errorSystemLog);
-                return false;
+                throw;
             }
         }
 
@@ -151,17 +135,9 @@ namespace ClinicBusinessLayer
             {
                 return clsPaymentDataAccess.UpdatePayment(paymentModel);
             }
-            catch (Exception ex)
+            catch 
             {
-                clsErrorSystemLog errorSystemLog = new clsErrorSystemLog(
-                    -1,
-                    "clsPayment",
-                    "UpdatePayment",
-                    ex.Message,
-                    ex.GetType().ToString()
-                );
-                clsErrorSystemLog.AddNewErrorSystemLog(errorSystemLog);
-                return false;
+                throw;
             }
         }
 
@@ -192,17 +168,9 @@ namespace ClinicBusinessLayer
 
                 return payment;
             }
-            catch (Exception ex)
+            catch 
             {
-                clsErrorSystemLog errorSystemLog = new clsErrorSystemLog(
-                    -1,
-                    "clsPayment",
-                    "FindPayment",
-                    ex.Message,
-                    ex.GetType().ToString()
-                );
-                clsErrorSystemLog.AddNewErrorSystemLog(errorSystemLog);
-                return null;
+                throw;
             }
         }
 
@@ -216,18 +184,11 @@ namespace ClinicBusinessLayer
             {
                 return clsPaymentDataAccess.GetAllPayments();
             }
-            catch (Exception ex)
+            catch
             {
-                clsErrorSystemLog errorSystemLog = new clsErrorSystemLog(
-                    -1,
-                    "clsPayment",
-                    "GetAllPayments",
-                    ex.Message,
-                    ex.GetType().ToString()
-                );
-                clsErrorSystemLog.AddNewErrorSystemLog(errorSystemLog);
-                return new DataTable();
+                throw;
             }
         }
+
     }
 }

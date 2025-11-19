@@ -140,7 +140,7 @@
             this.CancelToolStripMenuItem,
             this.DeleteAppointmentToolStripMenuItem});
             this.contextMenuStrip1.Name = "contextMenuStrip1";
-            this.contextMenuStrip1.Size = new System.Drawing.Size(215, 224);
+            this.contextMenuStrip1.Size = new System.Drawing.Size(205, 196);
             // 
             // AppointmentShowInfoToolStripMenuItem
             // 
@@ -148,7 +148,7 @@
             this.AppointmentShowInfoToolStripMenuItem.ForeColor = System.Drawing.Color.DarkViolet;
             this.AppointmentShowInfoToolStripMenuItem.Image = global::Clinic.Properties.Resources.medical_appointment;
             this.AppointmentShowInfoToolStripMenuItem.Name = "AppointmentShowInfoToolStripMenuItem";
-            this.AppointmentShowInfoToolStripMenuItem.Size = new System.Drawing.Size(214, 32);
+            this.AppointmentShowInfoToolStripMenuItem.Size = new System.Drawing.Size(204, 32);
             this.AppointmentShowInfoToolStripMenuItem.Text = "Show Info";
             this.AppointmentShowInfoToolStripMenuItem.Click += new System.EventHandler(this.AppointmentShowInfoToolStripMenuItem_Click);
             // 
@@ -158,7 +158,7 @@
             this.ConfirmAppointmentToolStripMenuItem.ForeColor = System.Drawing.Color.DarkViolet;
             this.ConfirmAppointmentToolStripMenuItem.Image = global::Clinic.Properties.Resources.appointment__1_;
             this.ConfirmAppointmentToolStripMenuItem.Name = "ConfirmAppointmentToolStripMenuItem";
-            this.ConfirmAppointmentToolStripMenuItem.Size = new System.Drawing.Size(214, 32);
+            this.ConfirmAppointmentToolStripMenuItem.Size = new System.Drawing.Size(204, 32);
             this.ConfirmAppointmentToolStripMenuItem.Text = "Confirm";
             this.ConfirmAppointmentToolStripMenuItem.Click += new System.EventHandler(this.ConfirmAppointmentToolStripMenuItem_Click);
             // 
@@ -168,8 +168,9 @@
             this.CompleteToolStripMenuItem.ForeColor = System.Drawing.Color.DarkViolet;
             this.CompleteToolStripMenuItem.Image = global::Clinic.Properties.Resources.appointment__2_;
             this.CompleteToolStripMenuItem.Name = "CompleteToolStripMenuItem";
-            this.CompleteToolStripMenuItem.Size = new System.Drawing.Size(214, 32);
+            this.CompleteToolStripMenuItem.Size = new System.Drawing.Size(204, 32);
             this.CompleteToolStripMenuItem.Text = "Complete";
+            this.CompleteToolStripMenuItem.Click += new System.EventHandler(this.CompleteToolStripMenuItem_Click);
             // 
             // RescheduledToolStripMenuItem
             // 
@@ -177,8 +178,9 @@
             this.RescheduledToolStripMenuItem.ForeColor = System.Drawing.Color.DarkViolet;
             this.RescheduledToolStripMenuItem.Image = global::Clinic.Properties.Resources.medical_appointment__1_;
             this.RescheduledToolStripMenuItem.Name = "RescheduledToolStripMenuItem";
-            this.RescheduledToolStripMenuItem.Size = new System.Drawing.Size(214, 32);
+            this.RescheduledToolStripMenuItem.Size = new System.Drawing.Size(204, 32);
             this.RescheduledToolStripMenuItem.Text = "Rescheduled";
+            this.RescheduledToolStripMenuItem.Click += new System.EventHandler(this.RescheduledToolStripMenuItem_Click);
             // 
             // CancelToolStripMenuItem
             // 
@@ -186,8 +188,9 @@
             this.CancelToolStripMenuItem.ForeColor = System.Drawing.Color.Magenta;
             this.CancelToolStripMenuItem.Image = global::Clinic.Properties.Resources.appointment__3_;
             this.CancelToolStripMenuItem.Name = "CancelToolStripMenuItem";
-            this.CancelToolStripMenuItem.Size = new System.Drawing.Size(214, 32);
+            this.CancelToolStripMenuItem.Size = new System.Drawing.Size(204, 32);
             this.CancelToolStripMenuItem.Text = "Cancel";
+            this.CancelToolStripMenuItem.Click += new System.EventHandler(this.CancelToolStripMenuItem_Click);
             // 
             // DeleteAppointmentToolStripMenuItem
             // 
@@ -195,7 +198,7 @@
             this.DeleteAppointmentToolStripMenuItem.ForeColor = System.Drawing.Color.Crimson;
             this.DeleteAppointmentToolStripMenuItem.Image = global::Clinic.Properties.Resources.delete;
             this.DeleteAppointmentToolStripMenuItem.Name = "DeleteAppointmentToolStripMenuItem";
-            this.DeleteAppointmentToolStripMenuItem.Size = new System.Drawing.Size(214, 32);
+            this.DeleteAppointmentToolStripMenuItem.Size = new System.Drawing.Size(204, 32);
             this.DeleteAppointmentToolStripMenuItem.Text = "Delete";
             this.DeleteAppointmentToolStripMenuItem.Click += new System.EventHandler(this.deleteAppointmentToolStripMenuItem_Click);
             // 
@@ -239,6 +242,7 @@
             this.MinimizeBox = false;
             this.Name = "frmAppointmentScreen";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Tag = "1";
             this.Text = "AppointmentScreen";
             this.Load += new System.EventHandler(this.frmAppointmentScreen_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dGVAppointments)).EndInit();

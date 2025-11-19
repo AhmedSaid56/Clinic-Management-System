@@ -203,6 +203,7 @@
             this.MinimizeBox = false;
             this.Name = "frmPatientsScreen";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Tag = "2";
             this.Text = "frmPatientsScreen";
             this.Load += new System.EventHandler(this.frmPatientsScreen_Load);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();

@@ -22,18 +22,9 @@ namespace ClinicBusinessLayer
             {
                 return clsCountryDataAccess.GetAllCountries();
             }
-            catch (Exception ex)
+            catch
             {
-                clsErrorSystemLog errorSystemLog = new clsErrorSystemLog(
-                    -1,
-                    "clsCountry",
-                    "GetAllCountries",
-                    ex.Message,
-                    ex.GetType().ToString()
-                );
-                clsErrorSystemLog.AddNewErrorSystemLog(errorSystemLog);
-
-                return new List<string>();
+                throw;
             }
         }
     }

@@ -490,6 +490,23 @@
             <returns>A <see cref="T:System.Data.DataTable"/> containing all user records.</returns>
             <exception cref="T:System.Exception">Thrown when an error occurs during retrieval.</exception>
         </member>
+        <member name="T:Clinic_DataAccessLayer.DataAccess.clsDataAccessException">
+            <summary>
+            Represents exceptions that occur specifically within the data access layer of the clinic system.
+            </summary>
+            <remarks>
+            This custom exception is used to encapsulate errors related to database operations,
+            providing a clear distinction from general exceptions.
+            </remarks>
+        </member>
+        <member name="M:Clinic_DataAccessLayer.DataAccess.clsDataAccessException.#ctor(System.String,System.Exception)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Clinic_DataAccessLayer.DataAccess.clsDataAccessException"/> class
+            with a specified error message and a reference to the inner exception that caused this exception.
+            </summary>
+            <param name="message">A descriptive message explaining the reason for the exception.</param>
+            <param name="innerException">The original exception that triggered this data access exception.</param>
+        </member>
         <member name="T:Clinic_DataAccessLayer.Models.clsAppointmentModel">
             <summary>
             Represents an appointment record that links a patient with a doctor at a specific date and time.
@@ -679,16 +696,6 @@
             Initializes a new instance of the <see cref="T:Clinic_DataAccessLayer.Models.clsMedicalRecordModel"/> class.
             </summary>
         </member>
-        <member name="M:Clinic_DataAccessLayer.Models.clsMedicalRecordModel.#ctor(System.Int32,System.Int32,System.String,System.String,System.String)">
-            <summary>
-            Initializes a new instance of the <see cref="T:Clinic_DataAccessLayer.Models.clsMedicalRecordModel"/> class with the specified details.
-            </summary>
-            <param name="medicalRecordID">The unique identifier of the medical record.</param>
-            <param name="prescriptionsID">The ID of the related prescription.</param>
-            <param name="visitDescription">A description of the patient’s visit. Can be <c>null</c>.</param>
-            <param name="diagnosis">The diagnosis made during the visit. Can be <c>null</c>.</param>
-            <param name="additionalNotes">Any additional notes for the record. Can be <c>null</c>.</param>
-        </member>
         <member name="T:Clinic_DataAccessLayer.Models.clsPatientModel">
             <summary>
             Represents a patient entity in the clinic system.
@@ -747,16 +754,6 @@
             <summary>
             Initializes a new instance of the <see cref="T:Clinic_DataAccessLayer.Models.clsPaymentModel"/> class.
             </summary>
-        </member>
-        <member name="M:Clinic_DataAccessLayer.Models.clsPaymentModel.#ctor(System.Int32,System.DateTime,System.String,System.Decimal,System.String)">
-            <summary>
-            Initializes a new instance of the <see cref="T:Clinic_DataAccessLayer.Models.clsPaymentModel"/> class with the specified payment details.
-            </summary>
-            <param name="paymentID">The unique identifier of the payment transaction.</param>
-            <param name="paymentDate">The date and time when the payment was made.</param>
-            <param name="paymentMethod">The method used for the payment.</param>
-            <param name="amountPaid">The total amount paid.</param>
-            <param name="additionalNotes">Any additional notes related to the payment (optional).</param>
         </member>
         <member name="T:Clinic_DataAccessLayer.Models.clsPersonModel">
             <summary>
@@ -878,18 +875,6 @@
             <summary>
             Initializes a new instance of the <see cref="T:Clinic_DataAccessLayer.Models.clsPrescriptionModel"/> class.
             </summary>
-        </member>
-        <member name="M:Clinic_DataAccessLayer.Models.clsPrescriptionModel.#ctor(System.Int32,System.String,System.String,System.String,System.DateTime,System.DateTime,System.String)">
-            <summary>
-            Initializes a new instance of the <see cref="T:Clinic_DataAccessLayer.Models.clsPrescriptionModel"/> class with specified prescription details.
-            </summary>
-            <param name="prescriptionID">The unique identifier for the prescription.</param>
-            <param name="medicationName">The name of the prescribed medication.</param>
-            <param name="dosage">The dosage of the medication.</param>
-            <param name="frequency">The frequency at which the medication should be taken.</param>
-            <param name="startDate">The start date of the medication course.</param>
-            <param name="endDate">The end date of the medication course.</param>
-            <param name="specialInstructions">Any special instructions related to the prescription (can be null).</param>
         </member>
         <member name="T:Clinic_DataAccessLayer.Models.clsActivitySystemLogModel">
             <summary>

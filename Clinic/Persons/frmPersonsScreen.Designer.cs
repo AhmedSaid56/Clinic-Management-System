@@ -206,6 +206,7 @@
             this.MinimizeBox = false;
             this.Name = "frmPersonsScreen";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Tag = "8";
             this.Text = "frmPersonsScreen";
             this.Load += new System.EventHandler(this.frmPersonsScreen_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dGVPersons)).EndInit();

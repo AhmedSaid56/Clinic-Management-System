@@ -40,23 +40,6 @@ namespace Clinic_DataAccessLayer.Models
         /// </summary>
         public clsMedicalRecordModel() { }
 
-        /// <summary>
-        /// Initializes a new instance of the <see cref="clsMedicalRecordModel"/> class with the specified details.
-        /// </summary>
-        /// <param name="medicalRecordID">The unique identifier of the medical record.</param>
-        /// <param name="prescriptionsID">The ID of the related prescription.</param>
-        /// <param name="visitDescription">A description of the patient’s visit. Can be <c>null</c>.</param>
-        /// <param name="diagnosis">The diagnosis made during the visit. Can be <c>null</c>.</param>
-        /// <param name="additionalNotes">Any additional notes for the record. Can be <c>null</c>.</param>
-        public clsMedicalRecordModel(int medicalRecordID, int prescriptionsID, string visitDescription, string diagnosis, string additionalNotes)
-        {
-            this.MedicalRecordID = medicalRecordID;
-            this.PrescriptionID = prescriptionsID;
-            this.VisitDescription = visitDescription; // can be null
-            this.Diagnosis = diagnosis;  // can be null
-            this.AdditionalNotes = additionalNotes;  // can be null
-        }
-
     }
 
 }

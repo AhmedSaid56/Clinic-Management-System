@@ -187,6 +187,7 @@
             this.Controls.Add(this.lblUsersScreen);
             this.Name = "frmUsersScreen";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Tag = "16";
             this.Text = "frmUsersScreen";
             this.Load += new System.EventHandler(this.frmUsersScreen_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dGVUsers)).EndInit();

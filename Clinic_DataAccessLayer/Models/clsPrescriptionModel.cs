@@ -47,26 +47,5 @@ namespace Clinic_DataAccessLayer.Models
         /// Initializes a new instance of the <see cref="clsPrescriptionModel"/> class.
         /// </summary>
         public clsPrescriptionModel() { }
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="clsPrescriptionModel"/> class with specified prescription details.
-        /// </summary>
-        /// <param name="prescriptionID">The unique identifier for the prescription.</param>
-        /// <param name="medicationName">The name of the prescribed medication.</param>
-        /// <param name="dosage">The dosage of the medication.</param>
-        /// <param name="frequency">The frequency at which the medication should be taken.</param>
-        /// <param name="startDate">The start date of the medication course.</param>
-        /// <param name="endDate">The end date of the medication course.</param>
-        /// <param name="specialInstructions">Any special instructions related to the prescription (can be null).</param>
-        public clsPrescriptionModel(int prescriptionID, string medicationName, string dosage, string frequency, DateTime startDate, DateTime endDate, string specialInstructions)
-        {
-            this.PrescriptionID = prescriptionID;
-            this.MedicationName = medicationName;
-            this.Dosage = dosage;
-            this.Frequency = frequency;
-            this.StartDate = startDate;
-            this.EndDate = endDate;
-            this.SpecialInstructions = specialInstructions; // can be null
-        }
     }
 }

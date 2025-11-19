@@ -31,6 +31,8 @@
             this.ctrlUserCard1 = new Clinic.Users.Controls.ctrlUserCard();
             this.lblUpdateUser = new System.Windows.Forms.Label();
             this.gpUpdateUser = new System.Windows.Forms.GroupBox();
+            this.label3 = new System.Windows.Forms.Label();
+            this.llChangePermissions = new System.Windows.Forms.LinkLabel();
             this.label2 = new System.Windows.Forms.Label();
             this.llChangePassword = new System.Windows.Forms.LinkLabel();
             this.txbNewUserName = new System.Windows.Forms.TextBox();
@@ -60,6 +62,8 @@
             // 
             // gpUpdateUser
             // 
+            this.gpUpdateUser.Controls.Add(this.label3);
+            this.gpUpdateUser.Controls.Add(this.llChangePermissions);
             this.gpUpdateUser.Controls.Add(this.label2);
             this.gpUpdateUser.Controls.Add(this.llChangePassword);
             this.gpUpdateUser.Controls.Add(this.txbNewUserName);
@@ -72,11 +76,32 @@
             this.gpUpdateUser.TabStop = false;
             this.gpUpdateUser.Text = "Update User info";
             // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label3.Location = new System.Drawing.Point(446, 58);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(281, 25);
+            this.label3.TabIndex = 5;
+            this.label3.Text = "Change User Permissions : ";
+            // 
+            // llChangePermissions
+            // 
+            this.llChangePermissions.AutoSize = true;
+            this.llChangePermissions.Location = new System.Drawing.Point(752, 58);
+            this.llChangePermissions.Name = "llChangePermissions";
+            this.llChangePermissions.Size = new System.Drawing.Size(193, 25);
+            this.llChangePermissions.TabIndex = 4;
+            this.llChangePermissions.TabStop = true;
+            this.llChangePermissions.Text = "Change Permissions";
+            this.llChangePermissions.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.llChangePermissions_LinkClicked);
+            // 
             // label2
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(448, 53);
+            this.label2.Location = new System.Drawing.Point(446, 26);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(258, 25);
             this.label2.TabIndex = 3;
@@ -85,7 +110,7 @@
             // llChangePassword
             // 
             this.llChangePassword.AutoSize = true;
-            this.llChangePassword.Location = new System.Drawing.Point(733, 53);
+            this.llChangePassword.Location = new System.Drawing.Point(752, 26);
             this.llChangePassword.Name = "llChangePassword";
             this.llChangePassword.Size = new System.Drawing.Size(173, 25);
             this.llChangePassword.TabIndex = 2;
@@ -116,7 +141,7 @@
             this.btnCancel.BackColor = System.Drawing.Color.Red;
             this.btnCancel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnCancel.ForeColor = System.Drawing.Color.White;
-            this.btnCancel.Location = new System.Drawing.Point(321, 783);
+            this.btnCancel.Location = new System.Drawing.Point(322, 737);
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.Size = new System.Drawing.Size(164, 56);
             this.btnCancel.TabIndex = 5;
@@ -129,7 +154,7 @@
             this.btnSave.BackColor = System.Drawing.Color.DarkViolet;
             this.btnSave.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnSave.ForeColor = System.Drawing.Color.White;
-            this.btnSave.Location = new System.Drawing.Point(555, 783);
+            this.btnSave.Location = new System.Drawing.Point(556, 737);
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(164, 56);
             this.btnSave.TabIndex = 4;
@@ -141,7 +166,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1091, 851);
+            this.ClientSize = new System.Drawing.Size(1091, 840);
             this.Controls.Add(this.btnCancel);
             this.Controls.Add(this.btnSave);
             this.Controls.Add(this.gpUpdateUser);
@@ -172,5 +197,7 @@
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Button btnCancel;
         private System.Windows.Forms.Button btnSave;
+        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.LinkLabel llChangePermissions;
     }
 }

@@ -4,6 +4,28 @@
         <name>Clinic</name>
     </assembly>
     <members>
+        <member name="T:Clinic.Appointment.ctrlAppointmentCard">
+            <summary>
+            Represents a visual card component used to display detailed information 
+            about a specific appointment within the clinic management system.
+            </summary>
+            <remarks>
+            This control loads and presents appointment-related data such as patient details,
+            doctor details, appointment timing, status, medical record reference, and payment reference.
+            It also provides quick access to extended person information through dedicated links.
+            </remarks>
+        </member>
+        <member name="M:Clinic.Appointment.ctrlAppointmentCard.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Clinic.Appointment.ctrlAppointmentCard"/> user control.
+            </summary>
+        </member>
+        <member name="M:Clinic.Appointment.ctrlAppointmentCard.LoadAppointmentInfo(ClinicBusinessLayer.clsAppointment)">
+            <summary>
+            Loads the appointment details into the card and fills all related UI fields.
+            </summary>
+            <param name="appointment">The appointment object containing all required details.</param>
+        </member>
         <member name="F:Clinic.Appointment.ctrlAppointmentCard.components">
             <summary> 
             Required designer variable.
@@ -19,6 +41,20 @@
             <summary> 
             Required method for Designer support - do not modify 
             the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="T:Clinic.Appointment.frmAddNewAppointment">
+            <summary>
+            Represents the form responsible for adding a new appointment within the clinic system.
+            </summary>
+            <remarks>
+            This form allows selecting a patient, selecting a doctor, choosing a date/time,
+            and saving a new appointment into the system with full validation and proper logging.
+            </remarks>
+        </member>
+        <member name="M:Clinic.Appointment.frmAddNewAppointment.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Clinic.Appointment.frmAddNewAppointment"/> form.
             </summary>
         </member>
         <member name="F:Clinic.Appointment.frmAddNewAppointment.components">
@@ -68,6 +104,24 @@
             the contents of this method with the code editor.
             </summary>
         </member>
+        <member name="T:Clinic.Appointment.frmAppointmentShowInfo">
+            <summary>
+            Represents the form responsible for displaying full appointment details.
+            </summary>
+            <remarks>
+            This form is used to show all information related to a specific appointment.
+            The data is loaded into a dedicated user control for a clean and modular UI.
+            </remarks>
+        </member>
+        <member name="M:Clinic.Appointment.frmAppointmentShowInfo.#ctor(ClinicBusinessLayer.clsAppointment)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Clinic.Appointment.frmAppointmentShowInfo"/> form
+            with the provided appointment data.
+            </summary>
+            <param name="appointment">
+            The appointment object whose information will be displayed.
+            </param>
+        </member>
         <member name="F:Clinic.Appointment.frmAppointmentShowInfo.components">
             <summary>
             Required designer variable.
@@ -85,6 +139,61 @@
             the contents of this method with the code editor.
             </summary>
         </member>
+        <member name="T:Clinic.Appointment.frmCompleteAppointment">
+            <summary>
+            Form responsible for completing an existing appointment by adding
+            prescription details and a medical record.
+            </summary>
+            <remarks>
+            The workflow is divided into two steps:
+            1. Adding a prescription.
+            2. Adding the medical record associated with the prescription.
+            Once both are saved, the appointment is marked as Completed.
+            </remarks>
+        </member>
+        <member name="M:Clinic.Appointment.frmCompleteAppointment.#ctor(ClinicBusinessLayer.clsAppointment)">
+            <summary>
+            Creates the form with an existing appointment instance.
+            </summary>
+        </member>
+        <member name="M:Clinic.Appointment.frmCompleteAppointment.OnFormClosing(System.Windows.Forms.FormClosingEventArgs)">
+            <summary>
+            Overrides the default form closing behavior to enforce workflow integrity.
+            Prevents the user from closing the form if a prescription has been saved
+            but the corresponding medical record has not yet been added.
+            This ensures that appointments are only marked complete after both steps
+            of the workflow are successfully finished.
+            </summary>
+            <param name="e">Provides data for the FormClosing event.</param>
+        </member>
+        <member name="F:Clinic.Appointment.frmCompleteAppointment.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:Clinic.Appointment.frmCompleteAppointment.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:Clinic.Appointment.frmCompleteAppointment.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="T:Clinic.Appointment.frmConfirmAppointment">
+            <summary>
+            Form for confirming an appointment by recording payment and updating status.
+            </summary>
+        </member>
+        <member name="M:Clinic.Appointment.frmConfirmAppointment.#ctor(ClinicBusinessLayer.clsAppointment)">
+            <summary>
+            Initializes the form with the specified appointment.
+            </summary>
+            <param name="appointment">The appointment instance to confirm.</param>
+        </member>
         <member name="F:Clinic.Appointment.frmConfirmAppointment.components">
             <summary>
             Required designer variable.
@@ -97,6 +206,40 @@
             <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         </member>
         <member name="M:Clinic.Appointment.frmConfirmAppointment.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="T:Clinic.Appointment.frmRescheduledAppointment">
+            <summary>
+            Form used to reschedule an existing appointment with a new date and time.
+            </summary>
+        </member>
+        <member name="M:Clinic.Appointment.frmRescheduledAppointment.#ctor(ClinicBusinessLayer.clsAppointment)">
+            <summary>
+            Initializes the form with a specific appointment.
+            </summary>
+            <param name="appointment">The appointment instance to reschedule.</param>
+        </member>
+        <member name="M:Clinic.Appointment.frmRescheduledAppointment._LoadFormData">
+            Loads the appointment information into controls and sets default date/time.
+        </member>
+        <member name="M:Clinic.Appointment.frmRescheduledAppointment.frmRescheduled_Load(System.Object,System.EventArgs)">
+            Handles form load and initializes controls with appointment data.
+        </member>
+        <member name="F:Clinic.Appointment.frmRescheduledAppointment.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:Clinic.Appointment.frmRescheduledAppointment.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:Clinic.Appointment.frmRescheduledAppointment.InitializeComponent">
             <summary>
             Required method for Designer support - do not modify
             the contents of this method with the code editor.
@@ -545,6 +688,27 @@
             Required method for Designer support - do not modify
             the contents of this method with the code editor.
             </summary>
+        </member>
+        <member name="T:Clinic.Main.frmMainScreen">
+            <summary>
+            Represents the main application screen that provides navigation to all system modules.
+            </summary>
+        </member>
+        <member name="M:Clinic.Main.frmMainScreen.#ctor">
+            <summary>
+            Initializes a new instance of the main application screen.
+            </summary>
+        </member>
+        <member name="M:Clinic.Main.frmMainScreen._OpenFormWithPermission(System.Windows.Forms.Form,System.Boolean)">
+            <summary>
+            Checks whether the currently logged-in user has the required permission to open a specified form,
+            and opens it as a modal dialog if authorized. Optionally reloads main screen user info after closing.
+            </summary>
+            <param name="form">The form instance to be displayed.</param>
+            <param name="reloadMainUserInfo">
+            If true, refreshes the main screen's user display (e.g., name and image) after the form is closed.
+            Typically used for forms that may update the user's personal information, like the Persons screen.
+            </param>
         </member>
         <member name="F:Clinic.Main.frmMainScreen.components">
             <summary>
@@ -1304,6 +1468,42 @@
             <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         </member>
         <member name="M:Clinic.Users.frmShowUserInfo.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="T:Clinic.Users.frmUserPermissions">
+            <summary>
+            Represents the form responsible for viewing and managing user permissions within the clinic system.
+            </summary>
+        </member>
+        <member name="M:Clinic.Users.frmUserPermissions.#ctor(ClinicBusinessLayer.clsUser)">
+            <summary>
+            Initializes a new instance of the user permissions form.
+            </summary>
+        </member>
+        <member name="M:Clinic.Users.frmUserPermissions.frmUserPermissions_Load(System.Object,System.EventArgs)">
+            Loads user data and permissions when the form starts.
+        </member>
+        <member name="M:Clinic.Users.frmUserPermissions.btnCancel_Click(System.Object,System.EventArgs)">
+            Cancels the operation and closes the form.
+        </member>
+        <member name="M:Clinic.Users.frmUserPermissions.btnSave_Click(System.Object,System.EventArgs)">
+            Saves the updated permissions for the current user.
+        </member>
+        <member name="F:Clinic.Users.frmUserPermissions.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:Clinic.Users.frmUserPermissions.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:Clinic.Users.frmUserPermissions.InitializeComponent">
             <summary>
             Required method for Designer support - do not modify
             the contents of this method with the code editor.

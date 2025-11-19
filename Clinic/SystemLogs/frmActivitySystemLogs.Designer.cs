@@ -116,6 +116,7 @@
             this.MinimizeBox = false;
             this.Name = "frmActivitySystemLogs";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Tag = "32";
             this.Text = "frmActivitySystemLogs";
             this.Load += new System.EventHandler(this.frmActivitySystemLogs_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dGVActivitySystemLogs)).EndInit();

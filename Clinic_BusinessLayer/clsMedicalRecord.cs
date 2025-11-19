@@ -95,17 +95,9 @@ namespace ClinicBusinessLayer
                 newMedicalRecordID = clsMedicalRecordDataAccess.AddNewMedicalRecord(medicalRecordModel);
                 return newMedicalRecordID;
             }
-            catch (Exception ex)
+            catch
             {
-                clsErrorSystemLog errorSystemLog = new clsErrorSystemLog(
-                    -1,
-                    "clsMedicalRecord",
-                    "AddNewMedicalRecord",
-                    ex.Message,
-                    ex.GetType().ToString()
-                );
-                clsErrorSystemLog.AddNewErrorSystemLog(errorSystemLog);
-                return newMedicalRecordID;
+                throw;
             }
         }
 
@@ -120,17 +112,9 @@ namespace ClinicBusinessLayer
             {
                 return clsMedicalRecordDataAccess.DeleteMedicalRecord(medicalRecordID);
             }
-            catch (Exception ex)
+            catch
             {
-                clsErrorSystemLog errorSystemLog = new clsErrorSystemLog(
-                    -1,
-                    "clsMedicalRecord",
-                    "DeleteMedicalRecord",
-                    ex.Message,
-                    ex.GetType().ToString()
-                );
-                clsErrorSystemLog.AddNewErrorSystemLog(errorSystemLog);
-                return false;
+                throw;
             }
         }
 
@@ -154,17 +138,9 @@ namespace ClinicBusinessLayer
             {
                 return clsMedicalRecordDataAccess.UpdateMedicalRecord(medicalRecordModel);
             }
-            catch (Exception ex)
+            catch 
             {
-                clsErrorSystemLog errorSystemLog = new clsErrorSystemLog(
-                    -1,
-                    "clsMedicalRecord",
-                    "UpdateMedicalRecord",
-                    ex.Message,
-                    ex.GetType().ToString()
-                );
-                clsErrorSystemLog.AddNewErrorSystemLog(errorSystemLog);
-                return false;
+                throw;
             }
         }
 
@@ -196,17 +172,9 @@ namespace ClinicBusinessLayer
 
                 return medicalRecord;
             }
-            catch (Exception ex)
+            catch 
             {
-                clsErrorSystemLog errorSystemLog = new clsErrorSystemLog(
-                    -1,
-                    "clsMedicalRecord",
-                    "FindMedicalRecord",
-                    ex.Message,
-                    ex.GetType().ToString()
-                );
-                clsErrorSystemLog.AddNewErrorSystemLog(errorSystemLog);
-                return null;
+                throw;
             }
         }
 
@@ -222,17 +190,9 @@ namespace ClinicBusinessLayer
             {
                 return clsMedicalRecordDataAccess.GetAllMedicalRecords();
             }
-            catch (Exception ex)
+            catch
             {
-                clsErrorSystemLog errorSystemLog = new clsErrorSystemLog(
-                    -1,
-                    "clsMedicalRecord",
-                    "GetAllMedicalRecords",
-                    ex.Message,
-                    ex.GetType().ToString()
-                );
-                clsErrorSystemLog.AddNewErrorSystemLog(errorSystemLog);
-                return new DataTable();
+                throw;
             }
         }
     }

@@ -1,5 +1,4 @@
 ﻿using ClinicBusinessLayer;
-using System;
 using System.Windows.Forms;
 
 namespace Clinic.Users.Controls

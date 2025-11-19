@@ -116,6 +116,20 @@ namespace Clinic.Users
             changePassword.ShowDialog();
         }
 
+        // Opens the change Permissions form for the current user.
+        private void _HandleChangePermissions()
+        {
+            if (_currentUser.UserID == clsGlobal.currentUser.UserID)
+            {
+                clsMessage.ShowError("Sorry! You Can't Change Current User Permissions");
+                clsLogger.LogSystemActivity("Change User Permissions" ,"Current User Tried to change his Permissions.");
+                return;
+            }
+
+            frmUserPermissions userPermissions = new frmUserPermissions(_currentUser);
+            userPermissions.ShowDialog();
+        }
+
         #endregion
 
         // Event: Click on Cancel button, closes the form.
@@ -140,6 +154,13 @@ namespace Clinic.Users
         private void llChangePassword_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
             _HandleChangePassword();
+            _RefreshUserInfo();
+        }
+
+        // Event: Click on Change Permissions link, opens change Permissions form and refreshes info.
+        private void llChangePermissions_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            _HandleChangePermissions();
             _RefreshUserInfo();
         }
     }

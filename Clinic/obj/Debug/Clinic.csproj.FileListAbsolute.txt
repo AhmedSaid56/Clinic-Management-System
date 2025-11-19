@@ -45,3 +45,6 @@ E:\Projects\Clinic Project\Clinic\obj\Debug\Clinic.Appointment.frmAddNewAppointm
 E:\Projects\Clinic Project\Clinic\obj\Debug\Clinic.Appointment.ctrlAppointmentCard.resources
 E:\Projects\Clinic Project\Clinic\obj\Debug\Clinic.Appointment.frmAppointmentShowInfo.resources
 E:\Projects\Clinic Project\Clinic\obj\Debug\Clinic.Appointment.frmConfirmAppointment.resources
+E:\Projects\Clinic Project\Clinic\obj\Debug\Clinic.Appointment.frmCompleteAppointment.resources
+E:\Projects\Clinic Project\Clinic\obj\Debug\Clinic.Appointment.frmRescheduledAppointment.resources
+E:\Projects\Clinic Project\Clinic\obj\Debug\Clinic.Users.frmUserPermissions.resources

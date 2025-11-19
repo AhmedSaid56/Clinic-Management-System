@@ -38,7 +38,7 @@
             this.updateCurrentUserToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.currentUserInfoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.changePasswordToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
-            this.updateCToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.UsersCToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.ActivitySystemLogsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.errorSystemLogsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.logOutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -118,7 +118,7 @@
             this.cmsSettings.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.cmsSettings.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.updateCurrentUserToolStripMenuItem,
-            this.updateCToolStripMenuItem,
+            this.UsersCToolStripMenuItem,
             this.ActivitySystemLogsToolStripMenuItem,
             this.errorSystemLogsToolStripMenuItem,
             this.logOutToolStripMenuItem});
@@ -152,14 +152,14 @@
             this.changePasswordToolStripMenuItem1.Text = "Change Password";
             this.changePasswordToolStripMenuItem1.Click += new System.EventHandler(this.changePasswordToolStripMenuItem1_Click);
             // 
-            // updateCToolStripMenuItem
+            // UsersCToolStripMenuItem
             // 
-            this.updateCToolStripMenuItem.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.updateCToolStripMenuItem.ForeColor = System.Drawing.Color.DarkViolet;
-            this.updateCToolStripMenuItem.Name = "updateCToolStripMenuItem";
-            this.updateCToolStripMenuItem.Size = new System.Drawing.Size(268, 32);
-            this.updateCToolStripMenuItem.Text = "Users";
-            this.updateCToolStripMenuItem.Click += new System.EventHandler(this.updateCToolStripMenuItem_Click);
+            this.UsersCToolStripMenuItem.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.UsersCToolStripMenuItem.ForeColor = System.Drawing.Color.DarkViolet;
+            this.UsersCToolStripMenuItem.Name = "UsersCToolStripMenuItem";
+            this.UsersCToolStripMenuItem.Size = new System.Drawing.Size(268, 32);
+            this.UsersCToolStripMenuItem.Text = "Users";
+            this.UsersCToolStripMenuItem.Click += new System.EventHandler(this.UsersCToolStripMenuItem_Click);
             // 
             // ActivitySystemLogsToolStripMenuItem
             // 
@@ -346,7 +346,7 @@
         private System.Windows.Forms.Label lblUserFirstName;
         private System.Windows.Forms.ContextMenuStrip cmsSettings;
         private System.Windows.Forms.ToolStripMenuItem updateCurrentUserToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem updateCToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem UsersCToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem ActivitySystemLogsToolStripMenuItem;
         private System.Windows.Forms.PictureBox pictureBox2;
         private System.Windows.Forms.Button btnPatients;

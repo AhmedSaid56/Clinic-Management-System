@@ -105,17 +105,9 @@ namespace ClinicBusinessLayer
                 newPrescriptionID = clsPrescriptionDataAccess.AddNewPrescription(prescriptionModel);
                 return newPrescriptionID;
             }
-            catch (Exception ex)
+            catch
             {
-                clsErrorSystemLog errorSystemLog = new clsErrorSystemLog(
-                    -1,
-                    "clsPrescription",
-                    "AddNewPrescription",
-                    ex.Message,
-                    ex.GetType().ToString()
-                );
-                clsErrorSystemLog.AddNewErrorSystemLog(errorSystemLog);
-                return newPrescriptionID;
+                throw;
             }
         }
 
@@ -130,17 +122,9 @@ namespace ClinicBusinessLayer
             {
                 return clsPrescriptionDataAccess.DeletePrescription(prescriptionID);
             }
-            catch (Exception ex)
+            catch 
             {
-                clsErrorSystemLog errorSystemLog = new clsErrorSystemLog(
-                    -1,
-                    "clsPrescription",
-                    "DeletePrescription",
-                    ex.Message,
-                    ex.GetType().ToString()
-                );
-                clsErrorSystemLog.AddNewErrorSystemLog(errorSystemLog);
-                return false;
+                throw;
             }
         }
 
@@ -166,17 +150,9 @@ namespace ClinicBusinessLayer
             {
                 return clsPrescriptionDataAccess.UpdatePrescription(prescriptionModel);
             }
-            catch (Exception ex)
+            catch 
             {
-                clsErrorSystemLog errorSystemLog = new clsErrorSystemLog(
-                    -1,
-                    "clsPrescription",
-                    "UpdatePrescription",
-                    ex.Message,
-                    ex.GetType().ToString()
-                );
-                clsErrorSystemLog.AddNewErrorSystemLog(errorSystemLog);
-                return false;
+                throw;
             }
         }
 
@@ -209,17 +185,9 @@ namespace ClinicBusinessLayer
 
                 return prescription;
             }
-            catch (Exception ex)
+            catch
             {
-                clsErrorSystemLog errorSystemLog = new clsErrorSystemLog(
-                    -1,
-                    "clsPrescription",
-                    "FindPrescription",
-                    ex.Message,
-                    ex.GetType().ToString()
-                );
-                clsErrorSystemLog.AddNewErrorSystemLog(errorSystemLog);
-                return null;
+                throw;
             }
         }
 
@@ -233,17 +201,9 @@ namespace ClinicBusinessLayer
             {
                 return clsPrescriptionDataAccess.GetAllPrescriptions();
             }
-            catch (Exception ex)
+            catch 
             {
-                clsErrorSystemLog errorSystemLog = new clsErrorSystemLog(
-                    -1,
-                    "clsPrescription",
-                    "GetAllPrescriptions",
-                    ex.Message,
-                    ex.GetType().ToString()
-                );
-                clsErrorSystemLog.AddNewErrorSystemLog(errorSystemLog);
-                return new DataTable();
+                throw;
             }
         }
     }

@@ -1,0 +1,8 @@
+[2025-11-18 20:11:34] Type: Exception | Message: Error adding a new error system log.
+StackTrace:    at Clinic_DataAccessLayer.DataAccess.clsErrorSystemLogDataAccess.AddNewErrorLog(clsErrorSystemLogModel errorSystemLogModel) in E:\Projects\Clinic Project\Clinic_DataAccessLayer\DataAccess\clsErrorSystemLogDataAccess.cs:line 57
+   at ClinicBusinessLayer.clsErrorSystemLog.AddNewErrorSystemLog(clsErrorSystemLog errorSystemLog) in E:\Projects\Clinic Project\Clinic_BusinessLayer\clsErrorSystemLog.cs:line 91
+------------------------------------
+[2025-11-18 20:13:54] Type: Exception | Message: Error adding a new error system log.
+StackTrace:    at Clinic_DataAccessLayer.DataAccess.clsErrorSystemLogDataAccess.AddNewErrorLog(clsErrorSystemLogModel errorSystemLogModel) in E:\Projects\Clinic Project\Clinic_DataAccessLayer\DataAccess\clsErrorSystemLogDataAccess.cs:line 57
+   at ClinicBusinessLayer.clsErrorSystemLog.AddNewErrorSystemLog(clsErrorSystemLog errorSystemLog) in E:\Projects\Clinic Project\Clinic_BusinessLayer\clsErrorSystemLog.cs:line 91
+------------------------------------

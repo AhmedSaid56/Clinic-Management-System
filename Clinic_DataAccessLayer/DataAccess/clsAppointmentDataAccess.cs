@@ -239,10 +239,12 @@ namespace Clinic_DataAccessLayer.DataAccess
             bool isAffected = false;
 
             string query = @"
-                UPDATE Appointments
-                SET StatusID = @NoShowStatus
-                WHERE StatusID IN (@Pending, @Confirmed, @Rescheduled)
-                AND AppointmentDateTime < GETDATE();";
+                        UPDATE Appointments
+                        SET StatusID = @NoShowStatus
+                        WHERE StatusID IN (@Pending, @Confirmed, @Rescheduled)
+                        AND AppointmentDateTime < GETDATE()
+                        AND StatusID != @NoShowStatus;";
+
 
             using (SqlConnection sqlConnection = new SqlConnection(ClinicSettings.ConnectionString))
             using (SqlCommand sqlCommand = new SqlCommand(query, sqlConnection))

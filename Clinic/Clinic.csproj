@@ -76,11 +76,23 @@
     <Compile Include="Appointment\frmAppointmentShowInfo.Designer.cs">
       <DependentUpon>frmAppointmentShowInfo.cs</DependentUpon>
     </Compile>
+    <Compile Include="Appointment\frmCompleteAppointment.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Appointment\frmCompleteAppointment.Designer.cs">
+      <DependentUpon>frmCompleteAppointment.cs</DependentUpon>
+    </Compile>
     <Compile Include="Appointment\frmConfirmAppointment.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Appointment\frmConfirmAppointment.Designer.cs">
       <DependentUpon>frmConfirmAppointment.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Appointment\frmRescheduledAppointment.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Appointment\frmRescheduledAppointment.Designer.cs">
+      <DependentUpon>frmRescheduledAppointment.cs</DependentUpon>
     </Compile>
     <Compile Include="Doctors\Controls\ctrlDoctorCard.cs">
       <SubType>UserControl</SubType>
@@ -223,6 +235,12 @@
     <Compile Include="Users\frmShowUserInfo.Designer.cs">
       <DependentUpon>frmShowUserInfo.cs</DependentUpon>
     </Compile>
+    <Compile Include="Users\frmUserPermissions.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Users\frmUserPermissions.Designer.cs">
+      <DependentUpon>frmUserPermissions.cs</DependentUpon>
+    </Compile>
     <Compile Include="Users\frmUsersScreen.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -247,8 +265,14 @@
     <EmbeddedResource Include="Appointment\frmAppointmentShowInfo.resx">
       <DependentUpon>frmAppointmentShowInfo.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Appointment\frmCompleteAppointment.resx">
+      <DependentUpon>frmCompleteAppointment.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Appointment\frmConfirmAppointment.resx">
       <DependentUpon>frmConfirmAppointment.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Appointment\frmRescheduledAppointment.resx">
+      <DependentUpon>frmRescheduledAppointment.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Doctors\Controls\ctrlDoctorCard.resx">
       <DependentUpon>ctrlDoctorCard.cs</DependentUpon>
@@ -325,6 +349,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Users\frmShowUserInfo.resx">
       <DependentUpon>frmShowUserInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Users\frmUserPermissions.resx">
+      <DependentUpon>frmUserPermissions.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Users\frmUsersScreen.resx">
       <DependentUpon>frmUsersScreen.cs</DependentUpon>

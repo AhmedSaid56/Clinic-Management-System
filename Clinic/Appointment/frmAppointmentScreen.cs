@@ -79,13 +79,16 @@ namespace Clinic.Appointment
             }
             catch (Exception ex)
             {
+                // Log the error
                 clsLogger.LogSystemError(nameof(frmAppointmentScreen), nameof(_LoadAppointmentsData), ex);
-            }
 
+                // Show error message to the user
+                clsMessage.ShowError("An error occurred while loading appointments. Please try again or contact support.");
+            }
         }
 
         // Refreshes the Appointments list and updates the total count label.
-        private void _RefreshPersonsScreen()
+        private void _RefreshAppointmentScreen()
         {
             _LoadAppointmentsData();
             _UpdateAppointmentsCountLabel();
@@ -118,7 +121,6 @@ namespace Clinic.Appointment
                     break;
 
                 case "Confirmed":
-                    CompleteToolStripMenuItem.Enabled = true;
                     RescheduledToolStripMenuItem.Enabled = true;
                     CancelToolStripMenuItem.Enabled = true;
                     break;
@@ -137,6 +139,18 @@ namespace Clinic.Appointment
                     break;
 
                 case "No Show":
+
+                    int appointmentID = Convert.ToInt32(dGVAppointments.CurrentRow.Cells[0].Value);
+                    clsAppointment appointment = clsAppointment.FindAppointment(appointmentID);
+                    if (appointment.PaymentID > 0)
+                    {
+                        CompleteToolStripMenuItem.Enabled = true;
+                        ConfirmAppointmentToolStripMenuItem.Enabled = false;
+                    }
+                    else
+                        ConfirmAppointmentToolStripMenuItem.Enabled = true;
+
+
                     RescheduledToolStripMenuItem.Enabled = true;
                     CancelToolStripMenuItem.Enabled = true;
                     break;
@@ -153,9 +167,10 @@ namespace Clinic.Appointment
              frmAddNewAppointment addNewAppointment = new frmAddNewAppointment();
              addNewAppointment.ShowDialog();
 
-            _RefreshPersonsScreen();
+            _RefreshAppointmentScreen();
         }
 
+        // Handles opening the Confirm Appointment form for the selected appointment.
         private void _HandlConfirmAppointment()
         {
             int appointmentID = Convert.ToInt32(dGVAppointments.CurrentRow.Cells[0].Value);
@@ -164,7 +179,7 @@ namespace Clinic.Appointment
             frmConfirmAppointment confirmAppointment = new frmConfirmAppointment(appointment);
             confirmAppointment.ShowDialog();
 
-            _RefreshPersonsScreen();
+            _RefreshAppointmentScreen();
 
         }
 
@@ -204,7 +219,7 @@ namespace Clinic.Appointment
                 string logDetails = $"Deleted Appointment (ID: {appointmentID}) by user (ID: {clsGlobal.currentUser.UserID}).";
                 clsLogger.LogSystemActivity("Delete Appointment", logDetails);
 
-                _RefreshPersonsScreen();
+                _RefreshAppointmentScreen();
             }
             catch (Exception ex)
             {
@@ -216,16 +231,15 @@ namespace Clinic.Appointment
         // Displays the selected Appointment's detailed information in a separate form.
         private void _ShowSelectedAppointmentInfo()
         {
-            int appointmentID = Convert.ToInt32(dGVAppointments.CurrentRow.Cells[0].Value);
-
             try
             {
+                int appointmentID = Convert.ToInt32(dGVAppointments.CurrentRow.Cells[0].Value);
                 clsAppointment appointment = clsAppointment.FindAppointment(appointmentID);
 
                 frmAppointmentShowInfo appointmentShowInfo = new frmAppointmentShowInfo(appointment);
                 appointmentShowInfo.ShowDialog();
 
-                _RefreshPersonsScreen();
+                _RefreshAppointmentScreen();
             }
             catch (Exception ex)
             {
@@ -233,6 +247,74 @@ namespace Clinic.Appointment
                 clsLogger.LogSystemError(nameof(frmAppointmentScreen), nameof(_ShowSelectedAppointmentInfo), ex);
             }
 
+        }
+
+        // Opens the Complete Appointment form for the selected appointment and refreshes the screen.
+        private void _HandlCompleteAppointment()
+        {
+            int appointmentID = Convert.ToInt32(dGVAppointments.CurrentRow.Cells[0].Value);
+            clsAppointment appointment = clsAppointment.FindAppointment(appointmentID);
+
+            frmCompleteAppointment completeAppointment = new frmCompleteAppointment(appointment);
+            completeAppointment.ShowDialog();
+
+            _RefreshAppointmentScreen();
+
+        }
+
+        // Opens the Rescheduled Appointment form for the selected appointment and refreshes the screen.
+        private void _handleRescheduledAppointment()
+        {
+            int appointmentID = Convert.ToInt32(dGVAppointments.CurrentRow.Cells[0].Value);
+            clsAppointment appointment = clsAppointment.FindAppointment(appointmentID);
+
+            frmRescheduledAppointment rescheduledAppointment = new frmRescheduledAppointment(appointment);
+            rescheduledAppointment.ShowDialog();
+
+            _RefreshAppointmentScreen();
+        }
+
+        // Cancels the selected appointment, updates its status, logs the action, and refreshes the screen
+        private void _HandleCanceledAppointment()
+        {
+            if (dGVAppointments.CurrentRow == null)
+            {
+                clsMessage.ShowError("Please select an Appointment first.");
+                return;
+            }
+
+            int appointmentID = Convert.ToInt32(dGVAppointments.CurrentRow.Cells[0].Value);
+            clsAppointment appointment = clsAppointment.FindAppointment(appointmentID);
+
+            DialogResult result = MessageBox.Show(
+                $"Are you sure you want to Cancel the Appointment with ID {appointmentID}?",
+                "Confirm Cancel",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (result == DialogResult.No)
+                return;
+
+            try
+            {
+                appointment.Status = BLAppointmentStatus.Canceled;
+
+                if (clsAppointment.UpdateAppointment(appointment))
+                {
+                    clsMessage.ShowInfo("Canceled Appointment successfully..");
+
+                    // Activity log
+                    string logDetails = $"Canceled Appointment with ID {appointment.AppointmentID} by User ID {clsGlobal.currentUser.UserID}.";
+                    clsLogger.LogSystemActivity("Cancel Appointment", logDetails);
+                }
+
+                _RefreshAppointmentScreen();
+            }
+            catch (Exception ex)
+            {
+                clsMessage.ShowError("Error occurred while canceling the appointment, please contact support.");
+                clsLogger.LogSystemError(nameof(frmAppointmentScreen), nameof(_HandleCanceledAppointment), ex);
+            }
         }
 
         // Applies the active filter to the Appointments list based on user input.
@@ -321,7 +403,7 @@ namespace Clinic.Appointment
 
         #endregion
 
-        // Handles right-click selection and displays the context menu.
+        // Handles right-clicks on the DataGridView and displays the context menu for the selected appointment.
         private void _ShowContextMenuOnRightClick(MouseEventArgs e)
         {
             if (e.Button != MouseButtons.Right)
@@ -339,9 +421,9 @@ namespace Clinic.Appointment
             contextMenuStrip1.Show(dGVAppointments, e.Location);
 
             _UpdateAppointmentContextMenuState();
-
         }
 
+        // Restricts input in the filter textbox based on the selected filter type to ensure valid characters.
         private void txtFilterValue_KeyPress(object sender, KeyPressEventArgs e)
         {
             string selectedFilter = cbFilter.Text;
@@ -353,45 +435,71 @@ namespace Clinic.Appointment
             }
         }
 
+        // Invokes context menu logic when the mouse is pressed down on the DataGridView.
         private void dGVAppointments_MouseDown(object sender, MouseEventArgs e)
         {
             _ShowContextMenuOnRightClick(e);
         }
 
+        // Initializes the appointment screen by loading filters and refreshing the appointments list.
         private void frmAppointmentScreen_Load(object sender, EventArgs e)
         {
             _LoadCbFilterItems();
-            _RefreshPersonsScreen();
+            _RefreshAppointmentScreen();
         }
 
+        // Applies the current filter to the appointments whenever the filter value changes.
         private void txtFilterValue_TextChanged(object sender, EventArgs e)
         {
             _ApplyAppointmentsFilter();
         }
 
+        // Adjusts the filter input configuration based on the selected filter type.
         private void cbFilter_SelectedIndexChanged(object sender, EventArgs e)
         {
             _ConfigureFilterInput();
         }
 
+        // Deletes the currently selected appointment from the system.
         private void deleteAppointmentToolStripMenuItem_Click(object sender, EventArgs e)
         {
             _DeleteSelectedAppointment();
         }
 
+        // Initiates the process to add a new appointment.
         private void btnAddNewAppointment_Click(object sender, EventArgs e)
         {
             _AddNewAppointment();
         }
 
+        // Displays detailed information for the selected appointment.
         private void AppointmentShowInfoToolStripMenuItem_Click(object sender, EventArgs e)
         {
             _ShowSelectedAppointmentInfo();
         }
 
+        // Confirms the selected appointment and updates its status accordingly.
         private void ConfirmAppointmentToolStripMenuItem_Click(object sender, EventArgs e)
         {
             _HandlConfirmAppointment();
+        }
+
+        // Marks the selected appointment as completed.
+        private void CompleteToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            _HandlCompleteAppointment();
+        }
+
+        // Reschedules the selected appointment and updates its status.
+        private void RescheduledToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            _handleRescheduledAppointment();
+        }
+
+        // Cancels the selected appointment and updates its status.
+        private void CancelToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            _HandleCanceledAppointment();
         }
 
     }

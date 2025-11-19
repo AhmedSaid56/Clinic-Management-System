@@ -141,7 +141,7 @@
             this.updateDoctorToolStripMenuItem,
             this.deleteDoctorToolStripMenuItem});
             this.contextMenuStrip1.Name = "contextMenuStrip1";
-            this.contextMenuStrip1.Size = new System.Drawing.Size(215, 128);
+            this.contextMenuStrip1.Size = new System.Drawing.Size(181, 100);
             // 
             // DoctorInfoToolStripMenuItem
             // 
@@ -149,7 +149,7 @@
             this.DoctorInfoToolStripMenuItem.ForeColor = System.Drawing.Color.DarkViolet;
             this.DoctorInfoToolStripMenuItem.Image = global::Clinic.Properties.Resources.user__1_;
             this.DoctorInfoToolStripMenuItem.Name = "DoctorInfoToolStripMenuItem";
-            this.DoctorInfoToolStripMenuItem.Size = new System.Drawing.Size(214, 32);
+            this.DoctorInfoToolStripMenuItem.Size = new System.Drawing.Size(180, 32);
             this.DoctorInfoToolStripMenuItem.Text = "Show Info";
             this.DoctorInfoToolStripMenuItem.Click += new System.EventHandler(this.DoctorInfoToolStripMenuItem_Click);
             // 
@@ -159,7 +159,7 @@
             this.updateDoctorToolStripMenuItem.ForeColor = System.Drawing.Color.DarkViolet;
             this.updateDoctorToolStripMenuItem.Image = global::Clinic.Properties.Resources.Update_Person;
             this.updateDoctorToolStripMenuItem.Name = "updateDoctorToolStripMenuItem";
-            this.updateDoctorToolStripMenuItem.Size = new System.Drawing.Size(214, 32);
+            this.updateDoctorToolStripMenuItem.Size = new System.Drawing.Size(180, 32);
             this.updateDoctorToolStripMenuItem.Text = "Update";
             this.updateDoctorToolStripMenuItem.Click += new System.EventHandler(this.updateDoctorToolStripMenuItem_Click);
             // 
@@ -169,7 +169,7 @@
             this.deleteDoctorToolStripMenuItem.ForeColor = System.Drawing.Color.Crimson;
             this.deleteDoctorToolStripMenuItem.Image = global::Clinic.Properties.Resources.delete_friend;
             this.deleteDoctorToolStripMenuItem.Name = "deleteDoctorToolStripMenuItem";
-            this.deleteDoctorToolStripMenuItem.Size = new System.Drawing.Size(214, 32);
+            this.deleteDoctorToolStripMenuItem.Size = new System.Drawing.Size(180, 32);
             this.deleteDoctorToolStripMenuItem.Text = "Delete";
             this.deleteDoctorToolStripMenuItem.Click += new System.EventHandler(this.deleteDoctorToolStripMenuItem_Click);
             // 
@@ -191,6 +191,7 @@
             this.MinimizeBox = false;
             this.Name = "frmDoctorsScreen";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Tag = "4";
             this.Text = "frmDoctorsScreen";
             this.Load += new System.EventHandler(this.frmDoctorsScreen_Load);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();

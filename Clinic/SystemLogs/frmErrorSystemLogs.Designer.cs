@@ -116,6 +116,7 @@
             this.MinimizeBox = false;
             this.Name = "frmErrorSystemLogs";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Tag = "64";
             this.Text = "frmErrorSystemLogs";
             this.Load += new System.EventHandler(this.frmErrorSystemLogs_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dGVErrorSystemLogs)).EndInit();
